@@ -25,6 +25,7 @@ from v3_2_validate import INDEX as V32_INDEX, validate_phrase_index
 from v3_3_validate import INDEX as V33_INDEX, validate_v33
 from v3_4_validate import INDEX as V34_INDEX, validate_v34
 from v3_5_validate import INDEX as LESSON_INDEX, validate_v35
+from v3_7_index import compile_index, INDEX_PATH
 from v3_2_lesson_html import render_lesson, render_lessons, LESSON_CSS
 from v3_2_legal_validate import validate_all as validate_legal_publication
 from v3_2_six_country_validate import REGISTRY as SIX_COUNTRY_INDEX
@@ -36,6 +37,7 @@ from ly_pages import load_dossier, render_dossier, DOSSIERS, PAGES as LY_PAGES
 BASE_URL = "https://form997.github.io/Vong-co/"
 REPO_BLOB = "https://github.com/Form997/Vong-co/blob/main/"
 ALLOWLIST = (
+    ("data/v3_7/summary.json", "data/v3_7/summary.json"),
     ("web/v3/navigation.css", "web/v3/navigation.css"),
     ("web/v3/navigation.js", "web/v3/navigation.js"),
     ("data/ly/01-ly-cay-bong.json", "data/ly/01-ly-cay-bong.json"),
@@ -54,7 +56,7 @@ ALLOWLIST = (
     ("data/v3_5/schema.json", "data/v3_5/schema.json"),
     ("web/v3/auto-update.js", "web/v3/auto-update.js"),
 )
-BASE_FILES = ("index.html", ".nojekyll", "robots.txt", "sitemap.xml", "site-version.json")
+BASE_FILES = (INDEX_PATH, "index.html", ".nojekyll", "robots.txt", "sitemap.xml", "site-version.json")
 REVISION_PLACEHOLDER = "__HAI_DAT_REVISION__"
 
 
@@ -115,7 +117,7 @@ LANDING = """<!doctype html>
   <meta name="robots" content="index,follow">
   <meta name="description" content="HAI ĐẤT — Tra cứu 20 bản Tổ Đờn ca tài tử Nam Bộ, bảo tồn nguồn gốc và dị bản.">
   <meta http-equiv="refresh" content="0;url=web/v3/">
-  <title>HAI ĐẤT V3.6 · Thư viện 20 bản Tổ</title>
+  <title>HAI ĐẤT V3.7 · Thư viện 20 bản Tổ</title>
   <link rel="canonical" href="https://form997.github.io/Vong-co/web/v3/">
 </head>
 <body><main>
@@ -264,7 +266,7 @@ def page_for_piece(piece: dict, previous_piece: dict | None, next_piece: dict | 
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#f6f4ee">
   <link rel="canonical" href="{url}">
-  <title>{title} · Bản Tổ số {piece['id']:02d} | HAI ĐẤT V3.6</title>
+  <title>{title} · Bản Tổ số {piece['id']:02d} | HAI ĐẤT V3.7</title>
   <style>{CSS}{LESSON_CSS}</style>
 </head><body>
 <header class="top"><div class="container">
@@ -273,7 +275,7 @@ def page_for_piece(piece: dict, previous_piece: dict | None, next_piece: dict | 
 </div></header>
 <main class="container">
  <section class="detail-hero" aria-label="Giới thiệu tác phẩm">
- <span class="eyebrow">{family} · Bản Tổ số {piece['id']:02d} · V3.6</span>
+ <span class="eyebrow">{family} · Bản Tổ số {piece['id']:02d} · V3.7</span>
  <h1>{title}</h1>
  <p class="lead">Một bản Tổ có thể có nhiều hệ câu, lớp và dị bản. Trang này giúp lần theo
  nguồn và ghi rõ điều chưa được người thực hành thẩm định.</p>
@@ -309,7 +311,7 @@ def page_for_piece(piece: dict, previous_piece: dict | None, next_piece: dict | 
  <nav class="actions" aria-label="Chuyển bài">{' '.join(nav_links)}</nav>
 </main>
 <footer><div class="container">HAI ĐẤT · Gìn giữ tiếng đờn, không đánh mất xuất xứ.
- · V3.6 · Thư viện di sản âm nhạc · Không thay thế chứng nhận chuyên môn
+ · V3.7 · Thư viện di sản âm nhạc · Không thay thế chứng nhận chuyên môn
  · <a href="../../web/v3/legal.html">Pháp lý, quyền riêng tư và an ninh mạng</a></div></footer>
 </body></html>
 """
@@ -388,6 +390,16 @@ def _build_staged(output: Path) -> dict[str, object]:
     (target / ".nojekyll").write_text("", encoding="utf-8")
     (target / "robots.txt").write_text(ROBOTS, encoding="utf-8")
 
+    lesson_data = compile_index(data, lesson_data)
+    summary = {"schema_version": lesson_data["schema_version"], "items": [
+        {key: item[key] for key in ("piece_id", "variant_id", "phrase_count")}
+        for item in lesson_data["items"]
+    ]}
+    if strict_load(target / "data/v3_7/summary.json") != summary:
+        raise ValueError("Danh sách tra cứu V3.7 khác chỉ mục từng câu")
+    index_file = target / INDEX_PATH
+    index_file.parent.mkdir(parents=True, exist_ok=True)
+    index_file.write_text(json.dumps(lesson_data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     pieces = data["items"]
     lesson_by_piece: dict[int, list[dict]] = {}
     for item in lesson_data["items"]:
@@ -447,7 +459,7 @@ def _build_staged(output: Path) -> dict[str, object]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Đóng gói an toàn trang tra cứu V3.6")
+    parser = argparse.ArgumentParser(description="Đóng gói an toàn trang tra cứu V3.7")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     try:

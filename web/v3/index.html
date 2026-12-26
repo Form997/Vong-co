@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f6f4ee">
   <meta name="description" content="HAI ĐẤT V3 — Tra cứu 20 bản Tổ Đờn ca tài tử Nam Bộ, có nguồn, dị bản và mức kiểm chứng rõ ràng.">
-  <title>HAI ĐẤT V3.6 · Thư viện 20 bản Tổ</title>
+  <title>HAI ĐẤT V3.7 · Thư viện 20 bản Tổ</title>
   <style>
 
 /* HAI ĐẤT / Heritage Editorial — V3.2 design system. Pure CSS, zero third-party assets. */
@@ -251,7 +251,7 @@ footer p{margin:0;font-size:12px;max-width:850px}
       <div class="stat"><strong id="count-pieces">20</strong><span>Bản Tổ trong danh mục</span></div>
       <div class="stat"><strong id="count-variants">—</strong><span>Hệ bản và dị bản mô tả</span></div>
       <div class="stat"><strong>04</strong><span>Nhóm Bắc · Lễ · Nam · Oán</span></div>
-      <div class="stat"><strong id="count-lessons">—</strong><span>Bài có chỉ mục câu V3.5 · 300 nhãn</span></div>
+      <div class="stat"><strong id="count-lessons">—</strong><span>Bài có chỉ mục câu V3.7 · 1.005 nhãn</span></div>
       <div class="stat"><strong>00</strong><span>Bài đã nghiệm thu diễn xướng</span></div>
     </section>
     <section id="tra-cuu" aria-labelledby="browse-title">
@@ -281,7 +281,7 @@ footer p{margin:0;font-size:12px;max-width:850px}
           <label for="lesson-status">Bài học từng câu
             <select id="lesson-status" aria-label="Lọc bài có chỉ mục học câu">
               <option value="all">Tất cả 20 bản Tổ</option>
-              <option value="indexed">Có chỉ mục nguồn V3.5</option>
+              <option value="indexed">Có chỉ mục nguồn V3.7</option>
               <option value="pending">Chưa chuẩn hóa sổ V2 thành bài học</option>
             </select>
           </label>
@@ -329,7 +329,7 @@ footer p{margin:0;font-size:12px;max-width:850px}
     <section class="v36-sources" id="nguon" aria-labelledby="v36-title">
       <div class="eyebrow">Nguồn nghiên cứu có kiểm duyệt · V3.6</div>
       <h2 id="v36-title">Internet tìm nguồn mới, con người kiểm chứng</h2>
-      <p>V3.6 dùng Crossref và OpenAlex tùy chọn để tìm metadata khoa học. Kết quả tự động chỉ vào hàng chờ, không tự điền vào các bài Tổ, không tự đăng lời ca, ký âm hay âm thanh. 300 nhãn câu V3.5 tiếp tục là chỉ mục nguồn đang đối chiếu; 0/20 nghiệm thu diễn xướng.</p>
+      <p>V3.6 dùng Crossref và OpenAlex tùy chọn để tìm metadata khoa học. Kết quả tự động chỉ vào hàng chờ, không tự điền vào các bài Tổ, không tự đăng lời ca, ký âm hay âm thanh. 1.005 nhãn câu V3.7 tiếp tục là chỉ mục nguồn đang đối chiếu; 0/20 nghiệm thu diễn xướng.</p>
       <a href="https://github.com/Form997/Vong-co/issues/23" target="_blank" rel="noopener noreferrer">Xem nguồn Internet chờ duyệt ↗</a>
       <a href="https://github.com/Form997/Vong-co/blob/main/docs/v3.6-tu-dong-nguon-va-bao-ve-nhanh.md" target="_blank" rel="noopener noreferrer">Quy trình kiểm định và bảo vệ nhánh ↗</a>
     </section>
@@ -342,13 +342,13 @@ footer p{margin:0;font-size:12px;max-width:850px}
   </main>
   <footer><div class="container">
     <p><strong>HAI ĐẤT · Gìn giữ tiếng đờn, không đánh mất xuất xứ.</strong></p>
-    <p>Website V3.6 · Quét nguồn có kiểm duyệt từ 31/10/2026 · Chỉ mục câu V3.5 vẫn chờ đối chứng · Không phải thư viện biểu diễn được UNESCO hoặc Viện Âm nhạc chứng nhận.</p>
+    <p>Website V3.7 · Quét nguồn có kiểm duyệt từ 31/10/2026 · Chỉ mục câu V3.7 vẫn chờ đối chứng · Không phải thư viện biểu diễn được UNESCO hoặc Viện Âm nhạc chứng nhận.</p>
     <div class="footer-links"><a href="legal.html">Pháp lý &amp; quyền riêng tư</a><a href="https://github.com/Form997/Vong-co/blob/main/data/v3/catalog.json" target="_blank" rel="noopener noreferrer">Dữ liệu JSON</a><a href="https://github.com/Form997/Vong-co/blob/main/docs/v3-khoi-dong.md" target="_blank" rel="noopener noreferrer">Nhật ký V3</a><a href="https://github.com/Form997/Vong-co/issues/new/choose" target="_blank" rel="noopener noreferrer">Đề xuất đính chính</a></div>
   </div></footer>
   <script>
     "use strict";
     const DATA_URL = "../../data/v3/catalog.json";
-    const PHRASE_URL = "../../data/v3_5/phrase_index.json";
+    const PHRASE_URL = "../../data/v3_7/summary.json";
     const SOURCE_BASE = "https://github.com/Form997/Vong-co/blob/main/";
     const LABELS = {
       source_indexed: "Có chỉ mục từ V2",
@@ -412,7 +412,7 @@ footer p{margin:0;font-size:12px;max-width:850px}
           node("strong","",item.title),
           node("small","",item.family_label + " · " + item.variants.length + " hệ được ghi nhận"),
           node("small",hasLesson ? "piece-status" : "piece-status pending",
-            hasLesson ? "◉ Có chỉ mục câu V3.5" : "◌ Chờ đối chiếu sổ V2"));
+            hasLesson ? "◉ Có chỉ mục câu V3.7" : "◌ Chờ đối chiếu sổ V2"));
         card.addEventListener("click", () => {
           state.selected = item.id;
           updateList(); updateDetail();
@@ -456,7 +456,7 @@ footer p{margin:0;font-size:12px;max-width:850px}
       const availability = node("p", "", indexed.length
         ? "Bài này có chỉ mục: " + indexed.map(x => x.variant_id + " (" + x.phrase_count + " nhãn)").join("; ") +
           ". Chưa có nhịp/ngón/song lang được nghiệm thu."
-        : "Đã có hồ sơ hoặc sổ câu V2 ở mức độ khác nhau, nhưng V3.5 chưa chuẩn hóa đủ để đưa vào chỉ mục từng câu; không suy diễn từ tổng số câu.");
+        : "Đã có hồ sơ hoặc sổ câu V2 ở mức độ khác nhau, nhưng V3.7 chưa chuẩn hóa đủ để đưa vào chỉ mục từng câu; không suy diễn từ tổng số câu.");
       detail.append(availability);
       if (item.id === 2) detail.append(node("p", "", "LƯU Ý NGUỒN: 34 nhãn nhạc / chỉ 32 nhãn lời in trong Nhị Tấn II; câu 08 và 34 có dị bản chữ cuối với Văn Dần. Chưa chấp thuận biểu diễn."));
       if (item.id === 5) detail.append(node("p", "", "48 nhãn theo Nhị Tấn tập II; câu 37 còn khác ký hiệu giữa các nguồn, chưa thẩm âm. Không trộn bản Thủ tập I."));
@@ -553,7 +553,17 @@ footer p{margin:0;font-size:12px;max-width:850px}
         if(!resp.ok||!lessonResp.ok) throw new Error("Không tải được JSON danh mục/chỉ mục: " + resp.status + "/" + lessonResp.status);
         const [data, lessonData] = await Promise.all([resp.json(),lessonResp.json()]);
         if(!Array.isArray(data.items)||data.items.length!==20||data.catalog_status!=="research_preview") throw new Error("Không đúng danh mục V3");
-        if(lessonData.schema_version!=="3.5.0-alpha.1"||!Array.isArray(lessonData.items)||lessonData.items.length!==7||lessonData.items.reduce((n,x)=>n+x.phrases.length,0)!==300||new Set(lessonData.items.map(x=>x.piece_id)).size!==6) throw new Error("Chỉ mục V3.5 thiếu dữ liệu đã kiểm.");
+        if(lessonData.schema_version!=="3.7.0-alpha.1"||!Array.isArray(lessonData.items)||lessonData.items.length!==21||lessonData.items.reduce((n,x)=>n+x.phrase_count,0)!==1005||new Set(lessonData.items.map(x=>x.piece_id)).size!==19) throw new Error("Chỉ mục V3.7 thiếu dữ liệu đã kiểm.");
+        const systems = new Set();
+        for (const lesson of lessonData.items) {
+          const piece = data.items.find(p => p.id === lesson.piece_id);
+          const source = piece?.variants.find(v => v.variant_id === lesson.variant_id);
+          if (!source || source.phrase_count !== lesson.phrase_count ||
+              source.evidence_status !== "source_indexed" || systems.has(lesson.variant_id)) {
+            throw new Error("Chỉ mục và danh mục không cùng hệ bản.");
+          }
+          systems.add(lesson.variant_id);
+        }
         state.catalog=data; state.lessons=lessonData;
         byId("count-lessons").textContent=new Set(lessonData.items.map(x=>x.piece_id)).size;
         const hashMatch=location.hash.match(/^#bai-(\d{2})$/);

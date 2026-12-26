@@ -1,0 +1,72 @@
+{
+  "TSV-26-4": {
+    "piece_id": 6,
+    "path": "ban-to/06-tay-thi-van/v2-kiem-26-cau-tay-thi-van.md",
+    "sha256": "174001185c228396864e05d6de369ed0bd9487fe6a8ec35f1ab1285a9d568b8d"
+  },
+  "TST-52-4": {
+    "piece_id": 6,
+    "path": "ban-to/06-tay-thi-van/v2-kiem-52-cau-tay-thi-truong.md",
+    "sha256": "110b028062c50e446eb41525c9098fdf99eaafbe0d101bdc578ec37b1d97bcfe"
+  },
+  "XX-64-4": {
+    "piece_id": 7,
+    "path": "ban-to/07-xang-xe/v2-ra-soat-64-cau.md",
+    "sha256": "9be988b3bd233c718bd8934c910aa2d537fa10681955d134f68f4a2ee8202801"
+  },
+  "NDT-61-4": {
+    "piece_id": 8,
+    "path": "ban-to/08-ngu-doi-thuong/v2-ra-soat-61-cau.md",
+    "sha256": "fc0a4bc8b32ab4266de2b5f98b452ce0557bf10a7691c1d6b47fdc875cca92f4"
+  },
+  "NDH-38-4": {
+    "piece_id": 9,
+    "path": "ban-to/09-ngu-doi-ha/v2-ra-soat-38-cau.md",
+    "sha256": "016d0d8b75acbbdd24f0a9890d30ed15b148731ea47fb4f5cc8f050a3a2b365f"
+  },
+  "LD-40-4": {
+    "piece_id": 10,
+    "path": "ban-to/10-long-dang/v2-ra-soat-40-cau.md",
+    "sha256": "9aca12d8d00125d6909373da3e3f9fc86e99264ce95b018c4712f814093a1a4f"
+  },
+  "LNG-33-4": {
+    "piece_id": 11,
+    "path": "ban-to/11-long-ngam/v2-ra-soat-33-cau.md",
+    "sha256": "c270fbcd404bd3fb2134be2df860d4f179efafaf14354c167b93cee83e5daf54"
+  },
+  "VG-47-4": {
+    "piece_id": 12,
+    "path": "ban-to/12-van-gia/v2-ra-soat-47-cau.md",
+    "sha256": "782227bc1674db62ddb1edcf525ce633eefcd47bfb4edb371b76fd003ba9d80e"
+  },
+  "TK-29-4": {
+    "piece_id": 13,
+    "path": "ban-to/13-tieu-khuc/v2-ra-soat-29-cau.md",
+    "sha256": "f8de2dbe8a30c9d6d613c02b9b363c490160f90b11b4a59f2750c90710f8fca1"
+  },
+  "NX-68-4": {
+    "piece_id": 14,
+    "path": "ban-to/14-nam-xuan/v2-ra-soat-68-cau.md",
+    "sha256": "3002013d355f60b493f8645dc8eefd381049eeff266aa528b3f27b60431b144e"
+  },
+  "NA-84-4": {
+    "piece_id": 15,
+    "path": "ban-to/15-nam-ai/v2-ra-soat-84-cau.md",
+    "sha256": "5e376323ab2f83119d7a4276e41fabc2a8a2aead501141d4bcbc8913649bcf4d"
+  },
+  "DG-67-4": {
+    "piece_id": 16,
+    "path": "ban-to/16-dao-ngu-cung/v2-ra-soat-67-cau.md",
+    "sha256": "5dc8255950e0bfdb0f73670962f6cdba2582887baac6409ee25778aba725e740"
+  },
+  "TDO-38-8": {
+    "piece_id": 17,
+    "path": "ban-to/17-tu-dai-oan/v2-ra-soat-38-cau.md",
+    "sha256": "0759cd014454cf09969ef6197fa52f6e6a8d5613317ec3db8c3777a4d887be41"
+  },
+  "GN-58-8": {
+    "piece_id": 19,
+    "path": "ban-to/19-giang-nam/v2-ra-soat-58-cau.md",
+    "sha256": "0625fc2ab10c794d00a342cb2a52d60886dd8a8af6554c8dff7541c1976ff75e"
+  }
+}

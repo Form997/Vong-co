@@ -86,3 +86,28 @@
   });
   track();
 })();
+
+/* A fragment always refers to one position in one source system. */
+(() => {
+  const forms = document.querySelectorAll('.phrase-jump');
+  if (!forms.length) return;
+  function reveal() {
+    const row = document.getElementById(location.hash.slice(1));
+    if (!row?.matches('details.phrase-row')) return;
+    row.open = true;
+    row.querySelector('summary').focus({preventScroll:true});
+    row.scrollIntoView({block:'start'});
+  }
+  forms.forEach(form => {
+    form.hidden = false;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const number = form.querySelector('input').valueAsNumber;
+      const hash = '#' + form.dataset.prefix + 'cau-' + String(number).padStart(2, '0');
+      if (location.hash === hash) reveal();
+      else location.hash = hash;
+    });
+  });
+  window.addEventListener('hashchange', reveal);
+  reveal();
+})();

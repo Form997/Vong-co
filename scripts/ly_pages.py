@@ -38,15 +38,22 @@ def render_dossier(data):
     e = escape
     slug = data['slug']
     navigation = ' · '.join('<a href="../'+e(other)+'/">'+e(identity)+'</a>' for identity, other in DOSSIERS if other != slug)
+    cited_by = {s['id']: [] for s in data['sources']}
+    for kind, entries, key in [('nhan-dinh', data['claims'], 'topic'),
+                                ('doi-chieu', data.get('comparison', []), 'label')]:
+        for i, entry in enumerate(entries, 1):
+            for ref in entry['sources']:
+                cited_by[ref].append(f'<a href="#{kind}-{i}">{e(entry[key])}</a>')
     comparison = ''
     if data.get('comparison'):
-        rows = ''.join('<tr><th scope="row">'+e(row['label'])+'</th><td>'+e(row['detail'])+'</td><td>'+', '.join('<a href="#'+e(ref)+'">'+e(ref)+'</a>' for ref in row['sources'])+'</td></tr>' for row in data['comparison'])
+        rows = ''.join(f'<tr id="doi-chieu-{i}"><th scope="row">'+e(row['label'])+'</th><td>'+e(row['detail'])+'</td><td>'+', '.join('<a href="#'+e(ref)+'">'+e(ref)+'</a>' for ref in row['sources'])+'</td></tr>' for i, row in enumerate(data['comparison'], 1))
         comparison = '<section><h2>Phân biệt đối tượng</h2><div class="table-scroll" role="region" aria-label="Bảng đối chiếu nguồn" tabindex="0"><table><thead><tr><th>Đối tượng</th><th>Ghi nhận theo nguồn</th><th>Nguồn</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'
-    claims = ''.join('<section><h2>'+e(c['topic'])+'</h2><p>'+e(c['text'])+'</p><p>Nguồn: '+
+    claims = ''.join(f'<section id="nhan-dinh-{i}"><h2>'+e(c['topic'])+'</h2><p>'+e(c['text'])+'</p><p>Nguồn: '+
                      ', '.join('<a href="#'+e(s)+'">'+e(s)+'</a>' for s in c['sources'])+
-                     '</p></section>' for c in data['claims'])
+                     '</p></section>' for i, c in enumerate(data['claims'], 1))
     sources = ''.join('<li id="'+e(s['id'])+'"><h3>'+e(s['id'])+' · <a href="'+e(s['url'],quote=True)+'">'+
-                      e(s['title'])+'</a></h3><p>'+e(s['publisher']+' · '+s['date'])+'</p><p>'+e(s['scope'])+'</p></li>'
+                      e(s['title'])+'</a></h3><p>'+e(s['publisher']+' · '+s['date'])+'</p><p>'+e(s['scope'])+'</p>'+
+                      '<p>Được dẫn ở ' + ' · '.join(cited_by[s['id']]) + '</p></li>'
                       for s in data['sources'])
     pending = ''.join('<li>'+e(p)+'</li>' for p in data['pending'])
     return '''<!doctype html><html lang="vi"><head><meta charset="utf-8">
@@ -54,7 +61,7 @@ def render_dossier(data):
 <title>'''+e(data['name'])+' · Hồ sơ '+e(data['id'])+''' · HAI ĐẤT</title>
 <meta name="description" content="Hồ sơ kiểm nguồn '''+e(data['name'],quote=True)+''': đối chiếu tư liệu, phân biệt các bản và theo dõi việc chưa kiểm chứng.">
 <link rel="canonical" href="https://form997.github.io/Vong-co/ly/'''+e(slug,quote=True)+'''/">
-<style>body{margin:0;background:#f7f3e8;color:#233d37;font:18px/1.7 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:24px}a{color:#176658;overflow-wrap:anywhere}h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.4rem)}h2{font-size:1.35rem}section{border-top:1px solid #b5c2b8;padding:16px 0}.status{background:#e9dfbf;padding:16px;border-left:4px solid #816322}li{margin:16px 0}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:10px;text-align:left;border:1px solid #b5c2b8;vertical-align:top}.table-scroll{overflow-x:auto}a:focus-visible{outline:3px solid #816322;outline-offset:4px}</style></head><body><main>
+<style>main [id]{scroll-margin-top:100px}main :target{outline:2px solid #a98954;outline-offset:4px}body{margin:0;background:#f7f3e8;color:#233d37;font:18px/1.7 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:24px}a{color:#176658;overflow-wrap:anywhere}h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.4rem)}h2{font-size:1.35rem}section{border-top:1px solid #b5c2b8;padding:16px 0}.status{background:#e9dfbf;padding:16px;border-left:4px solid #816322}li{margin:16px 0}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:10px;text-align:left;border:1px solid #b5c2b8;vertical-align:top}.table-scroll{overflow-x:auto}a:focus-visible{outline:3px solid #816322;outline-offset:4px}</style></head><body><main>
 <nav aria-label="Điều hướng"><a href="../../web/v3/">← Thư viện HAI ĐẤT</a> · Hồ sơ khác: '''+navigation+'''</nav>
 <p>HỒ SƠ BÀI LÝ · '''+e(data['id'])+'''</p><h1>'''+e(data['name'])+'''</h1>
 <p class="status"><strong>Đang nghiên cứu · Chưa nghiệm thu diễn xướng</strong><br>Ngày kiểm nguồn: '''+e(data['reviewed_on'])+'''</p>

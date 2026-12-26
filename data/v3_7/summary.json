@@ -1,0 +1,110 @@
+{
+  "schema_version": "3.7.0-alpha.1",
+  "items": [
+    {
+      "piece_id": 1,
+      "variant_id": "LT-32-4",
+      "phrase_count": 32
+    },
+    {
+      "piece_id": 2,
+      "variant_id": "PLC-34-4",
+      "phrase_count": 34
+    },
+    {
+      "piece_id": 3,
+      "variant_id": "BBC-44-4",
+      "phrase_count": 44
+    },
+    {
+      "piece_id": 4,
+      "variant_id": "CBV-34-4",
+      "phrase_count": 34
+    },
+    {
+      "piece_id": 4,
+      "variant_id": "CBT-68-4",
+      "phrase_count": 68
+    },
+    {
+      "piece_id": 5,
+      "variant_id": "XTC-48-4",
+      "phrase_count": 48
+    },
+    {
+      "piece_id": 6,
+      "variant_id": "TSV-26-4",
+      "phrase_count": 26
+    },
+    {
+      "piece_id": 6,
+      "variant_id": "TST-52-4",
+      "phrase_count": 52
+    },
+    {
+      "piece_id": 7,
+      "variant_id": "XX-64-4",
+      "phrase_count": 64
+    },
+    {
+      "piece_id": 8,
+      "variant_id": "NDT-61-4",
+      "phrase_count": 61
+    },
+    {
+      "piece_id": 9,
+      "variant_id": "NDH-38-4",
+      "phrase_count": 38
+    },
+    {
+      "piece_id": 10,
+      "variant_id": "LD-40-4",
+      "phrase_count": 40
+    },
+    {
+      "piece_id": 11,
+      "variant_id": "LNG-33-4",
+      "phrase_count": 33
+    },
+    {
+      "piece_id": 12,
+      "variant_id": "VG-47-4",
+      "phrase_count": 47
+    },
+    {
+      "piece_id": 13,
+      "variant_id": "TK-29-4",
+      "phrase_count": 29
+    },
+    {
+      "piece_id": 14,
+      "variant_id": "NX-68-4",
+      "phrase_count": 68
+    },
+    {
+      "piece_id": 15,
+      "variant_id": "NA-84-4",
+      "phrase_count": 84
+    },
+    {
+      "piece_id": 16,
+      "variant_id": "DG-67-4",
+      "phrase_count": 67
+    },
+    {
+      "piece_id": 17,
+      "variant_id": "TDO-38-8",
+      "phrase_count": 38
+    },
+    {
+      "piece_id": 19,
+      "variant_id": "GN-58-8",
+      "phrase_count": 58
+    },
+    {
+      "piece_id": 20,
+      "variant_id": "PC-40-8",
+      "phrase_count": 40
+    }
+  ]
+}

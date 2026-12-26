@@ -33,9 +33,9 @@ class V31PagesBuildTests(unittest.TestCase):
             self.assertEqual(result["variants"], 30)
             self.assertEqual(result["detail_pages"], 20)
             self.assertEqual(result["family_pages"], 4)
-            self.assertEqual(result["file_count"], 54)  # 22 base + 20 pieces + 6 country pages + 4 family pages + 2 lý dossiers
+            self.assertEqual(result["file_count"], 56)  # 24 base + 20 pieces + 6 country pages + 4 family pages + 2 lý dossiers
             names = set(result["published_files"])
-            self.assertEqual(len(names), 54)
+            self.assertEqual(len(names), 56)
             self.assertIn(".nojekyll", names)
             self.assertIn("web/v3/index.html", names)
             self.assertIn("web/v3/legal.html", names)
@@ -58,8 +58,8 @@ class V31PagesBuildTests(unittest.TestCase):
             self.assertFalse(any(p.startswith(("ban-to/", "docs/", ".github/", "tests/", "scripts/")) for p in names))
             self.assertFalse(any(p.endswith((".mp3", ".pdf", ".zip", ".wav", ".py", ".md")) for p in names))
             self.assertFalse(result["includes_rights_restricted_media"])
-            self.assertEqual(result["indexed_lesson_pieces"], 6)
-            self.assertEqual(result["indexed_lesson_phrases"], 300)
+            self.assertEqual(result["indexed_lesson_pieces"], 19)
+            self.assertEqual(result["indexed_lesson_phrases"], 1005)
 
     def test_sitemap_contains_all_20_canonical_pages(self):
         sitemap = generate_sitemap(self.catalog)

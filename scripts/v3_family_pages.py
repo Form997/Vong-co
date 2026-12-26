@@ -42,7 +42,7 @@ PAGE = Template("""<!doctype html>
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#f6f4ee">
 <link rel="canonical" href="$CANONICAL">
-<title>$LABEL · $COUNT bản Tổ | HAI ĐẤT V3.5</title>
+<title>$LABEL · $COUNT bản Tổ | HAI ĐẤT V3.7</title>
 <style>$CSS</style>
 </head>
 <body>
@@ -61,12 +61,12 @@ PAGE = Template("""<!doctype html>
 <nav class="family-menu" aria-label="Chuyển giữa bốn nhóm">$MENU</nav>
 <section id="danh-muc-nhom" aria-labelledby="group-list-title">
 <h2 id="group-list-title">Danh mục $COUNT bài nhóm $LABEL</h2>
-<p class="family-intro">Tên bài và hệ bản được lấy trực tiếp từ danh mục dữ liệu V3.5; nhấn vào từng bài để đọc hệ nguồn và biên bản đối chiếu V2.</p>
+<p class="family-intro">Tên bài và hệ bản được lấy trực tiếp từ danh mục dữ liệu V3.7; nhấn vào từng bài để đọc hệ nguồn và biên bản đối chiếu V2.</p>
 <div class="family-grid">$CARDS</div>
 </section>
 <p class="family-foot">Thư viện cung cấp đường dẫn nghiên cứu, không phát âm thanh, không sao chép lời ca hoặc tổng phổ của bên thứ ba. <a href="../../web/v3/legal.html">Pháp lý và quyền sử dụng</a>.</p>
 </main>
-<footer><div class="container">HAI ĐẤT · 20 bản Tổ Nam Bộ · $LABEL · V3.5 · 0/20 nghiệm thu diễn xướng</div></footer>
+<footer><div class="container">HAI ĐẤT · 20 bản Tổ Nam Bộ · $LABEL · V3.7 · 0/20 nghiệm thu diễn xướng</div></footer>
 </body></html>
 """)
 
@@ -102,7 +102,7 @@ def page_for_family(slug: str, items: list[dict], base_url: str, repo_blob: str,
             '</article>'
         )
     return PAGE.substitute(
-        DESCRIPTION=escape(f"{label}: {count} bản Tổ trong kho HAI ĐẤT V3.5, có dẫn nguồn và cảnh báo chưa nghiệm thu.", quote=True),
+        DESCRIPTION=escape(f"{label}: {count} bản Tổ trong kho HAI ĐẤT V3.7, có dẫn nguồn và cảnh báo chưa nghiệm thu.", quote=True),
         CANONICAL=escape(base_url + "nhom/" + slug + "/", quote=True),
         LABEL=escape(label), COUNT=count, INTRO=escape(intro),
         CSS=css + FAMILY_STYLES, MENU="".join(menu), CARDS="".join(cards),

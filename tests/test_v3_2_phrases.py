@@ -153,9 +153,9 @@ class PhraseLessonsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)/"site"
             result = build(target)
-            self.assertEqual(result["file_count"], 54)
-            self.assertEqual(result["indexed_lesson_pieces"], 6)
-            self.assertEqual(result["indexed_lesson_phrases"], 300)
+            self.assertEqual(result["file_count"], 56)
+            self.assertEqual(result["indexed_lesson_pieces"], 19)
+            self.assertEqual(result["indexed_lesson_phrases"], 1005)
             a = (target/"bai/01-luu-thuy-truong/index.html").read_text(encoding="utf-8")
             b = (target/"bai/20-phung-cau/index.html").read_text(encoding="utf-8")
             missing = (target/"bai/18-phung-hoang/index.html").read_text(encoding="utf-8")
