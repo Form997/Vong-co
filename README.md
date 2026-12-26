@@ -1,3 +1,7 @@
+> **🌐 Website chính thức HAI ĐẤT:** [Mở thư viện trực tuyến](https://form997.github.io/Vong-co/) · [Trạng thái xuất bản](https://github.com/Form997/Vong-co/actions/workflows/pages-v3.yml) · [![GitHub Pages](https://github.com/Form997/Vong-co/actions/workflows/pages-v3.yml/badge.svg?branch=main)](https://github.com/Form997/Vong-co/actions/workflows/pages-v3.yml)
+>
+> **26/12/2026:** GitHub Pages đã được khôi phục và kiểm tra truy cập thành công. Bản chính thức hiện tại là V3.6.
+
 > **Tùy chọn đọc hồ sơ · 05/11/2026:** ba mức cỡ chữ, chế độ đọc gọn, đặt lại và về đầu bài cho trang bản Tổ / bài lý. Ghi nhớ tùy chọn trên thiết bị; không thay đổi dữ liệu nghiên cứu.
 
 > **Giao diện và thanh tác vụ · 04/11/2026:** điều hướng cố định Trang chủ / Tra cứu / Bài lý / Nguồn trên các trang; thẻ bài lý riêng, phần tìm kiếm được đưa lên trước các ghi chú nghiên cứu. Hỗ trợ bàn phím, màn hình nhỏ và giảm chuyển động.
