@@ -2,7 +2,7 @@
 
 **Thư viện số nghiên cứu đờn ca tài tử Nam Bộ và bài lý, có nguồn kiểm chứng.**
 
-[🌐 WEBSITE CHÍNH THỨC](https://form997.github.io/Vong-co/) · [English](README.en.md) · [Báo lỗi](https://github.com/Form997/Vong-co/issues)
+[🌐 WEBSITE CHÍNH THỨC](https://form997.github.io/Vong-co/) · [📁 Mục lục theo chức năng](muc-luc/README.md) · [English](README.en.md) · [Báo lỗi](https://github.com/Form997/Vong-co/issues)
 
 [![Kiểm thử](https://github.com/Form997/Vong-co/actions/workflows/kiem-thu-v3.yml/badge.svg?branch=main)](https://github.com/Form997/Vong-co/actions/workflows/kiem-thu-v3.yml)
 [![GitHub Pages](https://github.com/Form997/Vong-co/actions/workflows/pages-v3.yml/badge.svg?branch=main)](https://github.com/Form997/Vong-co/actions/workflows/pages-v3.yml)
