@@ -76,7 +76,11 @@ jobs:
             docs/v3.3-khoi-dong.md data/v3_3/README.md \
             docs/v3.4-co-ban.md data/v3_4/README.md \
             docs/v3.5-xuan-tinh.md data/v3_5/README.md \
-            docs/tu-dong-cap-nhat.md
+            docs/tu-dong-cap-nhat.md \
+            muc-luc/README.md muc-luc/*/README.md \
+            docs/README.md docs/bao-cao-ky-thuat/*.md \
+            docs/kiem-tra-2026-11-04.md docs/nang-cap-ma-2026-11-03.md \
+            docs/nang-cap-offline-tra-cuu-2026-11-04.md docs/nang-cap-web-2026-11-03.md
 
       - name: Trich JavaScript cua giao dien V3
         run: |
