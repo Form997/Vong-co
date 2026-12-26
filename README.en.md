@@ -1,3 +1,5 @@
+> **V3.7 · 26 December 2026** — 1,005 source positions across 21 variants and 19 pieces. Phụng Hoàng remains provisional. No performances approved. [Scope and build instructions](data/v3_7/README.md).
+
 <h1 align="center">HAI ĐẤT</h1>
 
 <p align="center"><strong>THE 20 FOUNDATIONAL COMPOSITIONS OF SOUTHERN VIETNAM'S ĐỜN CA TÀI TỬ</strong></p>

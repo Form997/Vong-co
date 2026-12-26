@@ -43,7 +43,7 @@ class V35Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             dst=Path(temp)/"site"
             result=build(dst)
-            self.assertEqual((result["indexed_lesson_pieces"],result["indexed_lesson_systems"],result["indexed_lesson_phrases"]),(6,7,300))
+            self.assertEqual((result["indexed_lesson_pieces"],result["indexed_lesson_systems"],result["indexed_lesson_phrases"]),(19,21,1005))
             html=(dst/"bai/05-xuan-tinh-chan/index.html").read_text(encoding="utf-8")
             self.assertEqual(html.count('class="phrase-row"'),48)
             self.assertIn("khác biệt",html)

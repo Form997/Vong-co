@@ -151,7 +151,7 @@ class ExportTests(unittest.TestCase):
 
 class OfflineProtocolTests(unittest.IsolatedAsyncioTestCase):
     async def test_offline_tools_and_tampering_over_mcp(self):
-        from mcp import Client
+        from protocol_client import Client
         import server
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

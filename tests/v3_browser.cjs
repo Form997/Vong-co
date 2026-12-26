@@ -139,7 +139,7 @@ async function run() {
     await expectCount(page, 20, "Full catalog");
     assert.equal((await page.locator("#count-pieces").innerText()).trim(), "20");
     assert.equal((await page.locator("#count-variants").innerText()).trim(), "30");
-    assert.equal((await page.locator("#count-lessons").innerText()).trim(), "6");
+    assert.equal((await page.locator("#count-lessons").innerText()).trim(), "19");
     console.log("PASS: load 20 pieces and 30 variants");
 
     // Visual regression contract: coherent heritage color system and hero landmarks.
@@ -271,15 +271,15 @@ async function run() {
 
     const lessonSelect = page.locator("#lesson-status");
     await lessonSelect.selectOption("indexed");
-    await expectCount(page, 6, "Six pieces with source indexes in V3.5");
+    await expectCount(page, 19, "19 pieces with source indexes in V3.7");
     const indexedNames = await page.locator("button.piece strong").allInnerTexts();
     assert.ok(indexedNames.some(t => t.includes("Lưu Thủy")));
     assert.ok(indexedNames.some(t => t.includes("Phụng Cầu")));
     await lessonSelect.selectOption("pending");
-    await expectCount(page, 14, "14 without normalized source-label indexes");
+    await expectCount(page, 1, "Only Phung Hoang awaits a verified register");
     await lessonSelect.selectOption("all");
     await expectCount(page, 20, "Reset lesson availability");
-    console.log("PASS: V3.5 lesson filter: 6 pieces and 14 waiting");
+    console.log("PASS: V3.7 lesson filter: 19 pieces and 1 waiting");
 
     const search = page.locator("#search");
     await search.fill("phung cau");
@@ -410,6 +410,17 @@ async function run() {
     assert.equal(await page.locator("#cau-37 a[href*='#page=']").count(), 0);
     assert.equal(await page.locator("audio").count(), 0);
     console.log("PASS: Xuan Tinh 48 source labels and unresolved discrepancy");
+
+    await page.goto(new URL("../../bai/06-tay-thi-van/", BASE).toString(), {waitUntil:"networkidle"});
+    const jump = page.locator('form[data-prefix="he-tst-52-4-"]');
+    await jump.locator("input").fill("52");
+    await jump.locator("button").click();
+    await page.waitForSelector("#he-tst-52-4-cau-52[open]");
+    assert.match(page.url(), /#he-tst-52-4-cau-52$/);
+    assert.match(await page.locator("#he-tst-52-4-cau-52").innerText(), /153/);
+    await page.goto(new URL("../../bai/15-nam-ai/#cau-05", BASE).toString(), {waitUntil:"networkidle"});
+    assert.match(await page.locator("#cau-05[open]").innerText(), /nhãn 01/);
+    console.log("PASS: V3.7 distinct Tay Thi systems and Nam Ai numbering reset");
 
     await page.goto(new URL("../../bai/18-phung-hoang/", BASE).toString(),{waitUntil:"networkidle"});
     assert.equal(await page.locator("details.phrase-row").count(), 0);

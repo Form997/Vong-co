@@ -12,14 +12,18 @@
 
 ## Cấu trúc
 
-- `server.py`: MCP Python SDK v2 (`MCPServer`), hỗ trợ `stdio` và HTTP.
+- `server.py`: MCP Python SDK v1.29+ (`FastMCP`) hoặc v2 (`MCPServer`), hỗ trợ `stdio` và HTTP.
 - `catalog.py`: danh mục 20 bài, bộ lọc nhánh/tệp an toàn, đọc raw Markdown GitHub.
 - `tests/test_catalog.py`: kiểm thử logic không cần mạng.
 
-## 8 công cụ cho AI khác
+## 10 công cụ cho AI khác
+
+Hai công cụ V3.7 đọc từ bản sao kho trên máy, kể cả khi dùng bộ ngoại tuyến V1/V2. Giữ nguyên cấu trúc thư mục của kho. Trường `local_v37_systems` trong `list_ban_to` liệt kê mã hệ và số vị trí. Không dùng mã commit của snapshot V1/V2 để trích dẫn dữ liệu V3.7.
 
 | Công cụ | Nội dung |
 |---|---|
+| `get_vi_tri_cau(he_ban, vi_tri)` | Ví dụ `NA-84-4` vị trí 5 tương ứng nhãn 01 sau đoạn chuyển. Hệ chưa kiểm trả lỗi. |
+| `get_bai_ly(ma_bai)` | Hồ sơ LY-001 hoặc LY-002, gồm nguồn và việc còn thiếu |
 | `get_source_status()` | Chế độ đọc hiện tại, commit V1/V2 và số tệp trong bộ ngoại tuyến |
 | `list_ban_to()` | Đúng 20 bản, 6 Bắc / 7 Lễ / 3 Nam / 4 Oán |
 | `search_ban_to(query)` | Tìm tên/nhóm không phân biệt dấu tiếng Việt |

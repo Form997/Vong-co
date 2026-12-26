@@ -10,6 +10,12 @@ BLOB = "https://github.com/Form997/Vong-co/blob/main/"
 LESSON_CSS = """
 
 /* HAI ĐẤT V3.2 • Source-first lesson cards, integrated heritage design */
+.phrase-jump:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#244d3d;font-size:14px}
+.phrase-jump input,.phrase-jump button{font:inherit;border:1px solid #789483;padding:10px;border-radius:9px}
+.phrase-jump input{width:6em;margin-left:4px}
+.phrase-jump button{background:#194939;color:white;cursor:pointer}
+.phrase-row{scroll-margin-top:115px}
+.phrase-row:target{border-color:#99743c}
 .lesson-intro{padding:18px 21px;border-radius:13px;background:#fbf1dd;border:1px solid #e3d1a8;margin:19px 0;color:#685238;font-size:13px;line-height:1.8}
 .lesson-intro strong{color:#644422}
 .lesson-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:21px 0 28px}
@@ -55,11 +61,25 @@ def safe_url(value: str) -> str:
 
 def render_lesson(piece: dict, lesson: dict | None, *, id_prefix: str = "") -> str:
     """Return static, keyboard-accessible HTML. Never embeds media or lyrics."""
+    if lesson is None and piece.get("id") == 18:
+        return ('<section class="section" id="hoc-tung-cau" aria-labelledby="learn-title">'
+                '<h2 id="learn-title">Phụng Hoàng · đang chờ sổ nguồn</h2>'
+                '<p class="lesson-empty">Sổ V2 có 48 ô dự kiến, chưa chuẩn hóa được từng nhãn. '
+                'Giữ riêng hệ 72 câu và trích đoạn 12 câu. Không ghép với Phụng Cầu (bài 20).</p>'
+                '<h3>Đầu mối cần đối chiếu</h3>'
+                '<p>Giáo trình của Viện Âm nhạc mô tả Phụng Hoàng Lai Nghi gồm 48 câu, '
+                'nhịp tám, bốn lớp. Mục Phụng Hoàng Cầu trong tập IV của Nhị Tấn cũng ghi '
+                '48 câu nhịp tám. Hai tiêu đề cần được đối chiếu từng trang trước khi ghép hệ.</p>'
+                '<nav class="lesson-links" aria-label="Nguồn mô tả Phụng Hoàng">'
+                '<a href="https://vienamnhac.vn/Media/Default/Default/Tai%20lieu/doc%20tau%20ghi%20ta%20phim%20lom.pdf#page=10">Viện Âm nhạc · PDF 10</a>'
+                '<a href="https://www.namkyluctinh.org/eBooks/AmNhac/Nhac%20Tai%20Tu%20Nam%20Bo%204%20-%20Nhi%20Tan.pdf#page=16">Nhị Tấn IV · PDF 16</a>'
+                f'<a href="{BLOB}ban-to/18-phung-hoang/v2-ra-soat-48-cau.md">Sổ chờ kiểm V2</a>'
+                '</nav></section>')
     if lesson is None:
         return ('<section class="section" id="hoc-tung-cau" aria-labelledby="learn-title">'
                 '<h2 id="learn-title">Học theo từng câu — đang chờ sổ nguồn</h2>'
                 '<p class="lesson-empty">Bài này có bảng hoặc sổ câu V2 ở mức độ khác nhau, '
-                'nhưng V3.5 chưa chuẩn hóa và kiểm lại từng hàng để đưa thành bài học. '
+                'nhưng V3.7 chưa chuẩn hóa và kiểm lại từng hàng để đưa thành bài học. '
                 'Không tự tạo nốt đờn, lời ca, ngón bấm, điểm song lang hoặc số trang.</p>'
                 '<p>Đọc hồ sơ và biên bản nguồn V2 ở phần bên dưới để biết điều đã kiểm.</p>'
                 '</section>')
@@ -67,9 +87,9 @@ def render_lesson(piece: dict, lesson: dict | None, *, id_prefix: str = "") -> s
     source = safe_url(lesson["source_url"])
     register = safe_url(BLOB + quote(lesson["source_register"], safe="/-"))
     jump, sections = [], []
-    for layer in lesson["sections"]:
+    for position, layer in enumerate(lesson["sections"], 1):
         label = html_text(layer["label"])
-        anchor = id_prefix + "lop-" + label.lower()
+        anchor = id_prefix + "lop-" + (label.lower() if re.fullmatch("[IVX]+", label) else str(position))
         jump.append(f'<a href="#{anchor}">Lớp {label}: {layer["start"]}–{layer["end"]}</a>')
         rows = []
         for phrase in lesson["phrases"]:
@@ -80,6 +100,10 @@ def render_lesson(piece: dict, lesson: dict | None, *, id_prefix: str = "") -> s
                 f'<p><strong>Nhạc:</strong> {html_text(phrase["source_music_locator"])}</p>',
                 f'<p><strong>Lời:</strong> {html_text(phrase["source_lyric_locator"])}</p>',
             ]
+            if "source_line" in phrase:
+                line = phrase["source_line"]
+                fields.append(f'<p><a href="{register}?plain=1#L{line}" target="_blank" '
+                              f'rel="noopener noreferrer">Đối chiếu dòng {line} trong sổ V2 ↗</a></p>')
             music, lyric = phrase["printed_music_page"], phrase["printed_lyric_page"]
             if music is not None:
                 # Mapping print-page -> PDF-page was checked ONLY for Nhị Tấn IV, piece #20.
@@ -96,9 +120,10 @@ def render_lesson(piece: dict, lesson: dict | None, *, id_prefix: str = "") -> s
                         f'Xem PDF trang lời {lp} ↗</a></p>'
                     )
                 else:
+                    volume = "II" if lesson["piece_id"] <= 6 else "III" if lesson["piece_id"] <= 16 else "IV"
                     lyric_text = str(lyric) if lyric is not None else "KHÔNG CÓ trong trang lời của nguồn Nhị Tấn II"
                     fields.append(
-                        f'<p><strong>Trang bản in (tập II):</strong> nhạc {music}; lời {html_text(lyric_text)}. '
+                        f'<p><strong>Trang bản in (tập {volume}):</strong> nhạc {music}; lời {html_text(lyric_text)}. '
                         f'<a href="{source}" target="_blank" rel="noopener noreferrer">'
                         'Đối chiếu trực tiếp PDF theo số trang IN; chưa xác minh trang PDF 1-based ↗</a></p>'
                     )
@@ -134,6 +159,9 @@ def render_lesson(piece: dict, lesson: dict | None, *, id_prefix: str = "") -> s
             f'{"".join(rows)}</section>'
         )
     count = lesson["phrase_count"]
+    if lesson["piece_id"] in (15, 16):
+        sections.insert(0, '<p class="lesson-intro">Số câu trên thẻ là vị trí liên tục trong sổ V2. '
+                        'Mở thẻ để xem số gốc, được đánh lại từ đầu khi chuyển phần.</p>')
     return f"""<section class="section" id="{id_prefix}hoc-tung-cau" aria-labelledby="{id_prefix}learn-title">
 <span class="eyebrow">Bài học từ sổ nguồn</span>
 <h2 id="{id_prefix}learn-title">Học từng câu theo đúng hệ {variant_id}</h2>
@@ -145,6 +173,10 @@ def render_lesson(piece: dict, lesson: dict | None, *, id_prefix: str = "") -> s
 chưa có ký âm/toàn bộ lời/âm thanh được phép tái bản để phát lại.
 Không tự đổi nhịp tư thành nhịp tám, không áp quy luật song lang chung.
 Toàn bộ dự án hiện có 0/20 bài nghiệm thu diễn xướng.</div>
+<form class="phrase-jump" data-prefix="{id_prefix}" hidden>
+<label>Vị trí trong hệ {variant_id} <input type="number" min="1" max="{count}" required inputmode="numeric" placeholder="1–{count}"></label>
+<button type="submit">Mở câu</button>
+</form>
 <nav class="lesson-links" aria-label="Nguồn và lớp">
 <a href="{source}" target="_blank" rel="noopener noreferrer">Nguồn bài gốc ↗</a>
 <a href="{register}" target="_blank" rel="noopener noreferrer">Sổ V2 từng câu ↗</a>

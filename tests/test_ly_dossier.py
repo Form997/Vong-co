@@ -67,6 +67,16 @@ class LyDossierTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ly_pages.load_dossier('02-ly-con-sao-go-cong')
 
+    def test_reverse_citations_resolve(self):
+        for _, slug in ly_pages.DOSSIERS:
+            data = ly_pages.load_dossier(slug)
+            html = ly_pages.render_dossier(data)
+            self.assertNotIn("Được dẫn ở </p>", html)
+            for prefix, rows in [("nhan-dinh", data["claims"]), ("doi-chieu", data.get("comparison", []))]:
+                for i, row in enumerate(rows, 1):
+                    self.assertEqual(html.count(f'href="#{prefix}-{i}"'), len(row["sources"]))
+                    self.assertEqual(html.count(f'id="{prefix}-{i}"'), 1)
+
     def test_escape_source_text(self):
         data = ly_pages.load_dossier()
         data['sources'][0]['title'] = '<script>alert(1)</script>'

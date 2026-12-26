@@ -1,3 +1,5 @@
+> **V3.7 · 26/12/2026** — Tra cứu **1.005 vị trí câu · 21 hệ · 19/20 bản Tổ**. Mở nhanh theo số, đối chiếu sổ V2 và phân biệt các hệ đánh số lại. Phụng Hoàng còn thiếu kiểm chứng từng nhãn. Hai hồ sơ lý có liên kết từ nguồn về nhận định. MCP có 10 công cụ chỉ đọc. [Cách chạy và phạm vi chứng cứ](data/v3_7/README.md) · [Danh sách hệ bản](data/v3_7/summary.json). **0/20 nghiệm thu diễn xướng**. Các con số bên dưới thuộc từng mốc lịch sử.
+
 > **Tùy chọn đọc hồ sơ · 05/11/2026:** ba mức cỡ chữ, chế độ đọc gọn, đặt lại và về đầu bài cho trang bản Tổ / bài lý. Ghi nhớ tùy chọn trên thiết bị; không thay đổi dữ liệu nghiên cứu.
 
 > **Giao diện và thanh tác vụ · 04/11/2026:** điều hướng cố định Trang chủ / Tra cứu / Bài lý / Nguồn trên các trang; thẻ bài lý riêng, phần tìm kiếm được đưa lên trước các ghi chú nghiên cứu. Hỗ trợ bàn phím, màn hình nhỏ và giảm chuyển động.
