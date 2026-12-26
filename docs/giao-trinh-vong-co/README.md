@@ -20,12 +20,13 @@ Bản biên soạn nghiên cứu **0.1 · 27/12/2026**. Đây là học liệu l
 
 - [Hướng dẫn học, phiếu thực hành và đáp án](thuc-hanh-va-danh-gia.md)
 - [Từ điển thuật ngữ Việt–Anh](thuat-ngu.md)
+- [Quy trình kiểm thử học thuật và kết quả tự kiểm 40 luận điểm](kiem-dinh-hoc-thuat.md) · [Ma trận CSV](ma-tran-luan-diem.csv)
 - [Sổ nguồn kiểm chứng](nguon.md) · [Dữ liệu nguồn JSON](nguon.json)
 - [Phạm vi tra cứu quốc tế](khao-sat-quoc-te.md) · [Nhật ký 248 quốc gia/vùng CSV](nhat-ky-khao-sat.csv) · [Nhật ký rà sâu](nhat-ky-ra-sau.csv)
 
 ## Nguyên tắc nguồn
 
-**46 đầu mối có tên và URL thật**, gồm 29 mục đã mở được văn bản/metadata và 17 mục chỉ có chỉ mục/liên kết, chưa mở trực tiếp được. Các con số bao gồm nguồn nhạc học, ngôn ngữ, biểu ghi lưu trữ, thư mục, di sản và phương pháp kiểm toán, không phải 46 công trình nghiên cứu độc lập. Một số nguồn là các bản mô tả của cùng một công trình.
+**49 đầu mối có tên và URL thật**, gồm 32 mục đã mở được văn bản/metadata và 17 mục chỉ có chỉ mục/liên kết, chưa mở trực tiếp được. Các con số bao gồm nguồn nhạc học, ngôn ngữ, biểu ghi lưu trữ, thư mục, di sản và phương pháp kiểm toán, không phải 49 công trình nghiên cứu độc lập. Một số nguồn là các bản mô tả của cùng một công trình.
 
 Đã thực hiện lượt tìm sơ bộ riêng theo tên từng mục trong bảng UN M49: **248/248 quốc gia hoặc vùng**, không phải 248 nước độc lập. Có 12 mã địa bàn có ít nhất một liên kết liên quan đã mở (bao gồm nghiên cứu so sánh, cách lưu giữ, nhạc lý và ngôn ngữ); 2 mã chỉ có đầu mối đã định vị. Không khẳng định đã đọc mọi kho lưu trữ trên thế giới, hoặc những vùng chưa thấy nguồn là không có nguồn. [Nhật ký khảo sát](khao-sat-quoc-te.md) ghi rõ truy vấn, phương pháp và hạn chế.
 

@@ -1,8 +1,8 @@
-# Sổ nguồn và chứng cứ · 46 đầu mối
+# Sổ nguồn và chứng cứ · 49 đầu mối
 
-[← Mục lục giáo trình](README.md) · [JSON](nguon.json) · [Khảo sát quốc tế](khao-sat-quoc-te.md)
+[← Mục lục giáo trình](README.md) · [JSON](nguon.json) · [Khảo sát quốc tế](khao-sat-quoc-te.md) · [Kiểm toán học thuật](kiem-dinh-hoc-thuat.md)
 
-Ngày rà: **27/12/2026 (Việt Nam)**. Mỗi mục ghi rõ phạm vi đọc và giới hạn. Mức **Mở** = văn bản/metadata đã mở được từ trang đích (không khẳng định đã đọc toàn văn). Mức **Chỉ mục** = có kết quả lập chỉ mục của cơ quan hoặc liên kết trực tiếp được trang đã kiểm dẫn, nhưng mở trực tiếp thất bại/gặp xác minh. Mức này là đầu mối, cần đối chiếu lại trước khi trích chi tiết. Quốc gia/vùng là vị trí tổ chức/kho hoặc dự án nghiên cứu được nêu, không phải quốc gia xuất xứ của mọi dữ liệu. INT = quốc tế/ liên hiệp.
+Ngày rà: **27/12/2026 (Việt Nam)**. Mỗi mục ghi rõ phạm vi đọc và giới hạn. Mức **Mở** = văn bản/metadata đã mở được từ trang đích ở ít nhất một lượt kiểm (không khẳng định đã đọc toàn văn hay truy cập luôn ổn định). Mức **Chỉ mục** = có kết quả lập chỉ mục của cơ quan hoặc liên kết trực tiếp được trang đã kiểm dẫn, nhưng mở trực tiếp thất bại/gặp xác minh. Mức này là đầu mối, cần đối chiếu lại trước khi trích chi tiết. Quốc gia/vùng là vị trí tổ chức/kho hoặc dự án nghiên cứu được nêu, không phải quốc gia xuất xứ của mọi dữ liệu. INT = quốc tế/ liên hiệp.
 
 ## s01
 
@@ -114,7 +114,7 @@ Ngày rà: **27/12/2026 (Việt Nam)**. Mỗi mục ghi rõ phạm vi đọc và
 
 ## s13
 
-**James Kirby và cộng sự · Tone-melody correspondence in Vietnamese popular song — University of Edinburgh** · GBR
+**James Kirby và D. Robert Ladd · Tone-melody correspondence in Vietnamese popular song — University of Edinburgh** · GBR
 
 - [Mở nguồn](https://www.research.ed.ac.uk/en/publications/tone-melody-correspondence-in-vietnamese-popular-song/)
 - Phạm vi: Quan hệ chuyển cao độ hai âm tiết trong ca khúc tân nhạc.
@@ -123,7 +123,7 @@ Ngày rà: **27/12/2026 (Việt Nam)**. Mỗi mục ghi rõ phạm vi đọc và
 
 ## s14
 
-**Tone-melody correspondence in Vietnamese popular song — TAL 2016, ISCA Archive** · INT
+**James Kirby và D. Robert Ladd · Tone-melody correspondence in Vietnamese popular song — TAL 2016, ISCA Archive** · INT
 
 - [Mở nguồn](https://www.isca-archive.org/tal_2016/kirby16_tal.html)
 - Phạm vi: Nghiên cứu 20 ca khúc phổ thông, mô hình chiều chuyển động thanh và giai điệu.
@@ -132,7 +132,7 @@ Ngày rà: **27/12/2026 (Việt Nam)**. Mỗi mục ghi rõ phạm vi đọc và
 
 ## s15
 
-**Intersections 41(1), Other Soundings (2021) · Claiming Space: Structural aspects of heterophony in the Vietnamese tradition of Vọng Cổ Performance** · CAN
+**Intersections 41(1), Other Soundings (số đề năm 2021) · Claiming Space: Structural aspects of heterophony in the Vietnamese tradition of Vọng Cổ Performance (S16 ghi năm 2024)** · CAN
 
 - [Mở nguồn](https://www.erudit.org/en/journals/is/2021-v41-n1-is09705/)
 - Phạm vi: Hòa đàn nhiều diễn giải trên chất liệu chung; nghiên cứu tương tác ba nghệ nhân.
@@ -154,7 +154,7 @@ Ngày rà: **27/12/2026 (Việt Nam)**. Mỗi mục ghi rõ phạm vi đọc và
 
 - [Mở nguồn](https://www.logos-verlag.de/PDFS/AEMR-2-komprimiert.pdf#page=94)
 - Phạm vi: Nhạc cụ phương Tây được địa phương hóa; tác giả đặt giả thuyết giao lưu khu vực.
-- Mức: Mở. Đã mở hội san mục lục, đoạn nội dung được lập chỉ mục; không sao chép bản nhạc.
+- Mức: Mở. Đã mở hội san và mục lục, đoạn nội dung được lập chỉ mục; giả thuyết lịch sử chưa đối chiếu tài liệu gốc. Không sao chép bản nhạc.
 - Quyền: Trích dẫn metadata và diễn giải bằng lời riêng; không cấp quyền tái bản nhạc, lời, âm thanh.
 
 ## s18
@@ -352,7 +352,7 @@ Ngày rà: **27/12/2026 (Việt Nam)**. Mỗi mục ghi rõ phạm vi đọc và
 
 - [Mở nguồn](https://archive.unesco-ichcap.org/eng/ek/sub16/sub8.php)
 - Phạm vi: Giới thiệu nguồn nhạc lễ, nhạc Huế, nhạc cụ và hệ bài bản; metadata.
-- Mức: Mở. Đã mở trang văn bản; không truy cập media.
+- Mức: Mở. Đã mở trang văn bản ở lượt biên soạn. Lần tái kiểm học thuật 27/12 truy cập trực tiếp bị giới hạn; nội dung mô tả vẫn có chỉ mục cơ quan, không khẳng định mở ổn định. Không truy cập media.
 - Quyền: Trích dẫn metadata và diễn giải bằng lời riêng; không cấp quyền tái bản nhạc, lời, âm thanh.
 
 ## s40
@@ -400,7 +400,6 @@ Ngày rà: **27/12/2026 (Việt Nam)**. Mỗi mục ghi rõ phạm vi đọc và
 - Mức: Mở. Đã mở văn bản, tác giả, ngày; dùng như luận điểm riêng của tác giả, không trích ví dụ nhạc/lời và không áp dụng chung mọi truyền bản.
 - Quyền: Dẫn nguồn và diễn giải; không tái bản nhạc, lời, âm thanh.
 
-
 ## s45
 
 **北澤 直宏 · 現代ベトナムにおける歌舞劇カイルオンの変容 ―文化政策を通して― (Biến đổi cải lương ở Việt Nam đương đại qua chính sách văn hóa), 2025, 25(1), tr.30–56; DOI 10.14956/asafas.25.30** · JPN
@@ -419,13 +418,42 @@ Ngày rà: **27/12/2026 (Việt Nam)**. Mỗi mục ghi rõ phạm vi đọc và
 - Mức: Mở. Đã mở metadata và số cơ sở lưu giữ được liệt kê; không xác nhận còn sẵn hoặc truy cập âm thanh.
 - Quyền: Dẫn metadata; không tải hoặc sao chép CD.
 
+## s47
+
+**University of New South Wales · Note names, MIDI numbers and frequencies** · AUS
+
+- [Mở nguồn](https://newt.phys.unsw.edu.au/jw/notes.html)
+- Phạm vi: Công thức tỷ số tần số và cent, giới hạn mô hình chia đều.
+- Mức: Mở. Đã mở mục How to do the calculation; đối chiếu S49.
+- Quyền: Diễn giải công thức và ví dụ số độc lập, không lấy bảng hay âm thanh.
+
+## s48
+
+**OpenStax · College Physics 2e, §17.6 Hearing** · USA
+
+- [Mở nguồn](https://openstax.org/books/college-physics-2e/pages/17-6-hearing)
+- Phạm vi: Phân biệt cao độ cảm nhận, cường độ/độ lớn và âm sắc.
+- Mức: Mở. Đã mở mục 17.6, nội dung định nghĩa và mục tiêu học.
+- Quyền: Diễn giải khái niệm âm học, không sao chép hình hay ví dụ.
+
+## s49
+
+**McGill University · Midi/Frequency Conversion** · CAN
+
+- [Mở nguồn](https://caml.music.mcgill.ca/~gary/307/week1/node11.html)
+- Phạm vi: Đối chứng độc lập công thức cent và mô hình MIDI chia đều.
+- Mức: Mở. Đã mở phần MIDI/Frequency Conversion; đối chiếu S47.
+- Quyền: Diễn giải phép toán, không lấy nhạc hay audio.
+
+
 ## Đọc theo ưu tiên
 
 1. Kiến thức cốt lõi: S39, S07, S08, S31, S15–16, S44.
 2. Hơi–điệu và lịch sử: S03–06, S29, S30, S32, S43; đọc bổ sung toàn văn/ấn bản hợp lệ trước khi khóa cấu trúc, chữ dứt, ngón.
 3. Lý thuyết sáng tạo: S09–11; đối chiếu S15–16 và S43.
 4. Phương ngữ và âm tiết: S07, S12, S14, S44. S14 không khảo sát riêng Vọng cổ.
-5. Giao lưu: S17–23, S33–34; so sánh S24–27, không suy diễn nguồn gốc.
+5. Giao lưu: S17–23, S33–34, S45–46; so sánh S24–27, không suy diễn nguồn gốc.
 6. Kiểm toán: S35–38, S41; phạm vi thư mục quốc tế không phải số bài nhạc.
+7. Âm học nền tảng: S47–49; không áp thang âm phương Tây lên hơi cổ nhạc.
 
 **Không tính hai liên kết có cùng một tác phẩm/tóm tắt làm hai nghiên cứu độc lập.** Không sao chép lời, bản nhạc, audio, PDF, hoặc ví dụ ký âm từ các nguồn.

@@ -152,7 +152,7 @@
       "url": "https://www.research.ed.ac.uk/en/publications/tone-melody-correspondence-in-vietnamese-popular-song/",
       "place": "GBR",
       "type": "research",
-      "title": "James Kirby và cộng sự · Tone-melody correspondence in Vietnamese popular song — University of Edinburgh",
+      "title": "James Kirby và D. Robert Ladd · Tone-melody correspondence in Vietnamese popular song — University of Edinburgh",
       "use": "Quan hệ chuyển cao độ hai âm tiết trong ca khúc tân nhạc",
       "access": "Trang chỉ mục; mở trực tiếp không thành công. Dùng S14 bản hội nghị thay thế.",
       "status": "indexed_or_linked_direct_not_confirmed",
@@ -164,7 +164,7 @@
       "url": "https://www.isca-archive.org/tal_2016/kirby16_tal.html",
       "place": "INT",
       "type": "research",
-      "title": "Tone-melody correspondence in Vietnamese popular song — TAL 2016, ISCA Archive",
+      "title": "James Kirby và D. Robert Ladd · Tone-melody correspondence in Vietnamese popular song — TAL 2016, ISCA Archive",
       "use": "Nghiên cứu 20 ca khúc phổ thông, mô hình chiều chuyển động thanh và giai điệu",
       "access": "Đã mở tóm tắt; không lấy 77% làm quy tắc Vọng cổ.",
       "status": "opened_text_or_metadata",
@@ -176,7 +176,7 @@
       "url": "https://www.erudit.org/en/journals/is/2021-v41-n1-is09705/",
       "place": "CAN",
       "type": "journal",
-      "title": "Intersections 41(1), Other Soundings (2021) · Claiming Space: Structural aspects of heterophony in the Vietnamese tradition of Vọng Cổ Performance",
+      "title": "Intersections 41(1), Other Soundings (số đề năm 2021) · Claiming Space: Structural aspects of heterophony in the Vietnamese tradition of Vọng Cổ Performance (S16 ghi năm 2024)",
       "use": "Hòa đàn nhiều diễn giải trên chất liệu chung; nghiên cứu tương tác ba nghệ nhân",
       "access": "Đã mở mục lục và tóm tắt bài; lần tra tiếp gặp xác minh.",
       "status": "opened_text_or_metadata",
@@ -202,7 +202,7 @@
       "type": "research",
       "title": "Kiều Tấn · 100 Years of South Vietnamese Cải Lương Theatre and the Place of the Đàn Ghita Phím Lõm, AEMR 2 (2018), tr.88–91",
       "use": "Nhạc cụ phương Tây được địa phương hóa; tác giả đặt giả thuyết giao lưu khu vực",
-      "access": "Đã mở hội san mục lục, đoạn nội dung được lập chỉ mục; không sao chép bản nhạc.",
+      "access": "Đã mở hội san và mục lục, đoạn nội dung được lập chỉ mục; giả thuyết lịch sử chưa đối chiếu tài liệu gốc. Không sao chép bản nhạc.",
       "status": "opened_text_or_metadata",
       "checked_on": "2026-12-27",
       "reuse": "Trích dẫn metadata và diễn giải bằng lời riêng; không cấp quyền tái bản nhạc, lời, âm thanh."
@@ -466,7 +466,7 @@
       "type": "institutional_text",
       "title": "Viện Âm nhạc Việt Nam / ICHCAP · Đờn ca tài tử, a chamber music of Southern Vietnam",
       "use": "Giới thiệu nguồn nhạc lễ, nhạc Huế, nhạc cụ và hệ bài bản; metadata",
-      "access": "Đã mở trang văn bản; không truy cập media.",
+      "access": "Đã mở trang văn bản ở lượt biên soạn. Lần tái kiểm học thuật 27/12 truy cập trực tiếp bị giới hạn; nội dung mô tả vẫn có chỉ mục cơ quan, không khẳng định mở ổn định. Không truy cập media.",
       "status": "opened_text_or_metadata",
       "checked_on": "2026-12-27",
       "reuse": "Trích dẫn metadata và diễn giải bằng lời riêng; không cấp quyền tái bản nhạc, lời, âm thanh."
@@ -554,6 +554,42 @@
       "status": "opened_text_or_metadata",
       "checked_on": "2026-12-27",
       "reuse": "Dẫn metadata; không tải hoặc sao chép CD."
+    },
+    {
+      "id": "S47",
+      "url": "https://newt.phys.unsw.edu.au/jw/notes.html",
+      "place": "AUS",
+      "type": "theory",
+      "title": "University of New South Wales · Note names, MIDI numbers and frequencies",
+      "use": "Công thức tỷ số tần số và cent, giới hạn mô hình chia đều",
+      "access": "Đã mở mục How to do the calculation; đối chiếu S49.",
+      "status": "opened_text_or_metadata",
+      "checked_on": "2026-12-27",
+      "reuse": "Diễn giải công thức và ví dụ số độc lập, không lấy bảng hay âm thanh."
+    },
+    {
+      "id": "S48",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-6-hearing",
+      "place": "USA",
+      "type": "theory",
+      "title": "OpenStax · College Physics 2e, §17.6 Hearing",
+      "use": "Phân biệt cao độ cảm nhận, cường độ/độ lớn và âm sắc",
+      "access": "Đã mở mục 17.6, nội dung định nghĩa và mục tiêu học.",
+      "status": "opened_text_or_metadata",
+      "checked_on": "2026-12-27",
+      "reuse": "Diễn giải khái niệm âm học, không sao chép hình hay ví dụ."
+    },
+    {
+      "id": "S49",
+      "url": "https://caml.music.mcgill.ca/~gary/307/week1/node11.html",
+      "place": "CAN",
+      "type": "theory",
+      "title": "McGill University · Midi/Frequency Conversion",
+      "use": "Đối chứng độc lập công thức cent và mô hình MIDI chia đều",
+      "access": "Đã mở phần MIDI/Frequency Conversion; đối chiếu S47.",
+      "status": "opened_text_or_metadata",
+      "checked_on": "2026-12-27",
+      "reuse": "Diễn giải phép toán, không lấy nhạc hay audio."
     }
   ]
 }
