@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="README.md">Tiếng Việt</a> ·
+  <a href="docs/giao-trinh-vong-co/README.md">Vọng cổ curriculum (Vietnamese)</a> ·
   <a href="#start-here">Get started</a> ·
   <a href="docs/v3.2-khoi-dong.md">V3.2 lessons</a> ·
   <a href="#browse-the-20-compositions">20 compositions</a> ·
