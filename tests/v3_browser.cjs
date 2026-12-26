@@ -519,6 +519,7 @@ async function run() {
     await page.screenshot({path:"browser-evidence/v3-lesson-mobile.png", fullPage:true});
     console.log("PASS: saved mobile/tablet/desktop home and lesson visual snapshots");
 
+    await require("./accessibility_browser.cjs")(browser, BASE);
     await checkSearchAndRecovery(browser);
     await checkAutoUpdateNavigation(browser, false);
     await checkAutoUpdateNavigation(browser, true);

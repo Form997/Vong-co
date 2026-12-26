@@ -10,6 +10,8 @@
 
 **Bản chính thức: V3.6** · 20 bản Tổ, 30 hệ bản/dị bản · V3.7 đang chờ duyệt.
 
+**20/20** hồ sơ V2 có biên bản kiểm nguồn; **0/20** nghiệm thu diễn xướng.
+
 ## 1. Chức năng chính
 
 | Chức năng | Cách hoạt động |
@@ -17,7 +19,7 @@
 | Tra cứu 20 bản Tổ | Tìm, lọc theo nhóm và mở hồ sơ có nguồn. |
 | Tra cứu bài lý | Hồ sơ từng bài, đối chiếu tên, dị bản và tài liệu. |
 | Kiểm chứng tư liệu | Ghi nguồn, vị trí tham chiếu, mức xác minh và giới hạn. |
-| Tùy chọn đọc | Cỡ chữ, chế độ đọc gọn, lưu tùy chọn trên thiết bị. |
+| Tùy chọn đọc | Cỡ chữ, đọc gọn; nghe mô tả bằng giọng cục bộ của thiết bị (nếu có), chỉnh tốc độ; VI/EN cho menu và điều khiển. |
 | MCP cho AI | Tích hợp thử nghiệm chỉ đọc, truy vấn dữ liệu có nguồn. |
 
 [Danh mục 20 bản Tổ](docs/20-ban-to.md) · [Hồ sơ bài lý](ly/README.md) · [Sổ nguồn](docs/nguon-tham-khao.md)
