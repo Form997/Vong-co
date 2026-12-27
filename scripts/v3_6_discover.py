@@ -105,7 +105,7 @@ def normalize(item, provider, terms):
                 year = part["date-parts"][0][0]
             except (KeyError, IndexError, TypeError):
                 continue
-            if type(year) is int:
+            if type(year) is int and 1800 <= year <= 2100:
                 break
     year = year if type(year) is int and 1800 <= year <= 2100 else None
     return {
@@ -155,6 +155,19 @@ def load_api(url, *, auth=None, opener=None, sleep=time.sleep):
     raise RuntimeError("No response")
 
 
+def record_candidate(found, candidate):
+    """Combine evidence without replacing the first source or granting approval."""
+    existing = found.setdefault(candidate["candidate_id"], candidate)
+    sources = existing.setdefault("sources", [existing["source"]])
+    if candidate["source"] not in sources:
+        sources.append(candidate["source"])
+    if existing["year"] is None:
+        existing["year"] = candidate["year"]
+    elif candidate["year"] and candidate["year"] != existing["year"]:
+        years = existing.get("reported_years", [existing["year"]])
+        existing["reported_years"] = sorted(set(years + [candidate["year"]]))
+
+
 def scan(config, *, requester=load_api, openalex_key=None, at=None):
     found, errors = {}, []
     successful = 0
@@ -170,7 +183,7 @@ def scan(config, *, requester=load_api, openalex_key=None, at=None):
             for rec in records:
                 obj = normalize(rec, "crossref", config["title_match_phrases"])
                 if obj:
-                    found.setdefault(obj["candidate_id"], obj)
+                    record_candidate(found, obj)
             successful += 1
             counts["crossref"] += 1
         except (ValueError, RuntimeError, KeyError, TypeError):
@@ -186,7 +199,7 @@ def scan(config, *, requester=load_api, openalex_key=None, at=None):
                 for rec in records:
                     obj = normalize(rec, "openalex", config["title_match_phrases"])
                     if obj:
-                        found.setdefault(obj["candidate_id"], obj)
+                        record_candidate(found, obj)
                 successful += 1
                 counts["openalex"] += 1
             except (ValueError, RuntimeError, KeyError, TypeError):
@@ -213,11 +226,15 @@ def render_issue(result):
     if result["status"] != "complete":
         body += "**Quét chưa đầy đủ:** " + result["status"] + "\n\n"
     for row in result["candidates"]:
-        title = row["title"]
+        title = row["title"].replace("@", "＠").replace("#", "＃")
+        year = str(row["year"] or "?")
+        if row.get("reported_years"):
+            year = "năm cần đối chiếu " + " / ".join(map(str, row["reported_years"]))
+        providers = " + ".join(row.get("sources", [row["source"]]))
         for ch in ("[", "]", "*", "_", "|", "!", chr(96), "\\"):
             title = title.replace(ch, " ")
-        body += "- **" + title + "** (" + str(row["year"] or "?") + ") " + row["url"] + \
-                "\n  - " + row["candidate_id"] + " · " + row["source"] + " · chờ duyệt\n"
+        body += "- **" + title + "** (" + year + ") " + row["url"] + \
+                "\n  - " + row["candidate_id"] + " · " + providers + " · chờ duyệt\n"
     return body + ("\n**Chỉ cập nhật các hồ sơ bài qua PR do người kiểm định phê duyệt.**\n")
 
 
