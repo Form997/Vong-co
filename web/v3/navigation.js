@@ -22,6 +22,8 @@
       try { localStorage.setItem(key, JSON.stringify({size, focused})); } catch (_) { /* Optional persistence. */ }
     }
   }
+  const readingHero=document.querySelector('main > .hero, main > .detail-hero, main > .dossier-hero');
+  if(readingHero) readingHero.after(panel);
   panel.hidden = false;
   apply();
   panel.addEventListener('click', event => {
@@ -116,7 +118,12 @@
     'Thanh tác vụ thư viện':'Library navigation', 'Điều hướng':'Navigation',
     'HAI ĐẤT - về đầu trang':'HAI ĐẤT — back to top', 'HAI ĐẤT — trở về danh mục':'HAI ĐẤT — back to catalogue',
     'THƯ VIỆN DI SẢN ÂM NHẠC':'MUSICAL HERITAGE LIBRARY', 'Các bài lý':'Lý dossiers',
-    'V3 là gì?':'What is V3?', 'Khám phá thư viện':'Explore the library',
+    'Mở hồ sơ bản Tổ ↗':'Open work dossier ↗','← Về danh sách':'← Back to list',
+    'Tìm theo tên, tên khác, mã':'Find name, alias or ID','Vùng miền':'Region','Mức tư liệu':'Evidence level',
+    'Xóa lọc':'Clear filters','Hiển thị':'Show','24 mục / trang':'24 items / page','48 mục / trang':'48 items / page',
+    '← Trang trước':'← Previous page','Trang sau →':'Next page →','Phân trang danh mục':'Catalogue pagination',
+    'Ví dụ: lý cây bông':'Example: lý cây bông',
+    'Tra cứu bài lý':'Browse Lý', 'V3 là gì?':'What is V3?', 'Khám phá thư viện':'Explore the library',
     'Sổ nguồn tham khảo':'Source register', 'Pháp lý & quyền riêng tư':'Legal & privacy',
     'Pháp lý, quyền riêng tư và an ninh mạng':'Legal, privacy & security',
     'Dữ liệu JSON':'JSON data', 'Nhật ký V3':'V3 changelog', 'Đề xuất đính chính':'Suggest a correction',
@@ -153,7 +160,7 @@
     return null;
   };
   const chromeSelector = 'header nav,header .brand,.taskbar,main > nav,footer a,.hero-actions,.quick-links,'+
-    '.controls,#reset-filters,#result-count,#pieces,#detail,.reading-tools,.group-directory-grid';
+    '.controls,#reset-filters,#result-count,#pieces,#detail,.reading-tools,.group-directory-grid,#ly-filters,#ly-size-label,#ly-pagination';
   const originals = new WeakMap(), originalAttrs = new WeakMap(), originalLang = new WeakMap();
   function markLang(element) {
     if (!originalLang.has(element)) originalLang.set(element,element.getAttribute('lang'));
@@ -168,7 +175,7 @@
       while (walker.nextNode()) nodes.push(walker.currentNode);
       for (const node of nodes) {
         // Search results and research panels intentionally retain the source's names and descriptions.
-        if (node.parentElement.closest('#pieces,#detail,.group-directory-grid') && !node.parentElement.closest('.speech-actions')) continue;
+        if (node.parentElement.closest('#pieces,#detail,.group-directory-grid') && !node.parentElement.closest('.speech-actions,.detail-quick')) continue;
         if (!originals.has(node)) {
           const raw = node.nodeValue;
           const clean = raw.trim(), translated = translation(clean);
@@ -199,9 +206,10 @@
     for (const e of document.querySelectorAll('#filters button[data-group]:not([data-group="all"])')) e.lang='vi';
   }
 
-  const panel = make('div', undefined, 'speech-panel');
+  const panel = make('details', undefined, 'speech-panel');
   panel.id = 'hai-dat-listening';
-  panel.setAttribute('role','region');
+  const panelSummary = make('summary','Nghe nội dung · Ngôn ngữ (VI/EN)');
+  const panelInner = make('div', undefined, 'speech-inner');
   const languageLine = make('div', undefined, 'speech-settings');
   languageLine.setAttribute('role','group');
   const viButton = button('Tiếng Việt (VI)');
@@ -235,8 +243,20 @@
   live.setAttribute('role','status');
   live.setAttribute('aria-live','polite');
   live.setAttribute('aria-atomic','true');
-  panel.append(languageLine,languageHelp,title,scopeHelp,settings,availability,live);
-  main.prepend(panel);
+  panelInner.append(languageLine,languageHelp,title,scopeHelp,settings,availability,live);
+  panel.append(panelSummary,panelInner);
+  const scopedStatus=make("span",undefined,"speech-sr-status");
+  scopedStatus.setAttribute("role","status");
+  scopedStatus.setAttribute("aria-live","polite");
+  const hero = main.querySelector(':scope > .hero, :scope > .detail-hero, :scope > .dossier-hero');
+  const paths = main.querySelector(':scope > .heritage-paths');
+  if (paths || hero) (paths || hero).after(panel);
+  else {
+    const heading=main.querySelector(':scope > h1');
+    if (heading) heading.after(panel); else main.prepend(panel);
+  }
+
+  panel.after(scopedStatus);
 
   const api = ('speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function')
     ? window.speechSynthesis : null;
@@ -302,9 +322,11 @@
   function showStatus(key, detail='') {
     statusKey=key; statusDetail=detail;
     live.textContent=statusText();
+    if(!panel.open) scopedStatus.textContent=statusText();
   }
   function updateUI() {
     panel.lang = locale;
+    panelSummary.textContent=msg('Nghe nội dung · Ngôn ngữ (VI/EN)','Listen · Language (VI/EN)');
     panel.setAttribute('aria-label',msg('Ngôn ngữ giao diện và đọc nội dung','Interface language and read-aloud'));
     languageLine.setAttribute('aria-label',msg('Ngôn ngữ giao diện','Interface language'));
     languageLabel.textContent=msg('Ngôn ngữ giao diện','Interface language');

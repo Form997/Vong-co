@@ -29,6 +29,7 @@ module.exports = async function checkAccessibility(browser, BASE) {
     await p.waitForSelector('button.piece');
     const panel=p.locator('#hai-dat-listening');
     assert.ok(await panel.isVisible());
+    assert.equal(await panel.getAttribute('open'),null,'Reading settings are collapsed initially');
     assert.equal(await p.evaluate(()=>speechMock.calls.length),0,'No autoplay');
     assert.equal(await p.locator('button.piece').count(),20);
     assert.equal(await p.locator('.ly-card button').count(),0,'No nested interactive element');
@@ -53,6 +54,7 @@ module.exports = async function checkAccessibility(browser, BASE) {
     assert.equal(await detailPlay.innerText(),'Nghe nội dung');
     assert.equal(await detailPlay.count(),1);
     // Language toggles translate controls, not the research title or document language.
+    await panel.locator('summary').click();
     await panel.getByRole('button',{name:'English (EN)'}).click();
     assert.equal(await p.locator('.taskbar [data-task="search"] span').innerText(),'Search');
     assert.equal(await p.locator('#reset-filters').innerText(),'Clear filters');
@@ -71,6 +73,7 @@ module.exports = async function checkAccessibility(browser, BASE) {
     assert.equal(await p.locator('.taskbar [data-task="home"] span').innerText(),'Home');
     assert.equal(await p.locator('main>section .speech-actions').count(),await p.locator('main>section').count());
     // Voice selection is independent of UI language and exclusively local.
+    await panel.locator('summary').click();
     await p.locator('#speech-language').selectOption('en');
     await p.locator('#speech-rate').selectOption('0.9');
     const pagePlay=panel.locator('[data-speech="play"]');
@@ -107,6 +110,7 @@ module.exports = async function checkAccessibility(browser, BASE) {
     assert.match(spoke,/Chưa kiểm/);
     assert.doesNotMatch(spoke,/PRIVATE_TEST|Ký hiệu cuối dòng|Chữ kết ghi trong sổ V2/);
     assert.equal(await phrasePlay.innerText(),'Nghe nội dung');
+    await panel.locator('summary').click();
     assert.match(await panel.locator('[role="status"]').innerText(),/Đã đọc hết mục/);
     // Voice list may arrive asynchronously. No local voice => no speech.
     await p.evaluate(()=>speechMock.setVoices([{name:'Remote only',lang:'vi-VN',localService:false}]));
@@ -135,6 +139,7 @@ module.exports = async function checkAccessibility(browser, BASE) {
     });
     const p=await unsupported.newPage();
     await p.goto(new URL('../../ly/01-ly-cay-bong/',BASE).toString(),{waitUntil:'networkidle'});
+    await p.locator('#hai-dat-listening summary').click();
     assert.match(await p.locator('#hai-dat-listening').innerText(),/không hỗ trợ đọc bằng Web Speech/);
     assert.equal(await p.locator('#hai-dat-listening [data-speech="play"]').isDisabled(),true);
     await p.getByRole('button',{name:'English (EN)'}).click();

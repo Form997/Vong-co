@@ -167,24 +167,44 @@ async function run() {
     await page.locator('#ly-query').waitFor({state:'visible'});
     assert.equal(await page.locator('#danh-muc tbody tr').count(), 308);
     assert.equal(await page.locator('#ly-count').innerText(), '308 / 308 mục');
+    assert.equal(await page.locator('#danh-muc tbody tr:visible').count(),24);
+    const firstID=await page.locator('#danh-muc tbody tr:visible').first().getAttribute('id');
+    await page.locator('#ly-next').click();
+    assert.match(await page.locator('#ly-page').innerText(),/Trang 2 \/ 13/);
+    assert.notEqual(await page.locator('#danh-muc tbody tr:visible').first().getAttribute('id'),firstID);
+    await page.reload({waitUntil:'networkidle'});
+    assert.match(await page.locator('#ly-page').innerText(),/Trang 2 \/ 13/);
+    await page.locator('#ly-prev').click();
+    assert.equal(await page.locator('#danh-muc tbody tr:visible').first().getAttribute('id'),firstID);
+    await page.locator('#ly-size').selectOption('48');
+    assert.equal(await page.locator('#danh-muc tbody tr:visible').count(),48);
+    await page.locator('#ly-size').selectOption('24');
     assert.equal(await page.locator('#so-nguon li').count(), 75);
     await page.locator('#ly-query').fill('ly cay bong');
     assert.ok(await page.locator('#danh-muc tbody tr:visible').count() >= 1);
     assert.ok(await page.locator('#LY019').isVisible());
     await page.locator('#ly-reset').click();
     await page.locator('#ly-level').selectOption({label:'Mã thư mục'});
-    assert.equal(await page.locator('#danh-muc tbody tr:visible').count(), 82);
+    assert.equal(await page.locator('#ly-count').innerText(),'82 / 308 mục');
+    assert.equal(await page.locator('#danh-muc tbody tr:visible').count(),24);
+    await page.locator('#ly-size').selectOption('all');
+    assert.equal(await page.locator('#danh-muc tbody tr:visible').count(),82);
+    await page.locator('#ly-size').selectOption('24');
     await page.locator('#ly-reset').click();
     await page.locator('#ly-query').fill('zzzz_not_a_tune');
     assert.ok(await page.locator('#ly-empty').isVisible());
     await page.locator('#ly-reset').click();
+    const lastRow=await page.locator('#danh-muc tbody tr').last().getAttribute('id');
+    await page.goto(new URL('../../ly/?q=nonexistent#'+lastRow,BASE).toString(),{waitUntil:'networkidle'});
+    assert.ok(await page.locator('#'+lastRow).isVisible(),'Shared row URL reveals the correct page even with incompatible filters');
+    assert.match(await page.locator('#ly-page').innerText(),/Trang 13 \/ 13/);
     const originalViewport = page.viewportSize();
     await page.setViewportSize({width:390,height:844});
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1), false, 'Lý catalogue mobile width');
     await page.setViewportSize(originalViewport);
     assert.equal(await page.locator('audio,video,iframe').count(), 0);
     await page.goto(BASE,{waitUntil:'networkidle'});
-    console.log('PASS: 308 metadata-only lý entries, source links, unaccented search, filters and mobile');
+    console.log('PASS: 308 metadata-only lý entries, pagination, shared link, filters and mobile');
     await page.locator('#ly-dossier-002-link').click();
     assert.equal(await page.locator('.taskbar [aria-current]').getAttribute('data-task'), 'ly');
     await page.locator('.taskbar [data-task="search"]').click();
@@ -215,6 +235,21 @@ async function run() {
     await page.locator('button.tab[data-group="all"]').click();
     await expectCount(page, 20, "Reset filter");
     console.log("PASS: 6/7/3/4 family filters");
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('[data-piece-id="17"]').focus();
+    await page.locator('[data-piece-id="17"]').press("Enter");
+    assert.equal(await page.locator(".layout").getAttribute("data-preview-open"),"true");
+    assert.equal(await page.locator("#detail").evaluate(el=>el===document.activeElement),true);
+    assert.match(await page.locator(".detail-open").getAttribute("href"),/17-tu-dai-oan/);
+    await page.locator(".detail-back").click();
+    assert.equal(await page.locator('[data-piece-id="17"]').evaluate(el=>el===document.activeElement),true);
+    assert.equal(await page.locator(".layout").getAttribute("data-preview-open"),"false");
+    for(const width of [320,390,768,1440]){
+      await page.setViewportSize({width,height:844});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,"No horizontal overflow: "+width);
+    }
+    await page.setViewportSize({width:360,height:800});
+    console.log("PASS: responsive hero, keyboard preview and mobile return to selected card");
     // Four dedicated family pages must be navigable, source-linked and return 200.
     for (const [group, count] of groups) {
       const familyLink = page.locator('.group-directory-grid a[href="../../nhom/' + group + '/"]');
@@ -519,7 +554,8 @@ async function run() {
       assert.ok(bounds.scroll <= bounds.viewport + 1,
         "Horizontal overflow at " + width + ": " + JSON.stringify(bounds));
       assert.ok(bounds.hero > 250, "Hero unexpectedly narrow at " + width);
-      if (width <= 700) assert.equal(bounds.art, "none");
+      assert.equal(bounds.art, "grid");
+      if (width <= 700) assert.ok(await page.locator(".heritage-art").evaluate(el=>el.getBoundingClientRect().height)<=125.5,"Mobile art stays compact");
     }
     console.log("PASS: responsive layout at 360/390/768/1024/1366px, no horizontal overflow");
 
