@@ -54,9 +54,9 @@ def render_dossier(data):
 <title>'''+e(data['name'])+' · Hồ sơ '+e(data['id'])+''' · HAI ĐẤT</title>
 <meta name="description" content="Hồ sơ kiểm nguồn '''+e(data['name'],quote=True)+''': đối chiếu tư liệu, phân biệt các bản và theo dõi việc chưa kiểm chứng.">
 <link rel="canonical" href="https://form997.github.io/Vong-co/ly/'''+e(slug,quote=True)+'''/">
-<style>body{margin:0;background:#f7f3e8;color:#233d37;font:18px/1.7 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:24px}a{color:#176658;overflow-wrap:anywhere}h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.4rem)}h2{font-size:1.35rem}section{border-top:1px solid #b5c2b8;padding:16px 0}.status{background:#e9dfbf;padding:16px;border-left:4px solid #816322}li{margin:16px 0}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:10px;text-align:left;border:1px solid #b5c2b8;vertical-align:top}.table-scroll{overflow-x:auto}a:focus-visible{outline:3px solid #816322;outline-offset:4px}</style></head><body><main>
+<style>body{margin:0;background:#f7f3e8;color:#233d37;font:18px/1.7 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:24px}a{color:#176658;overflow-wrap:anywhere}h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.4rem)}h2{font-size:1.35rem}section{border-top:1px solid #b5c2b8;padding:16px 0}.status{background:#e9dfbf;padding:16px;border-left:4px solid #816322}li{margin:16px 0}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:10px;text-align:left;border:1px solid #b5c2b8;vertical-align:top}.table-scroll{overflow-x:auto}a:focus-visible{outline:3px solid #816322;outline-offset:4px}</style></head><body class="heritage-dossier"><main>
 <nav aria-label="Điều hướng"><a href="../../web/v3/">← Thư viện HAI ĐẤT</a> · Hồ sơ khác: '''+navigation+'''</nav>
-<p>HỒ SƠ BÀI LÝ · '''+e(data['id'])+'''</p><h1>'''+e(data['name'])+'''</h1>
+<header class="dossier-hero"><p>HỒ SƠ BÀI LÝ · '''+e(data['id'])+'''</p><h1>'''+e(data['name'])+'''</h1><p>Hồ sơ đối chiếu tư liệu và nguồn gốc</p></header>
 <p class="status"><strong>Đang nghiên cứu · Chưa nghiệm thu diễn xướng</strong><br>Ngày kiểm nguồn: '''+e(data['reviewed_on'])+'''</p>
 <p>'''+e(data['numbering_note'])+'''</p>'''+claims+comparison+'''
 <section><h2>Sổ nguồn</h2><ol>'''+sources+'''</ol></section>

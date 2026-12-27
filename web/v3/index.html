@@ -212,7 +212,7 @@ footer p{margin:0;font-size:12px;max-width:850px}
 @media(max-width:700px){.hero{min-height:0;padding:32px 24px}.hero h1{font-size:clamp(38px,9vw,54px)}.stats{margin-bottom:36px}.stat{padding:16px}.ly-cards{grid-template-columns:1fr}.ly-directory{margin:44px 0}.ly-card{padding:24px}.group-directory{margin:42px 0}.v36-sources{margin:42px 0 24px}.top-links a:not(:last-child){display:none}}
 </style>
 </head>
-<body>
+<body class="heritage-home">
   <a class="skip-link" href="#tra-cuu">Bỏ qua phần giới thiệu, tới tra cứu</a>
   <header class="top">
     <div class="container top-inner">
@@ -234,15 +234,46 @@ footer p{margin:0;font-size:12px;max-width:850px}
       <h1 id="hero-title">Giữ hồn tiếng đờn.<br><em>Mở lối tri thức.</em></h1>
       <p>Không chỉ là tên 20 bản Tổ. Một không gian để khám phá từng làn điệu, lần theo nguồn gốc, đối chiếu dị bản và học từng câu nhạc bằng chứng cứ.</p>
       <div class="hero-actions">
-        <a class="primary" href="#tra-cuu">Khám phá thư viện <span aria-hidden="true">↗</span></a>
-        <a class="secondary" href="https://github.com/Form997/Vong-co/blob/main/docs/nguon-tham-khao.md" target="_blank" rel="noopener noreferrer">Sổ nguồn tham khảo</a>
+        <a class="primary" href="#tra-cuu">Khám phá thư viện <span aria-hidden="true">↗︎</span></a>
+        <a class="secondary" href="../../ly/">Tra cứu bài lý <span aria-hidden="true">↗︎</span></a>
       </div></div>
       <div class="hero-art" aria-hidden="true">
-        <div class="art-axis">BẢN TỔ · NAM BỘ · TƯ LIỆU</div>
-        <div class="art-disc"><strong>20</strong></div>
-        <div class="art-corner">Dấu xưa còn đó<br>Tiếng đờn còn vang</div>
+        <svg class="heritage-art" viewBox="0 0 520 390" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <defs>
+            <radialGradient id="sun-wash"><stop stop-color="#f4da97" stop-opacity=".65"/><stop offset="1" stop-color="#dfb977" stop-opacity=".12"/></radialGradient>
+            <linearGradient id="wood" x1="0" x2="1"><stop stop-color="#9f6035"/><stop offset=".48" stop-color="#eac78a"/><stop offset="1" stop-color="#8e522d"/></linearGradient>
+            <pattern id="woven" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 0 22 22M22 0 0 22" stroke="#d3b77d" opacity=".18" stroke-width=".6"/></pattern>
+          </defs>
+          <rect x="18" y="17" width="484" height="356" rx="178" fill="url(#woven)" stroke="#eac58b" stroke-opacity=".36"/>
+          <circle cx="309" cy="182" r="135" fill="url(#sun-wash)" stroke="#ebcb94" stroke-opacity=".6"/>
+          <circle cx="309" cy="182" r="147" stroke="#e7c78e" stroke-opacity=".25" stroke-dasharray="2 7"/>
+          <g stroke="#e5c68e" stroke-width="1.3" opacity=".43">
+            <path d="M36 254c83-20 130 26 218 3s161-9 227 2M27 280c84-20 135 24 227 0s149-8 237 6M33 307c101-16 148 14 239-7s140-5 216 6M50 332c92-13 130 14 204-3s145-5 210 9"/>
+            <path d="M420 235v-62m0 17c-13-34-35-51-53-55m53 49c8-32 29-49 54-52m-54 38c-19-15-39-14-59-10m59 14c16-19 38-22 58-16M96 244v-48m0 10c-13-27-27-34-43-34m43 32c9-25 21-36 39-36"/>
+            <path d="M369 286h76l-12 9h-52zM400 286l8-13 8 13"/>
+          </g>
+          <g transform="rotate(28 233 203)">
+            <circle cx="221" cy="246" r="79" fill="#583623" stroke="#eccb8f" stroke-width="2"/>
+            <circle cx="221" cy="246" r="71" fill="url(#wood)" stroke="#e7c38a" stroke-width="1.5"/>
+            <circle cx="221" cy="246" r="59" fill="#ad784a" stroke="#71452d" stroke-opacity=".65"/>
+            <path d="M178 253q43-33 86 0m-79 17q36-25 72 0" stroke="#e7bd83" stroke-opacity=".6"/>
+            <path d="M211 167V43h20v124" fill="#6d462e" stroke="#edcc94" stroke-width="1.5"/>
+            <rect x="207" y="27" width="28" height="28" rx="9" fill="#946139" stroke="#e9c48a"/>
+            <path d="M212 37h-20m43 10h18" stroke="#e9c48a" stroke-width="6" stroke-linecap="round"/>
+            <path d="M216 45v236m10-236v236" stroke="#fff0c8" stroke-width="1.2"/>
+            <path d="M210 88h22m-22 16h22m-22 13h22m-22 12h22m-22 11h22m-22 10h22m-22 10h22" stroke="#e2b97e" stroke-width="2.5"/>
+            <path d="M198 282h47" stroke="#573722" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <path d="M42 186h22m-11-11v22M441 79h26m-13-13v26" stroke="#ead2a1" stroke-opacity=".75"/>
+        </svg>
+        <div class="art-caption"><span>TIẾNG ĐỜN · SÔNG NƯỚC</span><span>Minh họa cách điệu</span></div>
       </div>
     </section>
+    <div class="heritage-paths" aria-label="Chọn hướng khám phá">
+      <a href="#tra-cuu" class="path-card"><span class="path-index">01</span><span><strong>20 bản Tổ</strong><small>Tra tên, hệ bản, chỉ mục câu</small></span><span class="path-arrow" aria-hidden="true">↗︎</span></a>
+      <a href="../../ly/" class="path-card"><span class="path-index">02</span><span><strong>308 mục bài lý</strong><small>Tìm tên, vùng miền, dẫn nguồn</small></span><span class="path-arrow" aria-hidden="true">↗︎</span></a>
+      <a href="#nguon" class="path-card"><span class="path-index">03</span><span><strong>Góc nghiên cứu</strong><small>Nguồn và mức kiểm chứng</small></span><span class="path-arrow" aria-hidden="true">↗︎</span></a>
+    </div>
     <aside class="notice" role="note">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z" stroke-width="1.5"/><path d="M12 9v5m0 3v1" stroke-width="1.5"/></svg>
       <div><strong>Dữ liệu nghiên cứu, chưa phải bản diễn xướng chuẩn.</strong> Đã mở 20/20 hồ sơ kiểm nguồn V2; 0/20 bài được nghiệm thu diễn xướng. Không tự sao chép ký âm, lời ca hoặc bản thu có bản quyền.</div>
@@ -293,13 +324,13 @@ footer p{margin:0;font-size:12px;max-width:850px}
           </label>
         </div>
       </div>
-      <p><button type="button" class="tab" id="reset-filters">Xóa bộ lọc</button>
+      <p class="result-toolbar"><button type="button" class="tab" id="reset-filters">Xóa bộ lọc</button>
         <span class="hint">Đường dẫn trên thanh địa chỉ giữ bộ lọc để bạn chia sẻ hoặc mở lại.</span></p>
       <div class="layout">
         <div id="pieces" class="pieces" aria-label="Danh sách 20 bản Tổ" aria-live="polite">
           <p class="empty">Đang nạp danh mục V3 từ dữ liệu JSON...</p>
         </div>
-        <aside class="detail" id="detail" aria-label="Thông tin bản Tổ" aria-live="polite">
+        <aside class="detail" id="detail" tabindex="-1" aria-label="Thông tin bản Tổ" aria-live="polite">
           <div class="tag">Hồ sơ chuyên đề</div>
           <h3>Khám phá từng giai điệu</h3>
           <p>Chọn một tác phẩm bên trái để mở nhanh hồ sơ, nguồn tham khảo và các hệ bản đang được nghiên cứu.</p>
@@ -310,7 +341,7 @@ footer p{margin:0;font-size:12px;max-width:850px}
       <div class="eyebrow">Từng bài · Từng nguồn</div>
       <h2 id="ly-title">Những điệu lý quê mình</h2>
       <p>Tra cứu 308 mục bài lý theo tên, vùng miền và nguồn. Hai hồ sơ chi tiết đang được đối chiếu riêng.</p>
-      <p><a id="ly-catalog-link" class="ly-card" href="../../ly/"><strong>Mở danh mục 308 mục bài lý ↗</strong><br><span class="ly-meta">75 nguồn · Không lời ca, ký âm hay âm thanh · Chưa đủ 469 điệu</span></a></p>
+      <div class="ly-feature"><a id="ly-catalog-link" class="ly-card" href="../../ly/"><span class="ly-number">THƯ MỤC NGHIÊN CỨU · 75 NGUỒN</span><h3>Mở danh mục 308 mục bài lý ↗</h3><span class="ly-meta">75 nguồn · Không lời ca, ký âm hay âm thanh · Chưa đủ 469 điệu</span></a></div>
       <div class="ly-cards">
         <a id="ly-dossier-link" class="ly-card" href="../../ly/01-ly-cay-bong/"><span class="ly-number">01 / BÀI LÝ</span><h3>Lý cây bông</h3><p>Đối chiếu bản ký âm và tư liệu diễn xướng.</p><span class="ly-meta">4 nguồn · Đang nghiên cứu <b aria-hidden="true">↗</b></span></a>
         <a id="ly-dossier-002-link" class="ly-card" href="../../ly/02-ly-con-sao-go-cong/"><span class="ly-number">02 / BÀI LÝ</span><h3>Lý con sáo Gò Công</h3><p>Phân biệt các bản và cách đếm câu theo từng nguồn.</p><span class="ly-meta">6 nguồn · Đang nghiên cứu <b aria-hidden="true">↗</b></span></a>
@@ -403,10 +434,13 @@ footer p{margin:0;font-size:12px;max-width:850px}
     }
     function updateList() {
       const list = matchingItems(), container = byId("pieces");
+      container.closest(".layout").dataset.previewOpen = "false";
       container.replaceChildren();
       byId("result-count").textContent = list.length + " / 20 bài phù hợp";
       for (const item of list) {
         const card = node("button","piece"); card.type = "button";
+        card.dataset.pieceId = String(item.id); card.dataset.family = item.family;
+        card.setAttribute("aria-controls", "detail");
         card.setAttribute("aria-pressed",String(state.selected === item.id));
         const hasLesson = state.lessons?.items.some(x => x.piece_id === item.id);
         card.append(node("span","num",String(item.id).padStart(2,"0")),
@@ -416,9 +450,15 @@ footer p{margin:0;font-size:12px;max-width:850px}
             hasLesson ? "◉ Có chỉ mục câu V3.5" : "◌ Chờ đối chiếu sổ V2"));
         card.addEventListener("click", () => {
           state.selected = item.id;
-          updateList(); updateDetail();
+          for (const candidate of container.querySelectorAll(".piece"))
+            candidate.setAttribute("aria-pressed", String(Number(candidate.dataset.pieceId) === item.id));
+          updateDetail();
           history.replaceState(null,"","#bai-" + String(item.id).padStart(2,"0"));
-          if (window.matchMedia("(max-width: 960px)").matches) byId("detail").scrollIntoView({behavior:"smooth",block:"start"});
+          if (window.matchMedia("(max-width: 960px)").matches) {
+            container.closest(".layout").dataset.previewOpen = "true";
+            byId("detail").focus({preventScroll:true});
+            byId("detail").scrollIntoView({block:"start"});
+          }
         });
         container.append(card);
       }
@@ -442,6 +482,17 @@ footer p{margin:0;font-size:12px;max-width:850px}
       const pills=node("div","pills");
       pills.append(node("span","pill neutral","Hồ sơ nguồn V2: đã mở"),node("span","pill","Diễn xướng: chờ nghiệm thu"),node("span","pill","Quyền: chưa xác minh"));
       detail.append(pills,node("p","",item.research_note));
+      const quick=node("div","detail-quick");
+      const open=node("a","detail-open","Mở hồ sơ bản Tổ ↗");
+      open.href="../../bai/" + encodeURIComponent(item.slug) + "/";
+      const back=node("button","detail-back","← Về danh sách");
+      back.type="button";
+      back.addEventListener("click", () => {
+        byId("pieces").closest(".layout").dataset.previewOpen = "false";
+        const card=byId("pieces").querySelector('[data-piece-id="' + item.id + '"]');
+        if (card) { card.focus({preventScroll:true}); card.scrollIntoView({block:"center"}); }
+      });
+      quick.append(open,back); detail.append(quick);
       const caption=node("div","tag","Các hệ đang được đối chiếu");caption.style.marginTop="19px";detail.append(caption);
       for(const v of item.variants) {
         const wrapper=node("section","variant");
