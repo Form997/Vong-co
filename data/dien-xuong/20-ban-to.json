@@ -1,0 +1,642 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-28",
+  "scope": "Chỉ dẫn liên kết YouTube công khai theo metadata tiêu đề/mô tả và người đăng; không tải, nhúng hoặc phát bản ghi, không thẩm định hình, tiếng đờn, lời ca, nhịp, lòng bản hoặc quyền tái bản.",
+  "pieces": [
+    {
+      "piece_id": 1,
+      "slug": "01-luu-thuy-truong",
+      "title": "Lưu Thủy Trường",
+      "links": [
+        {
+          "video_id": "HwFwvw-QrBE",
+          "date": "2026-06-27",
+          "variant": "Lưu Thủy Trường",
+          "scope": "Chưa rõ số câu; buổi giao lưu được kênh ghi hình",
+          "kind": "Ghi hình giao lưu (kênh mô tả)",
+          "artist": "Văn Niền; Văn Ngoạn; Anh Thi",
+          "title": "Thể điệu: Lưu Thủy Trường | Nhan đề: Hòn Vọng Phu | Tài tử ca: Văn Niền",
+          "channel": "Giai Điệu Dân Gian",
+          "channel_url": "https://www.youtube.com/@GiaiDieuDanGian",
+          "watch_url": "https://www.youtube.com/watch?v=HwFwvw-QrBE",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        },
+        {
+          "video_id": "YQZieEUKYJA",
+          "date": "2020-05-26",
+          "variant": "Lưu Thủy Trường",
+          "scope": "Chưa rõ số câu",
+          "kind": "Hòa tấu",
+          "artist": "Thanh Vân (đàn tranh)",
+          "title": "Lưu Thủy Trường đờn ca tài tử Hòa Tấu Thanh Vân đàn tranh",
+          "channel": "Thanh Vân Đàn Tranh Official",
+          "channel_url": "https://www.youtube.com/@thanhvanantranh5305",
+          "watch_url": "https://www.youtube.com/watch?v=YQZieEUKYJA",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 2,
+      "slug": "02-phu-luc-chan",
+      "title": "Phú Lục Chấn",
+      "links": [
+        {
+          "video_id": "uk54ghRsRs0",
+          "date": "2020-03-16",
+          "variant": "Phú Lục Chấn",
+          "scope": "Trọn bản theo người đăng",
+          "kind": "Hòa tấu",
+          "artist": "Văn Môn, Út Tỵ, Duy Kim, Huỳnh Tuấn",
+          "title": "Phú lục chấn ( trọn bản) ,Văn Môn cùng ban nhạc Quê Mẹ",
+          "channel": "Phạm Văn Môn",
+          "channel_url": "https://www.youtube.com/@Vanmon",
+          "watch_url": "https://www.youtube.com/watch?v=uk54ghRsRs0",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 3,
+      "slug": "03-binh-ban-chan",
+      "title": "Bình Bán Chấn",
+      "links": [
+        {
+          "video_id": "VRi9SLeBx9g",
+          "date": "2023-11-01",
+          "variant": "Bình Bán Chấn",
+          "scope": "Chưa rõ số câu",
+          "kind": "Ca và dàn đờn",
+          "artist": "Thanh Tuyết; Út Tỵ, Duy Kim, Văn Ngọc, Hoàng Sương",
+          "title": "Bình Bán Chấn - Vọng Chinh Phu | NNND Thanh Tuyết | Đờn Ca Tài Tử Nam Bộ",
+          "channel": "NNND Thanh Tuyết",
+          "channel_url": "https://www.youtube.com/@NNNDThanhTuyet",
+          "watch_url": "https://www.youtube.com/watch?v=VRi9SLeBx9g",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 4,
+      "slug": "04-co-ban-van",
+      "title": "Cổ Bản",
+      "links": [
+        {
+          "video_id": "_-t0kfPPxoU",
+          "date": "2022-08-24",
+          "variant": "Cổ Bản Vắn",
+          "scope": "Chưa rõ số câu; không thay cho bản Trường",
+          "kind": "Hòa tấu",
+          "artist": "Thành Trí, Huỳnh Tiến, Hữu Đức, Trung Thiện",
+          "title": "Hòa tấu Cổ Bản Vắn (Nnưt Thành Trí,Huỳnh Tiến, Hữu Đức, Trung Thiện)",
+          "channel": "PHAN THÀNH TRÍ",
+          "channel_url": "https://www.youtube.com/@PHANTH%C3%80NHTR%C3%8D",
+          "watch_url": "https://www.youtube.com/watch?v=_-t0kfPPxoU",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        },
+        {
+          "video_id": "0eU2lv7oUIY",
+          "date": "2019-08-10",
+          "variant": "Cổ Bản Trường",
+          "scope": "68 câu theo mô tả; bản thứ hai trong tuyển 4 bài, chưa có mốc giờ; đăng lại tư liệu đĩa Long An 2006",
+          "kind": "Tư liệu hòa tấu đăng trên YouTube",
+          "artist": "Ba Tu, Út Tị, Hoàng Cơ Thụy, Quang Dũng, Duy Kim",
+          "title": "Hòa tấu Bốn bài Bắc lớn - Đờn Ca Tài Tử",
+          "channel": "Thư Viện Diễn Xướng Nam Bộ Lục Tỉnh Cầm Ca",
+          "channel_url": "https://www.youtube.com/@thuviendienxuongnambolucti2209",
+          "watch_url": "https://www.youtube.com/watch?v=0eU2lv7oUIY",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 5,
+      "slug": "05-xuan-tinh-chan",
+      "title": "Xuân Tình Chấn",
+      "links": [
+        {
+          "video_id": "Fya08IZu9FA",
+          "date": "2019-11-13",
+          "variant": "Xuân Tình Chấn",
+          "scope": "Trích lớp 1",
+          "kind": "Đờn guitar",
+          "artist": "Văn Môn",
+          "title": "#Xuân tình chấn lớp 1- #ghita #Văn Môn",
+          "channel": "Phạm Văn Môn",
+          "channel_url": "https://www.youtube.com/@Vanmon",
+          "watch_url": "https://www.youtube.com/watch?v=Fya08IZu9FA",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 6,
+      "slug": "06-tay-thi-van",
+      "title": "Tây Thi",
+      "links": [
+        {
+          "video_id": "s2etckTiX10",
+          "date": "2022-09-11",
+          "variant": "Tây Thi",
+          "scope": "3 lớp theo tiêu đề; chưa rõ Vắn hay Trường",
+          "kind": "Bản đăng trên YouTube",
+          "artist": "DiDi Đờn Ca Tài Tử (người đăng)",
+          "title": "TÂY THI - 3 LỚP | 20 BÀI BẢN TỔ ĐỜN CA TÀI TỬ NAM BỘ",
+          "channel": "DiDi Đờn Ca Tài Tử",
+          "channel_url": "https://www.youtube.com/@DiDiDonCaTaiTu",
+          "watch_url": "https://www.youtube.com/watch?v=s2etckTiX10",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        },
+        {
+          "video_id": "0eU2lv7oUIY",
+          "date": "2019-08-10",
+          "variant": "Tây Thi Trường",
+          "scope": "52 câu theo mô tả; bản thứ tư trong tuyển 4 bài, chưa có mốc giờ; đăng lại tư liệu đĩa Long An 2006",
+          "kind": "Tư liệu hòa tấu đăng trên YouTube",
+          "artist": "Ba Tu, Út Tị, Hoàng Cơ Thụy, Quang Dũng, Duy Kim",
+          "title": "Hòa tấu Bốn bài Bắc lớn - Đờn Ca Tài Tử",
+          "channel": "Thư Viện Diễn Xướng Nam Bộ Lục Tỉnh Cầm Ca",
+          "channel_url": "https://www.youtube.com/@thuviendienxuongnambolucti2209",
+          "watch_url": "https://www.youtube.com/watch?v=0eU2lv7oUIY",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 7,
+      "slug": "07-xang-xe",
+      "title": "Xàng Xê",
+      "links": [
+        {
+          "video_id": "GS6UedsW09A",
+          "date": "2019-11-02",
+          "variant": "Xàng Xê",
+          "scope": "Trích 8 câu, nhịp 8; không thay nhịp tư",
+          "kind": "Đờn guitar",
+          "artist": "Văn Môn",
+          "title": "#Xàng xê  8 câu nhịp 8  -  #Guitare #Văn Môn",
+          "channel": "Phạm Văn Môn",
+          "channel_url": "https://www.youtube.com/@Vanmon",
+          "watch_url": "https://www.youtube.com/watch?v=GS6UedsW09A",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 8,
+      "slug": "08-ngu-doi-thuong",
+      "title": "Ngũ Đối Thượng",
+      "links": [
+        {
+          "video_id": "s-dB9q1Im3Q",
+          "date": "2024-08-18",
+          "variant": "Ngũ Đối Thượng",
+          "scope": "61 câu theo tiêu đề",
+          "kind": "Đờn ca tài tử",
+          "artist": "Kim Hân, Quốc Trung",
+          "title": "Đờn ca tài tử (16):NGŨ ĐỐI THƯỢNG (61 câu)-Kim Hân & Quốc Trung guitarI Bài Ơn Nghĩa Sinh Thành",
+          "channel": "Kim Hân Vlog",
+          "channel_url": "https://www.youtube.com/@KimHancacocailuong",
+          "watch_url": "https://www.youtube.com/watch?v=s-dB9q1Im3Q",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 9,
+      "slug": "09-ngu-doi-ha",
+      "title": "Ngũ Đối Hạ",
+      "links": [
+        {
+          "video_id": "NGXYAP_bJCQ",
+          "date": "2020-08-07",
+          "variant": "Ngũ Đối Hạ",
+          "scope": "Trọn bản theo người đăng; video ghép Ngũ Đối Hạ và Long Đăng",
+          "kind": "Hòa tấu",
+          "artist": "Văn Môn, Út Tỵ, Duy Kim, Huỳnh Tuấn",
+          "title": "Ngũ đối hạ (trọn bản) & Long đăng (trọn bản). Văn Môn hòa đờn cùng ban nhạc Quê Mẹ.",
+          "channel": "Phạm Văn Môn",
+          "channel_url": "https://www.youtube.com/@Vanmon",
+          "watch_url": "https://www.youtube.com/watch?v=NGXYAP_bJCQ",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 10,
+      "slug": "10-long-dang",
+      "title": "Long Đăng",
+      "links": [
+        {
+          "video_id": "NGXYAP_bJCQ",
+          "date": "2020-08-07",
+          "variant": "Long Đăng",
+          "scope": "Trọn bản theo người đăng; bản thứ hai trong video, chưa có mốc giờ",
+          "kind": "Hòa tấu",
+          "artist": "Văn Môn, Út Tỵ, Duy Kim, Huỳnh Tuấn",
+          "title": "Ngũ đối hạ (trọn bản) & Long đăng (trọn bản). Văn Môn hòa đờn cùng ban nhạc Quê Mẹ.",
+          "channel": "Phạm Văn Môn",
+          "channel_url": "https://www.youtube.com/@Vanmon",
+          "watch_url": "https://www.youtube.com/watch?v=NGXYAP_bJCQ",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 11,
+      "slug": "11-long-ngam",
+      "title": "Long Ngâm",
+      "links": [
+        {
+          "video_id": "vzPdYw2A6Q8",
+          "date": "2019-11-03",
+          "variant": "Long Ngâm",
+          "scope": "Mục hòa ca Long Ngâm trong chương trình Liên Nam + Long Ngâm; chưa có mốc giờ",
+          "kind": "Chương trình biểu diễn tại Nhạc viện Thượng Hải, 07/2013 theo kênh",
+          "artist": "Út Tỵ, Huỳnh Khải, Duy Kim, Văn Môn, Hải Phượng, Trường Giang, Minh Đức, Mai Thanh Mai",
+          "title": "Hòa tấu Liên Nam + hòa ca Long Ngâm - CT BD ĐCTT tại Nhạc Viện Thượng Hải  TQ tháng 7 năm 2013",
+          "channel": "Phạm Văn Môn",
+          "channel_url": "https://www.youtube.com/@Vanmon",
+          "watch_url": "https://www.youtube.com/watch?v=vzPdYw2A6Q8",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 12,
+      "slug": "12-van-gia",
+      "title": "Vạn Giá",
+      "links": [
+        {
+          "video_id": "Rxvbpbt4p2c",
+          "date": "2021-06-26",
+          "variant": "Vạn Giá",
+          "scope": "Mục 24:00; chưa rõ số câu",
+          "kind": "Độc tấu đàn kìm",
+          "artist": "Huỳnh Hữu Trí",
+          "start": 1440,
+          "title": "Đờn Ca Tài Tử | Tổng hợp độc tấu đàn kìm | NNUT Huỳnh Hữu Trí",
+          "channel": "Đờn Ca Tài Tử",
+          "channel_url": "https://www.youtube.com/@doncataitu",
+          "watch_url": "https://www.youtube.com/watch?v=Rxvbpbt4p2c&t=1440s",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        },
+        {
+          "video_id": "pXX0cX54rIY",
+          "date": "2022-10-19",
+          "variant": "Vạn Giá",
+          "scope": "22 câu theo tiêu đề",
+          "kind": "Đờn ca tài tử",
+          "artist": "DiDi Kang (theo tiêu đề)",
+          "title": "VẠN GIÁ - 22 CÂU | 20 BÀI BẢN TỔ ĐỜN CA TÀI TỬ NAM BỘ | DIDI KANG",
+          "channel": "DiDi Đờn Ca Tài Tử",
+          "channel_url": "https://www.youtube.com/@DiDiDonCaTaiTu",
+          "watch_url": "https://www.youtube.com/watch?v=pXX0cX54rIY",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 13,
+      "slug": "13-tieu-khuc",
+      "title": "Tiểu Khúc",
+      "links": [
+        {
+          "video_id": "8GtiOBwgdZo",
+          "date": "2023-12-01",
+          "variant": "Tiểu Khúc",
+          "scope": "Trọn bài theo tiêu đề",
+          "kind": "Hòa tấu",
+          "artist": "Duy Kim, Thiện Đức, Hoàng Đỗ, Phú Quý",
+          "title": "Hòa tấu: Thể điệu Tiểu Khúc (Trọn bài) Duy Kim: Tranh. Thiện Đức: Kìm. Hoàng Đỗ: Guitar. Phú Quý: Cò",
+          "channel": "CLB ĐCTT Thiện Đức",
+          "channel_url": "https://www.youtube.com/@clbdcttthienduc",
+          "watch_url": "https://www.youtube.com/watch?v=8GtiOBwgdZo",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 14,
+      "slug": "14-nam-xuan",
+      "title": "Nam Xuân",
+      "links": [
+        {
+          "video_id": "9CVqIyDedHU",
+          "date": "2020-04-04",
+          "variant": "Nam Xuân",
+          "scope": "Trọn bản theo người đăng",
+          "kind": "Hòa tấu",
+          "artist": "Văn Môn, Út Tỵ, Duy Kim, Huỳnh Tuấn",
+          "title": "Nam xuân (trọn bản) : #Văn Môn cùng ban nhạc Quê Mẹ",
+          "channel": "Phạm Văn Môn",
+          "channel_url": "https://www.youtube.com/@Vanmon",
+          "watch_url": "https://www.youtube.com/watch?v=9CVqIyDedHU",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 15,
+      "slug": "15-nam-ai",
+      "title": "Nam Ai",
+      "links": [
+        {
+          "video_id": "BDhuNt7K1Uk",
+          "date": "2019-10-21",
+          "variant": "Nam Ai",
+          "scope": "Trích trong liên khúc 3 bản Nam; chưa có mốc giờ, không thay bản 68/84 câu",
+          "kind": "Chương trình biểu diễn tại Paris, 03/2014 theo kênh",
+          "artist": "Út Tỵ, Duy Kim, Văn Môn, Huỳnh Tuấn",
+          "title": "Hòa tấu \"Liên Nam\" Trích từ 3 bản Nam Xuân , Nam ai & Nam đão - CT ĐCTT tại Paris 3/2014",
+          "channel": "Phạm Văn Môn",
+          "channel_url": "https://www.youtube.com/@Vanmon",
+          "watch_url": "https://www.youtube.com/watch?v=BDhuNt7K1Uk",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        },
+        {
+          "video_id": "_OF4m303JDI",
+          "date": "2025-01-20",
+          "variant": "Nam Ai",
+          "scope": "43 câu theo tiêu đề; không phải xác nhận hệ 68/84 câu",
+          "kind": "Ca",
+          "artist": "Kim Hân Vlog (người đăng)",
+          "title": "Thể điệu NAM AI (43 CÂU)_BÁ NHA TỬ KỲ_Cô thợ may tầm sư học đạoI Ai là Bá Nha ai là Tử Kỳ_Baìhát hay",
+          "channel": "Kim Hân Vlog",
+          "channel_url": "https://www.youtube.com/@KimHancacocailuong",
+          "watch_url": "https://www.youtube.com/watch?v=_OF4m303JDI",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 16,
+      "slug": "16-dao-ngu-cung",
+      "title": "Đảo Ngũ Cung",
+      "links": [
+        {
+          "video_id": "898N3xjhKcw",
+          "date": "2020-03-08",
+          "variant": "Đảo Ngũ Cung",
+          "scope": "Trọn bản theo người đăng; chưa xác định hệ 67/68 câu",
+          "kind": "Hòa tấu",
+          "artist": "Văn Môn, Út Tỵ, Duy Kim, Huỳnh Tuấn",
+          "title": "Đảo ngũ cung (trọn bản)- Văn Môn cùng ban nhạc Quê Mẹ",
+          "channel": "Phạm Văn Môn",
+          "channel_url": "https://www.youtube.com/@Vanmon",
+          "watch_url": "https://www.youtube.com/watch?v=898N3xjhKcw",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 17,
+      "slug": "17-tu-dai-oan",
+      "title": "Tứ Đại Oán",
+      "links": [
+        {
+          "video_id": "GZibi9IVgpI",
+          "date": "2020-08-01",
+          "variant": "Tứ Đại Oán",
+          "scope": "Chưa xác định số câu; tên bài ca Bá Lý Hề",
+          "kind": "Ca",
+          "artist": "Phương Hồng Thủy",
+          "title": "NSƯT Phương Hồng Thủy ca bài tổ điệu Tứ Đại Oán: Bá Lý Hề",
+          "channel": "Media Service247",
+          "channel_url": "https://www.youtube.com/@MediaService247",
+          "watch_url": "https://www.youtube.com/watch?v=GZibi9IVgpI",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 18,
+      "slug": "18-phung-hoang",
+      "title": "Phụng Hoàng",
+      "links": [
+        {
+          "video_id": "BR4HapZ5W6Y",
+          "date": "2022-01-02",
+          "variant": "Phụng Hoàng",
+          "scope": "Trích 8 câu chuyển Vọng cổ; không đồng nhất Phụng Hoàng Lai Nghi",
+          "kind": "Hòa tấu",
+          "artist": "Văn Hải, Phạm Dũng",
+          "title": "Hòa tấu PHỤNG HOÀNG 8 câu qua VỌNG CỔ 5,6 dây Đào | Nhạc Sĩ Văn Hải - Nhạc sĩ Phạm Dũng",
+          "channel": "Nhạc Sĩ Văn Hải",
+          "channel_url": "https://www.youtube.com/@danhcamvanhai",
+          "watch_url": "https://www.youtube.com/watch?v=BR4HapZ5W6Y",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        },
+        {
+          "video_id": "JobUBub_pzc",
+          "date": "2019-06-03",
+          "variant": "Phụng Hoàng Lai Nghi",
+          "scope": "Dị bản ghi riêng; chưa xác định số câu, không gộp với Phụng Hoàng",
+          "kind": "Ca và dàn đờn",
+          "artist": "Kim Thanh, Út Tỵ, Duy Kim, Trường Giang, Văn Sơn, Quang Dũng",
+          "title": "Đờn Ca Tài Tử: Phụng Hoàng Lai Nghi - NNƯT Kim Thanh",
+          "channel": "Nguyễn Tuấn Khanh 95131",
+          "channel_url": "https://www.youtube.com/@NguyenTuanKhanh-fx1fz",
+          "watch_url": "https://www.youtube.com/watch?v=JobUBub_pzc",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 19,
+      "slug": "19-giang-nam",
+      "title": "Giang Nam Cửu Khúc",
+      "links": [
+        {
+          "video_id": "AN17ADtG9EI",
+          "date": "2020-09-19",
+          "variant": "Giang Nam Cửu Khúc",
+          "scope": "Trích lớp 3–4",
+          "kind": "Độc tấu đàn kìm",
+          "artist": "Huỳnh Hữu Trí",
+          "title": "Đờn ca tài tử - Bài Giang Nam Cửu Khúc lớp 3-4 - NNƯT Huỳnh Hữu Trí độc tấu đàn kìm",
+          "channel": "Đờn Ca Tài Tử",
+          "channel_url": "https://www.youtube.com/@doncataitu",
+          "watch_url": "https://www.youtube.com/watch?v=AN17ADtG9EI",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    },
+    {
+      "piece_id": 20,
+      "slug": "20-phung-cau",
+      "title": "Phụng Cầu Hoàng Duyên",
+      "links": [
+        {
+          "video_id": "-zyapFqVUOU",
+          "date": "2021-05-04",
+          "variant": "Phụng Cầu Hoàng Duyên",
+          "scope": "Thuộc loạt 20 bản Tổ theo người đăng; chưa rõ số câu",
+          "kind": "Hòa tấu",
+          "artist": "Văn Môn, Út Tỵ, Duy Kim, Huỳnh Tuấn",
+          "title": "Phụng cầu hoàng duyên - @Văn Môn cùng ban nhạc #Quê Mẹ .",
+          "channel": "Phạm Văn Môn",
+          "channel_url": "https://www.youtube.com/@Vanmon",
+          "watch_url": "https://www.youtube.com/watch?v=-zyapFqVUOU",
+          "metadata_check": {
+            "method": "YouTube oEmbed metadata only",
+            "http_status": 200,
+            "date": "2026-12-28"
+          },
+          "performance_review": "pending",
+          "rights": "external_link_only"
+        }
+      ]
+    }
+  ]
+}

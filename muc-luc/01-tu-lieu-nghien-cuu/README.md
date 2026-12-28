@@ -6,6 +6,8 @@ Chọn hồ sơ từng bài. Các tệp kiểm định, nguồn và dị bản n
 
 ## 20 bản Tổ
 
+- [Video diễn xướng tham khảo](../../docs/video-20-ban-to.md) — chỉ dẫn link ngoài, chưa nghiệm thu.
+
 - [01. Lưu Thủy Trường](../../ban-to/01-luu-thuy-truong/README.md)
 - [02. Phú Lục Chấn](../../ban-to/02-phu-luc-chan/README.md)
 - [03. Bình Bán Chấn](../../ban-to/03-binh-ban-chan/README.md)

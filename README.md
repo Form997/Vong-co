@@ -16,7 +16,7 @@
 
 | Chức năng | Cách hoạt động |
 |---|---|
-| Tra cứu 20 bản Tổ | Tìm, lọc theo nhóm và mở hồ sơ có nguồn. |
+| Tra cứu 20 bản Tổ | Tìm, lọc theo nhóm và mở hồ sơ có nguồn. [Video tham khảo](https://form997.github.io/Vong-co/dien-xuong/) (chưa nghiệm thu). |
 | 72 bài bản tài tử | [Trang tra cứu](https://form997.github.io/Vong-co/bai-ban/) · [Danh mục đối chiếu nghiên cứu](docs/72-bai-ban.md): 72 vị trí, 8 nguồn đọc được, chưa nghiệm thu. |
 | Tra cứu bài lý | [308 mục tra cứu](https://form997.github.io/Vong-co/ly/), 75 nguồn; hai hồ sơ chi tiết. |
 | Kiểm chứng tư liệu | Ghi nguồn, vị trí tham chiếu, mức xác minh và giới hạn. |
