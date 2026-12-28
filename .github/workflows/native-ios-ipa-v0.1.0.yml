@@ -1,0 +1,90 @@
+name: Add unsigned iOS IPA to native 0.1.0
+on:
+  push:
+    branches: ['release/native-ios-ipa-v0.1.0']
+    paths: ['.github/workflows/native-ios-ipa-v0.1.0.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-ios-ipa-v0.1.0
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Form997/Vong-co' && github.ref == 'refs/heads/release/native-ios-ipa-v0.1.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify fixed release and original archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/Form997/Vong-co/git/ref/tags/native-app-v0.1.0 --jq .object.sha)" = '9b16c47fc9c8e605cce55eedf260d5961af7d297'
+          gh api repos/Form997/Vong-co/releases/tags/native-app-v0.1.0 > release.json
+          python3 - <<'PY'
+          import json
+          r = json.load(open('release.json'))
+          assert r['id'] == 500400889 and r['tag_name'] == 'native-app-v0.1.0'
+          assert r['prerelease'] and not r['draft']
+          assert not r.get('immutable', False)
+          assets = {a['name']: a for a in r['assets']}
+          assert assets['HAI-DAT-ios-unsigned.tar.gz']['digest'] == 'sha256:89008401c4b952caab57390c4f94070c6cd0c6a19d5fae63fa4389a8ac50ff5e'
+          assert 'HAI-DAT-ios-0.1.0-unsigned.ipa' not in assets
+          assert 'HAI-DAT-ios-0.1.0-unsigned.ipa.sha256' not in assets
+          PY
+          gh release download native-app-v0.1.0 --repo Form997/Vong-co --pattern HAI-DAT-ios-unsigned.tar.gz
+      - name: Repackage existing unsigned native binary without changing a byte of contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import tarfile, zipfile, hashlib, plistlib, json, stat
+          src = Path('HAI-DAT-ios-unsigned.tar.gz')
+          out = Path('HAI-DAT-ios-0.1.0-unsigned.ipa')
+          assert hashlib.sha256(src.read_bytes()).hexdigest() == '89008401c4b952caab57390c4f94070c6cd0c6a19d5fae63fa4389a8ac50ff5e'
+          with tarfile.open(src) as t, zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+              members = t.getmembers()
+              assert len({m.name for m in members}) == len(members)
+              for m in members:
+                  p = PurePosixPath(m.name)
+                  assert not p.is_absolute() and '..' not in p.parts and p.parts[0] == 'HAI-DAT.app'
+                  assert m.isfile() or m.isdir(), (m.name, m.type)
+                  i = zipfile.ZipInfo('Payload/' + m.name + ('/' if m.isdir() else ''))
+                  i.create_system = 3
+                  i.external_attr = ((stat.S_IFDIR if m.isdir() else stat.S_IFREG) | m.mode) << 16
+                  i.compress_type = zipfile.ZIP_DEFLATED
+                  z.writestr(i, t.extractfile(m).read() if m.isfile() else b'')
+          with tarfile.open(src) as t, zipfile.ZipFile(out) as z:
+              assert z.testzip() is None
+              assert len(z.namelist()) == len(t.getmembers())
+              for m in t.getmembers():
+                  if m.isfile():
+                      assert z.read('Payload/' + m.name) == t.extractfile(m).read(), m.name
+              p = 'Payload/HAI-DAT.app/'
+              info = plistlib.loads(z.read(p + 'Info.plist'))
+              assert info['CFBundleIdentifier'] == 'vn.form997.haiDat'
+              assert info['CFBundleShortVersionString'] == '0.1.0'
+              assert info['CFBundleSupportedPlatforms'] == ['iPhoneOS']
+              assert 'arm64' in info['UIRequiredDeviceCapabilities']
+              assert p + 'embedded.mobileprovision' not in z.namelist()
+              assert p + '_CodeSignature/CodeResources' not in z.namelist()
+              assert z.read(p + info['CFBundleExecutable'])[:4] == bytes.fromhex('cffaedfe')
+              cat = json.loads(z.read(p+'Frameworks/App.framework/flutter_assets/assets/library.json'))
+              assert cat['source_revision'] == '9b16c47fc9c8e605cce55eedf260d5961af7d297'
+          sha = hashlib.sha256(out.read_bytes()).hexdigest()
+          Path(out.name + '.sha256').write_text(f'{sha}  {out.name}\n', encoding='ascii')
+          print(out.name, out.stat().st_size, sha)
+          PY
+          sha256sum -c HAI-DAT-ios-0.1.0-unsigned.ipa.sha256
+      - name: Add new assets only (never overwrite existing release assets)
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release upload native-app-v0.1.0 --repo Form997/Vong-co HAI-DAT-ios-0.1.0-unsigned.ipa HAI-DAT-ios-0.1.0-unsigned.ipa.sha256
