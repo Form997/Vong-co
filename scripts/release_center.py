@@ -8,17 +8,18 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = "phien-ban/index.html"
-ARCHIVE = "luu-tru/2026-12-28-video"
+ARCHIVE = "luu-tru/2026-12-28-phien-ban"
+OLDER_ARCHIVE = "luu-tru/2026-12-28-video"
 MANIFEST = ROOT / "data/releases/previous.json"
-PREVIOUS_COMMIT = "c34b6de082016320241d0d19dac6df738d4f4a9a"
-PREVIOUS_REVISION = "e761c1481f42d3cce95c6311f61723dde6d58548b916a1488d4f787f9787af1a"
+PREVIOUS_COMMIT = "8018b7c19602ab14aca2a7407b309da558865bd9"
+PREVIOUS_REVISION = "98ac7ef8291c82d5ea3a42626d593a904272a9ca256bf5690f36d7c2ccefaa77"
 
 def pinned_archive_paths():
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    if data["commit"] != PREVIOUS_COMMIT or data["revision"] != PREVIOUS_REVISION or data["id"] != "2026-12-28-video":
+    if data["commit"] != PREVIOUS_COMMIT or data["revision"] != PREVIOUS_REVISION or data["id"] != "2026-12-28-phien-ban":
         raise ValueError("Mã bản lưu trữ không khớp.")
     paths = data["files"]
-    if len(paths) != 87 or "site-version.json" not in paths or "web/v3/index.html" not in paths:
+    if len(paths) != 172 or "site-version.json" not in paths or "web/v3/index.html" not in paths:
         raise ValueError("Danh sách bản lưu trữ không đủ.")
     for name, digest in paths.items():
         p = PurePosixPath(name)
@@ -45,10 +46,16 @@ def add_archive(previous: Path, output: Path):
         if name in (".nojekyll","robots.txt","sitemap.xml"):
             continue
         data = (previous / name).read_bytes()
-        dest = output / ARCHIVE / name
+        # Preserve the already-published older archive at its original URL; never
+        # nest duplicate archives with each release. Its bytes were hash-checked.
+        older = name.startswith(OLDER_ARCHIVE + "/")
+        destination = name if older else ARCHIVE + "/" + name
+        dest = output / destination
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if name.endswith(".html"):
+        if name.endswith(".html") and not older:
             text = data.decode("utf-8")
+            if name == PAGE:
+                text = text.replace("../" + OLDER_ARCHIVE + "/", "../../" + OLDER_ARCHIVE.removeprefix("luu-tru/") + "/")
             href = posixpath.relpath(PAGE, posixpath.dirname(ARCHIVE + "/" + name)).removesuffix("index.html")
             banner = ('<aside aria-label="Bản lưu trữ" style="padding:12px 16px;background:#fff0ce;color:#463511;'
                       'font:600 14px/1.5 system-ui,sans-serif;text-align:center">'
@@ -61,7 +68,7 @@ def add_archive(previous: Path, output: Path):
                 raise ValueError("Thiếu body ở bản lưu trữ.")
             data = text.encode("utf-8")
         dest.write_bytes(data)
-        files.append(ARCHIVE + "/" + name)
+        files.append(destination)
     return files
 
 def release_link(relative):
@@ -88,12 +95,12 @@ code{{overflow-wrap:anywhere}}:focus-visible{{outline:3px solid #ad7a33;outline-
 </style></head>
 <body><main class="release-main"><a href="../web/v3/">← Trang chủ HAI ĐẤT</a>
 <section class="release-hero"><p>TRUNG TÂM PHIÊN BẢN · HAI ĐẤT</p><h1>Phiên bản &amp; cập nhật</h1><p>Kiểm tra bản đang dùng, xem tính năng mới và mở lại bản lưu trữ.</p></section>
-<section class="release-card" aria-labelledby="current-title"><h2 id="current-title">Bản hiện tại · Cập nhật giao diện</h2>
+<section class="release-card" aria-labelledby="current-title"><h2 id="current-title">Bản hiện tại · Ứng dụng đa thiết bị</h2>
 <p>Mã bản dựng: <code id="release-current">Đang đọc mã bản…</code></p>
 <div class="release-actions"><button type="button" class="release-button" id="check-release" hidden>Kiểm tra &amp; cập nhật</button><a class="release-button secondary" href="#tinh-nang">Xem tính năng mới ↓</a>{archive}</div>
 <p class="release-status" id="release-status" role="status" aria-live="polite">Bản website đang mở.</p><noscript><p>Bật JavaScript để kiểm tra cập nhật hoặc tải lại trang bằng trình duyệt.</p></noscript></section>
-<section class="release-card" id="tinh-nang"><h2>Tính năng mới</h2><ul><li>Trung tâm quản lý phiên bản và kiểm tra cập nhật theo yêu cầu.</li><li>20 bản Tổ có trang video riêng, chia bốn nhóm Bắc, Lễ, Nam, Oán.</li><li>Danh mục 72 bài bản, tìm kiếm và lọc theo nhóm.</li><li>Hỗ trợ đọc nội dung, không thay đổi nguồn tư liệu đã kiểm chứng.</li></ul><p class="release-muted">Đây là ghi chú tính năng website, không phải nghiệm thu âm nhạc.</p></section>
-<section class="release-card"><h2>Bản lưu trữ · 28/12/2026</h2><p>Giao diện chia 20 trang video, trước khi thêm trung tâm phiên bản. Mã bản: <code>{PREVIOUS_REVISION[:12]}</code>.</p>
+<section class="release-card" id="tinh-nang"><h2>Tính năng mới</h2><ul><li>Cài ứng dụng HAI ĐẤT trên máy tính và điện thoại; tùy chọn lưu bản đọc ngoại tuyến (không lưu video). <a href="../cai-dat/">Hướng dẫn cài đặt</a>.</li><li>Trung tâm quản lý phiên bản và kiểm tra cập nhật theo yêu cầu.</li><li>20 bản Tổ có trang video riêng, chia bốn nhóm Bắc, Lễ, Nam, Oán.</li><li>Danh mục 72 bài bản, tìm kiếm và lọc theo nhóm.</li><li>Hỗ trợ đọc nội dung, không thay đổi nguồn tư liệu đã kiểm chứng.</li></ul><p class="release-muted">Đây là ghi chú tính năng website, không phải nghiệm thu âm nhạc.</p></section>
+<section class="release-card"><h2>Bản lưu trữ · 28/12/2026</h2><p>Bản quản lý phiên bản, trước khi thêm ứng dụng đa hệ điều hành. Mã bản: <code>{PREVIOUS_REVISION[:12]}</code>.</p>
 <div class="release-actions"><a href="https://github.com/Form997/Vong-co/tree/{PREVIOUS_COMMIT}">Mã nguồn gốc ↗</a></div>
 <p class="release-muted">Quay về bản trước chỉ mở bản lưu trữ riêng. Không hoàn tác main, không xóa dữ liệu. Chỉ người có quyền quản trị mới thay đổi bản chính thức trên GitHub.</p></section>
 <section class="release-card"><h2>Nguồn chính thức</h2><p><a href="https://github.com/Form997/Vong-co">Kho Form997/Vong-co</a> · <a href="https://github.com/Form997/Vong-co/actions">Lịch sử kiểm thử</a> · <a href="../site-version.json">Mã phiên bản hiện hành</a>.</p><p>Không nhập mật khẩu hay mã truy cập GitHub vào website này. Bản sao hoặc bản sửa đổi ngoài kho chính không phải bản chính thức.</p></section>

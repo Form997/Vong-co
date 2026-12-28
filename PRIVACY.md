@@ -39,6 +39,8 @@ Khi chủ động phục vụ/giám sát người tại EU, đánh giá [GDPR Đ
 
 ## 5. Cookie, lưu trữ thiết bị, bên thứ ba
 
+**Ứng dụng web và đọc ngoại tuyến:** người dùng chủ động chọn lưu gói công khai trên trang [Cài ứng dụng](https://form997.github.io/Vong-co/cai-dat/). Cache Storage chỉ chứa tệp công khai đã kiểm mã băm; không lưu lịch sử tìm kiếm, dữ liệu cá nhân, video hay nguồn bên ngoài. Nút Xóa bản lưu trên máy gỡ service worker của HAI ĐẤT và xóa riêng bộ nhớ đệm của HAI ĐẤT, không ảnh hưởng các website khác.
+
 **Tùy chọn đọc bổ sung ngày 05/11/2026:** mã HAI ĐẤT dùng khóa `hai-dat-reading-v1` trong `localStorage` để nhớ mức cỡ chữ (0–2) và chế độ đọc gọn (bật/tắt) trên thiết bị. Không lưu tên, nội dung tìm kiếm hoặc lịch sử đọc trong khóa này và không gửi tùy chọn về máy chủ. Nút **Đặt lại** xóa khóa này và đưa giao diện về mặc định; người dùng cũng có thể xóa dữ liệu trang trong trình duyệt. Nếu lưu trữ bị chặn, các nút vẫn dùng được trong lần mở trang hiện tại.
 
 **Tùy chọn nghe mô tả và ngôn ngữ giao diện:** chỉ khi người dùng bấm nghe, website chuyển phần văn bản mô tả đang hiển thị sang Web Speech API với giọng mà trình duyệt báo `localService === true`. Không chọn giọng từ xa, không gọi dịch vụ TTS bên ngoài, không ghi âm, không thu giọng hoặc tạo nhạc. Nếu thiết bị không có giọng phù hợp, chức năng không phát và hiện hướng dẫn dùng trình đọc màn hình. Tùy chọn VI/EN chỉ đổi menu và một số điều khiển, không dịch dữ liệu nghiên cứu; ngôn ngữ tiếng Anh được nhớ trên thiết bị bằng khóa `hai-dat-ui-language-v1`, chọn lại VI sẽ xóa khóa. Tốc độ và giọng đọc không được lưu lại; HAI ĐẤT không gửi lựa chọn hoặc lịch sử đọc lên máy chủ.

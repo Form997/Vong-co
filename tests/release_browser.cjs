@@ -17,13 +17,13 @@ module.exports = async (browser, base) => {
     const previous=page.locator("#previous-release");
     if (await previous.count()) {
       await previous.click();
-      await page.waitForURL(url=>url.pathname.includes("/luu-tru/2026-12-28-video/web/v3/"));
+      await page.waitForURL(url=>url.pathname.includes("/luu-tru/2026-12-28-phien-ban/web/v3/"));
       await page.waitForSelector("button.piece");
       assert.equal(await page.locator("button.piece").count(),20);
       assert.match(await page.locator('aside[aria-label="Bản lưu trữ"]').innerText(),/Chỉ xem/);
-      assert.equal(await page.locator('meta[name="hai-dat-revision"]').getAttribute("content"),"e761c1481f42d3cce95c6311f61723dde6d58548b916a1488d4f787f9787af1a");
+      assert.equal(await page.locator('meta[name="hai-dat-revision"]').getAttribute("content"),"98ac7ef8291c82d5ea3a42626d593a904272a9ca256bf5690f36d7c2ccefaa77");
       await page.locator(".hero-actions a[href='../../dien-xuong/']").click();
-      await page.waitForURL(url=>url.pathname.includes("/luu-tru/2026-12-28-video/dien-xuong/"));
+      await page.waitForURL(url=>url.pathname.includes("/luu-tru/2026-12-28-phien-ban/dien-xuong/"));
       await page.locator('aside[aria-label="Bản lưu trữ"] a').click();
       await page.waitForURL(url=>url.pathname===new URL("phien-ban/",root).pathname);
     }

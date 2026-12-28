@@ -1,0 +1,48 @@
+"use strict";
+const assert=require("node:assert/strict");
+module.exports=async(browser,BASE)=>{
+ const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"allow"});
+ const page=await context.newPage();
+ const root=new URL("../../",BASE);
+ try{
+   await page.goto(BASE,{waitUntil:"networkidle"});
+   await page.locator(".hero-actions a[href='../../cai-dat/']").click();
+   await page.locator("#offline-app").waitFor();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+   const manifest=await (await page.request.get(new URL("manifest.webmanifest",root).href)).json();
+   assert.equal(manifest.display,"standalone");
+   assert.equal(manifest.start_url,"./web/v3/");
+   assert.equal(await page.evaluate(()=>navigator.serviceWorker.getRegistration().then(Boolean)),false,"opt-in must not download until requested");
+   await page.locator("#offline-app").click();
+   await page.waitForFunction(()=>document.querySelector("#app-status").textContent.includes("Đã lưu bản đọc ngoại tuyến"),{},{timeout:90000});
+   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+   const cdp=await context.newCDPSession(page);
+   assert.deepEqual((await cdp.send("Page.getAppManifest")).errors,[]);
+   assert.deepEqual((await cdp.send("Page.getInstallabilityErrors")).installabilityErrors,[]);
+   const saved=await page.evaluate(async()=>({names:await caches.keys(),count:await caches.keys().then(async names=>(await (await caches.open(names.find(n=>n.startsWith("hai-dat-offline:")))).keys()).length)}));
+   assert.equal(saved.names.filter(n=>n.startsWith("hai-dat-offline:")).length,1);
+   assert.ok(saved.count>80);
+   await page.screenshot({path:"browser-evidence/pwa-mobile.png",fullPage:true});
+   await context.setOffline(true);
+   await page.goto(new URL("web/v3/?group=bon-oan",root).href,{waitUntil:"domcontentloaded"});
+   await page.waitForSelector("button.piece");
+   assert.equal(await page.locator("button.piece").count(),4);
+   await page.goto(new URL("ly/",root).href,{waitUntil:"domcontentloaded"});
+   assert.match(await page.locator("main").innerText(),/308/);
+   await page.goto(new URL("bai-ban/",root).href,{waitUntil:"domcontentloaded"});
+   assert.match(await page.locator("main").innerText(),/72/);
+   await page.goto(new URL("dien-xuong/",root).href,{waitUntil:"domcontentloaded"});
+   assert.match(await page.locator("main").innerText(),/20/);
+   await page.goto(new URL("bai/01-luu-thuy-truong/",root).href,{waitUntil:"domcontentloaded"});
+   assert.match(await page.locator("h1").innerText(),/Lưu Thủy Trường/);
+   assert.equal(await page.evaluate(()=>fetch(new URL("../../site-version.json",location.href)).then(()=>true,()=>false)),false,"cannot claim offline latest-version check");
+   await page.goto(new URL("cai-dat/",root).href,{waitUntil:"domcontentloaded"});
+   await page.waitForFunction(()=>document.querySelector("#app-status").textContent.includes("Đã lưu bản đọc ngoại tuyến"));
+   await context.setOffline(false);
+   await page.evaluate(()=>caches.open("unrelated-test-cache"));
+   await page.locator("#clear-offline").click();
+   await page.waitForFunction(()=>document.querySelector("#app-status").textContent.includes("Đã xóa bản đọc"));
+   assert.deepEqual(await page.evaluate(()=>caches.keys()),["unrelated-test-cache"]);
+   console.log("PASS: PWA manifest, opt-in, verified cache, offline navigation and targeted cleanup on mobile");
+ }finally{await context.close();}
+};
