@@ -1,0 +1,1513 @@
+{
+  "schema_version": "0.1",
+  "catalog": "72 bài bản cổ nhạc Nam phần — danh mục đối chiếu",
+  "attribution": "Hệ được các nguồn quy về Nguyễn Văn Thinh (Giáo Thinh). S01/S07 nêu 1945; S05 nêu 1957. Chưa xem nguyên bản.",
+  "checked_at": "2026-12-28",
+  "scope": "Metadata tên/nhóm và cấu trúc danh mục, không phải 72 tác phẩm độc lập hoặc 72 bản nhạc đã nghiệm thu.",
+  "groups": [
+    {
+      "id": "BAC",
+      "label": "Bắc",
+      "catalog_slots": 36
+    },
+    {
+      "id": "LE",
+      "label": "Lễ (Hạ)",
+      "catalog_slots": 7
+    },
+    {
+      "id": "NAM",
+      "label": "Nam",
+      "catalog_slots": 3
+    },
+    {
+      "id": "OAN",
+      "label": "Oán",
+      "catalog_slots": 6
+    },
+    {
+      "id": "NGU",
+      "label": "Ngự",
+      "catalog_slots": 8
+    },
+    {
+      "id": "NHI",
+      "label": "Nhĩ",
+      "catalog_slots": 2
+    },
+    {
+      "id": "LHU",
+      "label": "Thập Thủ Liên Hườn (Khách)",
+      "catalog_slots": 10
+    }
+  ],
+  "counts": {
+    "catalog_slots": 72,
+    "structured_bac_slots": 36,
+    "named_non_bac_slots": 36,
+    "ban_to_families_linked": 20,
+    "individually_verified_scores": 0,
+    "performances_accepted": 0,
+    "opened_sources": 8
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Thiện Cẩn — Nghĩ về hướng phát triển đờn ca tài tử Nam bộ",
+      "publisher": "Nhân Dân",
+      "url": "https://nhandan.vn/nghi-ve-huong-phat-trien-don-ca-tai-tu-nam-bo-post563322.html",
+      "locator": "23/11/2011, đoạn sau danh mục 20 bản Tổ",
+      "role": "7 nhóm, tổng 72, mốc 1945",
+      "access_status": "opened_readable_passage",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "S02",
+      "title": "Đặng Hoành Loan — Đờn ca tài tử: nhạc giải trí của người dân phương Nam",
+      "publisher": "Tạp chí Di sản văn hóa, số 2 (47), 2014; Cục Di sản văn hóa",
+      "url": "https://dsvh.gov.vn/Upload/files/Tap%20chi%20DSVH/So%2047/4714_Don%20ca%20Tai%20tu%20nhac%20giai%20tri%20cua%20nguoi%20dan%20phuong%20Nam.pdf#page=3",
+      "locator": "tr. 48–49, phần nhạc mục, 8 Ngự/10 Thập thủ",
+      "role": "Nguồn nghiên cứu; tên bản Tổ, Ngự, Thập thủ; có khác biệt tên",
+      "access_status": "opened_readable_passage",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "S03",
+      "title": "Tấn Nhì — Lược khảo hình thành bài bản đờn ca tài tử Nam Bộ",
+      "publisher": "Kho tàng Vọng cổ Việt Nam, đăng lại 30/09/2018",
+      "url": "https://vongco.vn/news/Tu-lieu-sang-tac-vong-co/Luoc-khao-hinh-thanh-bai-ban-don-ca-tai-tu-nam-bo-70.html",
+      "locator": "Những bản thông dụng từ điệu Bắc; Tám bản Ngự; 10 loại bài bản",
+      "role": "6 họ × 2 loại × 3 độ nhịp, tên Cửu Nhĩ, 8 Ngự, 10 Thập thủ",
+      "access_status": "opened_readable_passage",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "S04",
+      "title": "Nguyễn Tấn Nhì — Hệ thống bài bản Đờn Ca Tài Tử",
+      "publisher": "Nghiên Cứu Lịch Sử, đăng lại 08/05/2020",
+      "url": "https://nghiencuulichsu.com/2020/05/08/he-thong-bai-ban-don-ca-tai-tu/",
+      "locator": "Phần điều chỉnh 24–25/2/1979; lý do thay mục Lục Xuất, Cửu Nhĩ và thêm hai Oán",
+      "role": "Tên bản và phân loại; diễn biến 1957/1979 qua bản thuật lại, cùng tác giả S03",
+      "access_status": "opened_readable_passage",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "S05",
+      "title": "Bùi Công Ba — Hệ thống bài bản trong nghệ thuật Đờn ca tài tử",
+      "publisher": "Nam Kỳ Lục Tỉnh",
+      "url": "https://namkyluctinh.org/tac-gia-tac-pham/a-b-c-d/bui-cong-ba/he-thong-bai-ban-trong-nghe-thuat-don-ca-tai-tu.html",
+      "locator": "Đoạn hệ thống thứ 3",
+      "role": "Xác nhận cơ cấu 72; nêu năm 1957, dùng tên 10 bản Khách",
+      "access_status": "opened_readable_passage",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "S06",
+      "title": "Trại sáng tác Nghệ thuật Đờn ca tài tử Nam Bộ năm 2024",
+      "publisher": "Cổng thông tin Bộ VHTTDL",
+      "url": "https://bvhttdl.gov.vn/tphcm-to-chuc-trai-sang-tac-nghe-thuat-don-ca-tai-tu-nam-bo-nam-2024-20241004084136359.htm",
+      "locator": "Thể lệ nhóm bài bản; mục Bát ngự, Oán biến thể, ngoại Oán",
+      "role": "Xác nhận thực hành; danh sách Ngự ở đây chỉ in 7 tên, không dùng để suy ra tên thứ tám",
+      "access_status": "opened_readable_passage",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "S07",
+      "title": "Đờn ca tài tử Nam Bộ được UNESCO ghi danh",
+      "publisher": "TTXVN, Thanh Phương tổng hợp",
+      "url": "https://nvsk.vnanet.vn/don-ca-tai-tu-nam-bo-chinh-thuc-duoc-ghi-danh-vao-danh-sach-di-san-van-hoa-phi-vat-the-dai-dien-cua-nhan-loai-1-31935.vna",
+      "locator": "Đoạn nói về 20 bản Tổ và Giáo Thinh",
+      "role": "Mốc 1945, phạm vi lịch sử; không chứng minh từng bản",
+      "access_status": "opened_readable_passage",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "S08",
+      "title": "Thuyết minh 20 bài bản Tổ",
+      "publisher": "Viện Âm nhạc",
+      "url": "https://vienamnhac.vn/Media/Default/Download/20%20ban%20to%20ch.pdf#page=8",
+      "locator": "Phần thuyết minh Bộ Lục Xuất/Sáu Bắc, tr. 8–9",
+      "role": "Cơ cấu 36 Bắc và hai hệ Trường/Vắn; chỉ dùng thông tin văn bản, không trích ký âm",
+      "access_status": "opened_readable_passage",
+      "checked_at": "2026-12-28"
+    }
+  ],
+  "entries": [
+    {
+      "id": "72-BAC-01",
+      "group": "BAC",
+      "family": "Lưu Thủy",
+      "form_class": "Thủ",
+      "tempo_class": "Trường / Chấn",
+      "display_label": "Lưu Thủy · Thủ · Trường / Chấn",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/01-luu-thuy-truong/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-02",
+      "group": "BAC",
+      "family": "Lưu Thủy",
+      "form_class": "Thủ",
+      "tempo_class": "Vắn / Đoản",
+      "display_label": "Lưu Thủy · Thủ · Vắn / Đoản",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/01-luu-thuy-truong/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-03",
+      "group": "BAC",
+      "family": "Lưu Thủy",
+      "form_class": "Thủ",
+      "tempo_class": "Tấu / Tẩu mã",
+      "display_label": "Lưu Thủy · Thủ · Tấu / Tẩu mã",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/01-luu-thuy-truong/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-04",
+      "group": "BAC",
+      "family": "Lưu Thủy",
+      "form_class": "Vĩ",
+      "tempo_class": "Trường / Chấn",
+      "display_label": "Lưu Thủy · Vĩ · Trường / Chấn",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/01-luu-thuy-truong/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-05",
+      "group": "BAC",
+      "family": "Lưu Thủy",
+      "form_class": "Vĩ",
+      "tempo_class": "Vắn / Đoản",
+      "display_label": "Lưu Thủy · Vĩ · Vắn / Đoản",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/01-luu-thuy-truong/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-06",
+      "group": "BAC",
+      "family": "Lưu Thủy",
+      "form_class": "Vĩ",
+      "tempo_class": "Tấu / Tẩu mã",
+      "display_label": "Lưu Thủy · Vĩ · Tấu / Tẩu mã",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/01-luu-thuy-truong/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-07",
+      "group": "BAC",
+      "family": "Phú Lục",
+      "form_class": "Thủ",
+      "tempo_class": "Trường / Chấn",
+      "display_label": "Phú Lục · Thủ · Trường / Chấn",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/02-phu-luc-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-08",
+      "group": "BAC",
+      "family": "Phú Lục",
+      "form_class": "Thủ",
+      "tempo_class": "Vắn / Đoản",
+      "display_label": "Phú Lục · Thủ · Vắn / Đoản",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/02-phu-luc-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-09",
+      "group": "BAC",
+      "family": "Phú Lục",
+      "form_class": "Thủ",
+      "tempo_class": "Tấu / Tẩu mã",
+      "display_label": "Phú Lục · Thủ · Tấu / Tẩu mã",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/02-phu-luc-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-10",
+      "group": "BAC",
+      "family": "Phú Lục",
+      "form_class": "Vĩ",
+      "tempo_class": "Trường / Chấn",
+      "display_label": "Phú Lục · Vĩ · Trường / Chấn",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/02-phu-luc-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-11",
+      "group": "BAC",
+      "family": "Phú Lục",
+      "form_class": "Vĩ",
+      "tempo_class": "Vắn / Đoản",
+      "display_label": "Phú Lục · Vĩ · Vắn / Đoản",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/02-phu-luc-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-12",
+      "group": "BAC",
+      "family": "Phú Lục",
+      "form_class": "Vĩ",
+      "tempo_class": "Tấu / Tẩu mã",
+      "display_label": "Phú Lục · Vĩ · Tấu / Tẩu mã",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/02-phu-luc-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-13",
+      "group": "BAC",
+      "family": "Bình Bán",
+      "form_class": "Thủ",
+      "tempo_class": "Trường / Chấn",
+      "display_label": "Bình Bán · Thủ · Trường / Chấn",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/03-binh-ban-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-14",
+      "group": "BAC",
+      "family": "Bình Bán",
+      "form_class": "Thủ",
+      "tempo_class": "Vắn / Đoản",
+      "display_label": "Bình Bán · Thủ · Vắn / Đoản",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/03-binh-ban-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-15",
+      "group": "BAC",
+      "family": "Bình Bán",
+      "form_class": "Thủ",
+      "tempo_class": "Tấu / Tẩu mã",
+      "display_label": "Bình Bán · Thủ · Tấu / Tẩu mã",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/03-binh-ban-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-16",
+      "group": "BAC",
+      "family": "Bình Bán",
+      "form_class": "Vĩ",
+      "tempo_class": "Trường / Chấn",
+      "display_label": "Bình Bán · Vĩ · Trường / Chấn",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/03-binh-ban-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-17",
+      "group": "BAC",
+      "family": "Bình Bán",
+      "form_class": "Vĩ",
+      "tempo_class": "Vắn / Đoản",
+      "display_label": "Bình Bán · Vĩ · Vắn / Đoản",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/03-binh-ban-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-18",
+      "group": "BAC",
+      "family": "Bình Bán",
+      "form_class": "Vĩ",
+      "tempo_class": "Tấu / Tẩu mã",
+      "display_label": "Bình Bán · Vĩ · Tấu / Tẩu mã",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/03-binh-ban-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-19",
+      "group": "BAC",
+      "family": "Cổ Bản",
+      "form_class": "Thủ",
+      "tempo_class": "Trường / Chấn",
+      "display_label": "Cổ Bản · Thủ · Trường / Chấn",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/04-co-ban-van/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-20",
+      "group": "BAC",
+      "family": "Cổ Bản",
+      "form_class": "Thủ",
+      "tempo_class": "Vắn / Đoản",
+      "display_label": "Cổ Bản · Thủ · Vắn / Đoản",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/04-co-ban-van/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-21",
+      "group": "BAC",
+      "family": "Cổ Bản",
+      "form_class": "Thủ",
+      "tempo_class": "Tấu / Tẩu mã",
+      "display_label": "Cổ Bản · Thủ · Tấu / Tẩu mã",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/04-co-ban-van/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-22",
+      "group": "BAC",
+      "family": "Cổ Bản",
+      "form_class": "Vĩ",
+      "tempo_class": "Trường / Chấn",
+      "display_label": "Cổ Bản · Vĩ · Trường / Chấn",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/04-co-ban-van/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-23",
+      "group": "BAC",
+      "family": "Cổ Bản",
+      "form_class": "Vĩ",
+      "tempo_class": "Vắn / Đoản",
+      "display_label": "Cổ Bản · Vĩ · Vắn / Đoản",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/04-co-ban-van/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-24",
+      "group": "BAC",
+      "family": "Cổ Bản",
+      "form_class": "Vĩ",
+      "tempo_class": "Tấu / Tẩu mã",
+      "display_label": "Cổ Bản · Vĩ · Tấu / Tẩu mã",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/04-co-ban-van/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-25",
+      "group": "BAC",
+      "family": "Xuân Tình",
+      "form_class": "Thủ",
+      "tempo_class": "Trường / Chấn",
+      "display_label": "Xuân Tình · Thủ · Trường / Chấn",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/05-xuan-tinh-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-26",
+      "group": "BAC",
+      "family": "Xuân Tình",
+      "form_class": "Thủ",
+      "tempo_class": "Vắn / Đoản",
+      "display_label": "Xuân Tình · Thủ · Vắn / Đoản",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/05-xuan-tinh-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-27",
+      "group": "BAC",
+      "family": "Xuân Tình",
+      "form_class": "Thủ",
+      "tempo_class": "Tấu / Tẩu mã",
+      "display_label": "Xuân Tình · Thủ · Tấu / Tẩu mã",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/05-xuan-tinh-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-28",
+      "group": "BAC",
+      "family": "Xuân Tình",
+      "form_class": "Vĩ",
+      "tempo_class": "Trường / Chấn",
+      "display_label": "Xuân Tình · Vĩ · Trường / Chấn",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/05-xuan-tinh-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-29",
+      "group": "BAC",
+      "family": "Xuân Tình",
+      "form_class": "Vĩ",
+      "tempo_class": "Vắn / Đoản",
+      "display_label": "Xuân Tình · Vĩ · Vắn / Đoản",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/05-xuan-tinh-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-30",
+      "group": "BAC",
+      "family": "Xuân Tình",
+      "form_class": "Vĩ",
+      "tempo_class": "Tấu / Tẩu mã",
+      "display_label": "Xuân Tình · Vĩ · Tấu / Tẩu mã",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/05-xuan-tinh-chan/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-31",
+      "group": "BAC",
+      "family": "Tây Thi",
+      "form_class": "Thủ",
+      "tempo_class": "Trường / Chấn",
+      "display_label": "Tây Thi · Thủ · Trường / Chấn",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/06-tay-thi-van/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-32",
+      "group": "BAC",
+      "family": "Tây Thi",
+      "form_class": "Thủ",
+      "tempo_class": "Vắn / Đoản",
+      "display_label": "Tây Thi · Thủ · Vắn / Đoản",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/06-tay-thi-van/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-33",
+      "group": "BAC",
+      "family": "Tây Thi",
+      "form_class": "Thủ",
+      "tempo_class": "Tấu / Tẩu mã",
+      "display_label": "Tây Thi · Thủ · Tấu / Tẩu mã",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/06-tay-thi-van/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-34",
+      "group": "BAC",
+      "family": "Tây Thi",
+      "form_class": "Vĩ",
+      "tempo_class": "Trường / Chấn",
+      "display_label": "Tây Thi · Vĩ · Trường / Chấn",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/06-tay-thi-van/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-35",
+      "group": "BAC",
+      "family": "Tây Thi",
+      "form_class": "Vĩ",
+      "tempo_class": "Vắn / Đoản",
+      "display_label": "Tây Thi · Vĩ · Vắn / Đoản",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/06-tay-thi-van/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-BAC-36",
+      "group": "BAC",
+      "family": "Tây Thi",
+      "form_class": "Vĩ",
+      "tempo_class": "Tấu / Tẩu mã",
+      "display_label": "Tây Thi · Vĩ · Tấu / Tẩu mã",
+      "label_kind": "structural_slot_not_source_title",
+      "evidence_status": "group_formula_verified_individual_variant_unverified",
+      "sources": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source_locator": "S03 phần Những bản thông dụng từ điệu Bắc; S08 tr. 8–9",
+      "ban_to_family_path": "ban-to/06-tay-thi-van/README.md",
+      "overlap": "same_family_not_exact_variant",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-LE-01",
+      "group": "LE",
+      "display_label": "Xàng Xê",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/07-xang-xe/README.md"
+    },
+    {
+      "id": "72-LE-02",
+      "group": "LE",
+      "display_label": "Ngũ Đối Thượng",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/08-ngu-doi-thuong/README.md"
+    },
+    {
+      "id": "72-LE-03",
+      "group": "LE",
+      "display_label": "Ngũ Đối Hạ",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/09-ngu-doi-ha/README.md"
+    },
+    {
+      "id": "72-LE-04",
+      "group": "LE",
+      "display_label": "Long Đăng",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/10-long-dang/README.md"
+    },
+    {
+      "id": "72-LE-05",
+      "group": "LE",
+      "display_label": "Long Ngâm",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/11-long-ngam/README.md"
+    },
+    {
+      "id": "72-LE-06",
+      "group": "LE",
+      "display_label": "Vạn Giá",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/12-van-gia/README.md"
+    },
+    {
+      "id": "72-LE-07",
+      "group": "LE",
+      "display_label": "Tiểu Khúc",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/13-tieu-khuc/README.md"
+    },
+    {
+      "id": "72-NAM-01",
+      "group": "NAM",
+      "display_label": "Nam Xuân",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/14-nam-xuan/README.md"
+    },
+    {
+      "id": "72-NAM-02",
+      "group": "NAM",
+      "display_label": "Nam Ai",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/15-nam-ai/README.md"
+    },
+    {
+      "id": "72-NAM-03",
+      "group": "NAM",
+      "display_label": "Đảo Ngũ Cung",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/16-dao-ngu-cung/README.md",
+      "source_spellings": [
+        "Nam Đảo",
+        "Đảo Ngũ Cung"
+      ]
+    },
+    {
+      "id": "72-OAN-01",
+      "group": "OAN",
+      "display_label": "Tứ Đại Oán",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/17-tu-dai-oan/README.md"
+    },
+    {
+      "id": "72-OAN-02",
+      "group": "OAN",
+      "display_label": "Phụng Hoàng",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/18-phung-hoang/README.md"
+    },
+    {
+      "id": "72-OAN-03",
+      "group": "OAN",
+      "display_label": "Giang Nam",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/19-giang-nam/README.md",
+      "source_spellings": [
+        "Giang Nam",
+        "Giang Nam - Cửu Khúc"
+      ]
+    },
+    {
+      "id": "72-OAN-04",
+      "group": "OAN",
+      "display_label": "Phụng Cầu",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S07"
+      ],
+      "source_locator": "S01 danh mục 20 bản Tổ; S02 nhạc mục; S07 đoạn 20 bản Tổ",
+      "overlap": "existing_ban_to_family",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "ban_to_family_path": "ban-to/20-phung-cau/README.md"
+    },
+    {
+      "id": "72-OAN-05",
+      "group": "OAN",
+      "display_label": "Bình Sa Lạc Nhạn",
+      "label_kind": "attested_title",
+      "evidence_status": "title_verified_older_six_membership_inferred",
+      "sources": [
+        "S01",
+        "S04",
+        "S06"
+      ],
+      "source_locator": "S04 mục Tứ Oán, đoạn thêm hai tên năm 1979; S06 mục Ngoại Oán",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "note": "Suy ra từ sáu Oán trong S01 và phần điều chỉnh 1979 ở S04 (hai bản được bổ sung sau); chưa có bảng gốc Giáo Thinh."
+    },
+    {
+      "id": "72-OAN-06",
+      "group": "OAN",
+      "display_label": "Thanh Dạ Đề Quyên",
+      "label_kind": "attested_title",
+      "evidence_status": "title_verified_older_six_membership_inferred",
+      "sources": [
+        "S01",
+        "S04",
+        "S06"
+      ],
+      "source_locator": "S04 mục Tứ Oán, đoạn thêm hai tên năm 1979; S06 mục Ngoại Oán",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "note": "Suy ra từ sáu Oán trong S01 và phần điều chỉnh 1979 ở S04 (hai bản được bổ sung sau); chưa có bảng gốc Giáo Thinh."
+    },
+    {
+      "id": "72-NGU-01",
+      "group": "NGU",
+      "display_label": "Đường Thái Tôn",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, tám bản Ngự; S03 mục Tám bản Ngự; S04 mục Bát Ngự",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-NGU-02",
+      "group": "NGU",
+      "display_label": "Vọng Phu",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, tám bản Ngự; S03 mục Tám bản Ngự; S04 mục Bát Ngự",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-NGU-03",
+      "group": "NGU",
+      "display_label": "Chiêu Quân",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, tám bản Ngự; S03 mục Tám bản Ngự; S04 mục Bát Ngự",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-NGU-04",
+      "group": "NGU",
+      "display_label": "Ái Tử Kê",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, tám bản Ngự; S03 mục Tám bản Ngự; S04 mục Bát Ngự",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "source_spellings": [
+        "Ái Tử Kê",
+        "Ai Tư Kê"
+      ],
+      "note": "S02 dùng cách viết Ai Tư Kê; không nhập chung với Ái Tử Kê thuộc Tứ Bửu."
+    },
+    {
+      "id": "72-NGU-05",
+      "group": "NGU",
+      "display_label": "Bát Man Tấn Cống",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, tám bản Ngự; S03 mục Tám bản Ngự; S04 mục Bát Ngự",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "source_spellings": [
+        "Bát Man Tấn Cống"
+      ],
+      "note": "Một số đầu mối viết Bắc Man; chưa mở được bảng gốc, không xác nhận đồng nhất."
+    },
+    {
+      "id": "72-NGU-06",
+      "group": "NGU",
+      "display_label": "Tương Tư",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, tám bản Ngự; S03 mục Tám bản Ngự; S04 mục Bát Ngự",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "note": "S06 in bảy tên Ngự nhưng S02, S03, S04 có Tương Tư."
+    },
+    {
+      "id": "72-NGU-07",
+      "group": "NGU",
+      "display_label": "Duyên Kỳ Ngộ",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, tám bản Ngự; S03 mục Tám bản Ngự; S04 mục Bát Ngự",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "source_spellings": [
+        "Duyên Kỳ Ngộ",
+        "Duyên Kì Ngộ"
+      ],
+      "note": "Không nhập chung với Duyên Kỳ Ngộ miền Tây nếu chưa kiểm bản."
+    },
+    {
+      "id": "72-NGU-08",
+      "group": "NGU",
+      "display_label": "Quả Phụ Hàm Oan",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, tám bản Ngự; S03 mục Tám bản Ngự; S04 mục Bát Ngự",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-NHI-01",
+      "group": "NHI",
+      "display_label": "Hội Nguơn Tiêu",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified_in_older_classification",
+      "sources": [
+        "S01",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S03 mục Cửu Nhĩ; S04 đoạn đổi hai bản Nhĩ sang Lục Xuất năm 1979",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "note": "Phân biệt Nguơn Tiêu / Nguyên Tiêu thuộc Thập thủ và Nguơn Tiêu Hội Oán."
+    },
+    {
+      "id": "72-NHI-02",
+      "group": "NHI",
+      "display_label": "Bát Bản Chấn",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified_in_older_classification",
+      "sources": [
+        "S01",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S03 mục Cửu Nhĩ; S04 đoạn đổi hai bản Nhĩ sang Lục Xuất năm 1979",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "note": "Bản 72 câu không có nghĩa là 72 bài; năm 1979 được chuyển sang Lục Xuất trong hệ khác."
+    },
+    {
+      "id": "72-LHU-01",
+      "group": "LHU",
+      "display_label": "Phẩm Tuyết",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, Thập thủ; S03 danh sách 10 bản Khách; S04 mục Thập Thủ Liên Huờn",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-LHU-02",
+      "group": "LHU",
+      "display_label": "Nguyên Tiêu",
+      "label_kind": "attested_title",
+      "evidence_status": "source_title_disagreement",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, Thập thủ; S03 danh sách 10 bản Khách; S04 mục Thập Thủ Liên Huờn",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "source_spellings": [
+        "Nguyên Tiêu",
+        "Nguyệt tiếu"
+      ],
+      "note": "S02 in Nguyệt tiếu; S03/S04 ghi Nguyên Tiêu. Không khẳng định hai tên là một bản."
+    },
+    {
+      "id": "72-LHU-03",
+      "group": "LHU",
+      "display_label": "Hồ Quảng",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, Thập thủ; S03 danh sách 10 bản Khách; S04 mục Thập Thủ Liên Huờn",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "source_spellings": [
+        "Hồ Quảng",
+        "Hồ Quãng"
+      ]
+    },
+    {
+      "id": "72-LHU-04",
+      "group": "LHU",
+      "display_label": "Liên Huờn",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, Thập thủ; S03 danh sách 10 bản Khách; S04 mục Thập Thủ Liên Huờn",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "source_spellings": [
+        "Liên Huờn",
+        "Liên hoàn"
+      ]
+    },
+    {
+      "id": "72-LHU-05",
+      "group": "LHU",
+      "display_label": "Bình Bản",
+      "label_kind": "attested_title",
+      "evidence_status": "source_title_disagreement",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, Thập thủ; S03 danh sách 10 bản Khách; S04 mục Thập Thủ Liên Huờn",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "source_spellings": [
+        "Bình Bản",
+        "Bình Bán",
+        "Bình Nguyên"
+      ],
+      "note": "S04: Bình Bản; S02: Bình bán; S03: Bình Nguyên. Chưa xác minh quan hệ giữa các tên; giữ một vị trí dự kiến, không nhập với Bình Bán trong nhóm Bắc."
+    },
+    {
+      "id": "72-LHU-06",
+      "group": "LHU",
+      "display_label": "Tây Mai",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, Thập thủ; S03 danh sách 10 bản Khách; S04 mục Thập Thủ Liên Huờn",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-LHU-07",
+      "group": "LHU",
+      "display_label": "Kim Tiền",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, Thập thủ; S03 danh sách 10 bản Khách; S04 mục Thập Thủ Liên Huờn",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "note": "Không nhập với Kim Tiền Bản (Ngũ Châu) chỉ theo tên."
+    },
+    {
+      "id": "72-LHU-08",
+      "group": "LHU",
+      "display_label": "Xuân Phong",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, Thập thủ; S03 danh sách 10 bản Khách; S04 mục Thập Thủ Liên Huờn",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-LHU-09",
+      "group": "LHU",
+      "display_label": "Long Hổ",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, Thập thủ; S03 danh sách 10 bản Khách; S04 mục Thập Thủ Liên Huờn",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false
+    },
+    {
+      "id": "72-LHU-10",
+      "group": "LHU",
+      "display_label": "Tẩu Mã",
+      "label_kind": "attested_title",
+      "evidence_status": "title_and_group_verified",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_locator": "S02 tr. 49, Thập thủ; S03 danh sách 10 bản Khách; S04 mục Thập Thủ Liên Huờn",
+      "overlap": "no_ban_to_family_match_identified",
+      "specific_score_verified": false,
+      "performance_verified": false,
+      "note": "Phân biệt tên riêng ở Thập thủ với nhãn tốc độ tẩu của Bắc."
+    }
+  ]
+}
