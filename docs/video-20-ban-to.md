@@ -33,6 +33,10 @@
 | 19. Giang Nam Cửu Khúc | [Giang Nam Cửu Khúc — Đờn Ca Tài Tử](https://www.youtube.com/watch?v=AN17ADtG9EI) · Huỳnh Hữu Trí | Trích lớp 3–4 |
 | 20. Phụng Cầu Hoàng Duyên | [Phụng Cầu Hoàng Duyên — Phạm Văn Môn](https://www.youtube.com/watch?v=-zyapFqVUOU) · Văn Môn, Út Tỵ, Duy Kim, Huỳnh Tuấn | Thuộc loạt 20 bản Tổ theo người đăng; chưa rõ số câu |
 
+## Cách tra cứu trên website
+
+Trang tổng quan chia thành bốn nhóm. Mỗi nhóm mở danh sách bản Tổ gọn; mỗi bản có trang video riêng, dẫn sang hồ sơ nghiên cứu. Không đặt cả 26 thẻ video trên một trang dài.
+
 ## Giới hạn
 
 Các mục tham khảo không thay thế nghiệm thu diễn xướng, không khẳng định hình ảnh ghi trực tiếp ở mọi video. Khi tiêu đề nói trọn bản vẫn cần người có chuyên môn đối chiếu với truyền bản. Những video chỉ có metadata từ tìm kiếm nhưng oEmbed trả 403 không được tính đã kiểm hoặc đưa sang trang này. Chỉ lưu các liên kết, không lưu lời ca, nhạc, âm thanh, hình ảnh hay bản ghi.
