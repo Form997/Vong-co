@@ -230,3 +230,5 @@ body:not(.heritage-home) main>nav a{display:inline-block;min-height:38px;padding
 /* Four core exploration paths, including the separate 72-position register. */
 @media(min-width:1100px){.heritage-home .heritage-paths{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:701px) and (max-width:1099px){.heritage-home .heritage-paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.release-shortcut{padding:12px 16px 26px;text-align:center;background:#f0f3ec;color:#245c4d;font:700 13px/1.6 system-ui,sans-serif}.release-shortcut a{color:#245c4d;display:inline-block;padding:8px;text-decoration:underline}

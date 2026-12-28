@@ -22,6 +22,12 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Lay ma nguon ban luu tru co dinh
+        uses: actions/checkout@v4
+        with:
+          ref: c34b6de082016320241d0d19dac6df738d4f4a9a
+          path: _previous_source
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -42,7 +48,9 @@ jobs:
       - name: Chay bo kiem thu
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Tao artifact chi gom du lieu duoc phep cong bo
-        run: python scripts/v3_build_site.py --out _site
+        run: |
+          python _previous_source/scripts/v3_build_site.py --out "$RUNNER_TEMP/hai-dat-previous"
+          python scripts/v3_build_site.py --out _site --previous-site "$RUNNER_TEMP/hai-dat-previous"
       - name: Kiem tra tep goc va JSON can thiet
         run: |
           test -s _site/index.html

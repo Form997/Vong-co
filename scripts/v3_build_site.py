@@ -31,6 +31,7 @@ from v3_2_six_country_validate import REGISTRY as SIX_COUNTRY_INDEX
 from v3_2_country_html import COUNTRIES, render_country_page
 from v3_family_pages import FAMILIES, page_for_family
 from site_navigation import navigation_for, reading_tools_for
+from release_center import PAGE as RELEASE_PAGE, ARCHIVE, add_archive, render as render_release, release_link
 from ly_pages import load_dossier, render_dossier, DOSSIERS, PAGES as LY_PAGES
 from ly_catalog import load_catalog as load_ly_catalog, render_catalog as render_ly_catalog, PAGE as LY_CATALOG_PAGE
 from bai_ban_catalog import load_catalog as load_bai_ban_catalog, render_catalog as render_bai_ban_catalog, PAGE as BAI_BAN_PAGE
@@ -75,7 +76,8 @@ def stamp_site_revision(target: Path) -> str:
     inserting a fixed placeholder in HTML. Paths and lengths are framed so two
     different file layouts cannot produce the same concatenated stream.
     """
-    html_files = sorted(target.rglob("*.html"))
+    html_files = sorted(p for p in target.rglob("*.html")
+                        if not p.relative_to(target).as_posix().startswith(ARCHIVE + "/"))
     for path in html_files:
         relative = path.relative_to(target).as_posix()
         script = posixpath.relpath("web/v3/auto-update.js", posixpath.dirname(relative) or ".")
@@ -87,7 +89,7 @@ def stamp_site_revision(target: Path) -> str:
         if relative != "index.html":
             if html.count("</body>") != 1:
                 raise ValueError(f"Không thể gắn điều hướng: {relative}")
-            html = html.replace("</body>", navigation_for(relative) + "</body>", 1)
+            html = html.replace("</body>", (release_link(relative) if relative != RELEASE_PAGE else "") + navigation_for(relative) + "</body>", 1)
             reader = reading_tools_for(relative)
             if reader:
                 html, count = re.subn(r"(<main\b[^>]*>)", lambda m: m.group(1) + reader, html, count=1)
@@ -328,7 +330,7 @@ def page_for_piece(piece: dict, previous_piece: dict | None, next_piece: dict | 
 
 
 def generate_sitemap(pieces: list[dict]) -> str:
-    urls = ([BASE_URL, BASE_URL + "web/v3/", BASE_URL + "web/v3/legal.html", BASE_URL + "ly/", BASE_URL + "bai-ban/", BASE_URL + "dien-xuong/"] +
+    urls = ([BASE_URL, BASE_URL + "web/v3/", BASE_URL + "web/v3/legal.html", BASE_URL + "ly/", BASE_URL + "bai-ban/", BASE_URL + "dien-xuong/", BASE_URL + "phien-ban/"] +
             [BASE_URL + "web/v3/quoc-gia/" + info[2] + ".html" for info in COUNTRIES.values()] +
             [BASE_URL + "nhom/" + slug + "/" for slug, *_ in FAMILIES] +
             [piece_url(p) for p in pieces] + [BASE_URL + "ly/" + slug + "/" for _, slug in DOSSIERS])
@@ -340,7 +342,7 @@ def generate_sitemap(pieces: list[dict]) -> str:
     return xml + '</urlset>\n'
 
 
-def build(output: Path) -> dict[str, object]:
+def build(output: Path, previous_site: Path | None = None) -> dict[str, object]:
     """Publish only a complete artifact; failures leave the destination untouched."""
     output = Path(output)
     target, source = output.resolve(), ROOT.resolve()
@@ -354,7 +356,7 @@ def build(output: Path) -> dict[str, object]:
     # Same filesystem permits a final rename, with automatic staging cleanup.
     with tempfile.TemporaryDirectory(prefix=".vong-co-build-", dir=target.parent) as tmp:
         staged = Path(tmp) / "site"
-        result = _build_staged(staged)
+        result = _build_staged(staged, previous_site)
         # Recheck after generation: do not overwrite newly created user files.
         if output.is_symlink() or output.resolve() != target:
             raise ValueError("Thư mục đích đã thay đổi trong khi đóng gói.")
@@ -372,7 +374,7 @@ def build(output: Path) -> dict[str, object]:
     return result
 
 
-def _build_staged(output: Path) -> dict[str, object]:
+def _build_staged(output: Path, previous_site: Path | None = None) -> dict[str, object]:
     ly_data = [load_dossier(slug) for _, slug in DOSSIERS]
     ly_catalog = load_ly_catalog()
     data = strict_load(CATALOG)
@@ -452,12 +454,16 @@ def _build_staged(output: Path) -> dict[str, object]:
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(render_video_piece(video_catalog, pieces, p["slug"], CSS), encoding="utf-8")
 
+    release_page = target / RELEASE_PAGE
+    release_page.parent.mkdir(parents=True, exist_ok=True)
+    release_page.write_text(render_release(previous_site is not None), encoding="utf-8")
+    archived = add_archive(previous_site, target) if previous_site is not None else []
     revision = stamp_site_revision(target)
 
     files = sorted(p.relative_to(target).as_posix()
                    for p in target.rglob("*") if p.is_file())
     expected = sorted([destination for _, destination in ALLOWLIST]
-                      + list(BASE_FILES) + list(LY_PAGES) + [LY_CATALOG_PAGE, BAI_BAN_PAGE] + video_page_paths(pieces)
+                      + list(BASE_FILES) + [RELEASE_PAGE] + archived + list(LY_PAGES) + [LY_CATALOG_PAGE, BAI_BAN_PAGE] + video_page_paths(pieces)
                       + [f"bai/{p['slug']}/index.html" for p in pieces]
                       + [f"nhom/{slug}/index.html" for slug, *_ in FAMILIES]
                       + [f"web/v3/quoc-gia/{info[2]}.html" for info in COUNTRIES.values()])
@@ -489,9 +495,10 @@ def _build_staged(output: Path) -> dict[str, object]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Đóng gói an toàn trang tra cứu V3.6")
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--previous-site", type=Path, help="Bản public đã dựng từ commit cố định")
     args = parser.parse_args()
     try:
-        result = build(args.out)
+        result = build(args.out, args.previous_site)
     except (ValueError, RuntimeError, OSError) as exc:
         parser.exit(1, f"FAIL: {exc}\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))
