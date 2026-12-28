@@ -205,6 +205,49 @@ async function run() {
     assert.equal(await page.locator('audio,video,iframe').count(), 0);
     await page.goto(BASE,{waitUntil:'networkidle'});
     console.log('PASS: 308 metadata-only lý entries, pagination, shared link, filters and mobile');
+
+    await page.locator('#bai-ban-catalog-link').click();
+    await page.locator('#bb-query').waitFor({state:'visible'});
+    assert.equal(await page.locator('#bb-entries .entry').count(),72);
+    assert.equal(await page.locator('#bb-entries .entry:visible').count(),12);
+    assert.equal(await page.locator('#bb-count').innerText(),'72 / 72 vị trí');
+    await page.locator('#bb-next').click();
+    assert.match(await page.locator('#bb-page').innerText(),/Trang 2 \/ 6/);
+    await page.reload({waitUntil:'networkidle'});
+    assert.match(await page.locator('#bb-page').innerText(),/Trang 2 \/ 6/);
+    await page.locator('#bb-reset').click();
+    for (const [group,n] of [['BAC',36],['LE',7],['NAM',3],['OAN',6],['NGU',8],['NHI',2],['LHU',10]]) {
+      await page.locator('#bb-group').selectOption(group);
+      assert.equal(await page.locator('#bb-count').innerText(),n+' / 72 vị trí');
+    }
+    await page.locator('#bb-reset').click();
+    await page.locator('#bb-query').fill('tuong tu');
+    assert.ok(await page.locator('[id="72-NGU-06"]').isVisible());
+    await page.locator('#bb-reset').click();
+    await page.locator('#bb-level').selectOption('source_title_disagreement');
+    assert.equal(await page.locator('#bb-count').innerText(),'2 / 72 vị trí');
+    await page.locator('#bb-query').fill('khong-ton-tai');
+    assert.ok(await page.locator('#bb-empty').isVisible());
+    await page.goto(new URL('../../bai-ban/?q=khong-ton-tai#72-LHU-10',BASE).toString(),{waitUntil:'networkidle'});
+    assert.ok(await page.locator('[id="72-LHU-10"]').isVisible());
+    assert.match(await page.locator('#bb-page').innerText(),/Trang 6 \/ 6/);
+    await page.locator('#bb-reset').click();
+    assert.equal(await page.locator('#so-nguon .source-list a[href^="https:"]').count(),8);
+    assert.equal(await page.locator('audio,video,iframe').count(),0);
+    await page.setViewportSize({width:360,height:800});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,'72 catalog mobile width');
+    await page.setViewportSize({width:1280,height:900});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,'72 catalog desktop width');
+    await page.setViewportSize({width:360,height:800});
+    const withoutJS=await browser.newPage({javaScriptEnabled:false,viewport:{width:360,height:800}});
+    try {
+      await withoutJS.goto(new URL('../../bai-ban/',BASE).toString(),{waitUntil:'domcontentloaded'});
+      assert.equal(await withoutJS.locator('#bb-entries .entry:visible').count(),72,'All 72 slots accessible without JS');
+      assert.equal(await withoutJS.locator('#so-nguon .source-list a[href^="https:"]').count(),8);
+    } finally { await withoutJS.close(); }
+    await page.goto(BASE,{waitUntil:'networkidle'});
+    console.log('PASS: 72 slots, 7 groups, accent-insensitive search, evidence filters, pagination, links and mobile');
+
     await page.locator('#ly-dossier-002-link').click();
     assert.equal(await page.locator('.taskbar [aria-current]').getAttribute('data-task'), 'ly');
     await page.locator('.taskbar [data-task="search"]').click();
