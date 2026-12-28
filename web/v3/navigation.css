@@ -226,3 +226,7 @@ body:not(.heritage-home) main>nav a{display:inline-block;min-height:38px;padding
 .heritage-dossier .table-scroll{border-radius:8px}
 @media(max-width:700px){.heritage-dossier main{padding:16px}.heritage-dossier .dossier-hero{padding:21px 19px}.heritage-dossier main>section{padding:19px 17px}}
 @media(max-width:700px){.heritage-home .hero-actions{align-items:stretch}.heritage-home .hero-actions a span[aria-hidden]{display:none}}
+
+/* Four core exploration paths, including the separate 72-position register. */
+@media(min-width:1100px){.heritage-home .heritage-paths{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:701px) and (max-width:1099px){.heritage-home .heritage-paths{grid-template-columns:repeat(2,minmax(0,1fr))}}

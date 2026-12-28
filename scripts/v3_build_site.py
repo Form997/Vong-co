@@ -33,10 +33,14 @@ from v3_family_pages import FAMILIES, page_for_family
 from site_navigation import navigation_for, reading_tools_for
 from ly_pages import load_dossier, render_dossier, DOSSIERS, PAGES as LY_PAGES
 from ly_catalog import load_catalog as load_ly_catalog, render_catalog as render_ly_catalog, PAGE as LY_CATALOG_PAGE
+from bai_ban_catalog import load_catalog as load_bai_ban_catalog, render_catalog as render_bai_ban_catalog, PAGE as BAI_BAN_PAGE
 
 BASE_URL = "https://form997.github.io/Vong-co/"
 REPO_BLOB = "https://github.com/Form997/Vong-co/blob/main/"
 ALLOWLIST = (
+    ("data/bai-ban/72/danh-muc.json", "data/bai-ban/72/danh-muc.json"),
+    ("web/v3/bai-ban.css", "web/v3/bai-ban.css"),
+    ("web/v3/bai-ban.js", "web/v3/bai-ban.js"),
     ("data/ly/danh-muc.json", "data/ly/danh-muc.json"),
     ("web/v3/ly-catalog.js", "web/v3/ly-catalog.js"),
     ("web/v3/navigation.css", "web/v3/navigation.css"),
@@ -319,7 +323,7 @@ def page_for_piece(piece: dict, previous_piece: dict | None, next_piece: dict | 
 
 
 def generate_sitemap(pieces: list[dict]) -> str:
-    urls = ([BASE_URL, BASE_URL + "web/v3/", BASE_URL + "web/v3/legal.html", BASE_URL + "ly/"] +
+    urls = ([BASE_URL, BASE_URL + "web/v3/", BASE_URL + "web/v3/legal.html", BASE_URL + "ly/", BASE_URL + "bai-ban/"] +
             [BASE_URL + "web/v3/quoc-gia/" + info[2] + ".html" for info in COUNTRIES.values()] +
             [BASE_URL + "nhom/" + slug + "/" for slug, *_ in FAMILIES] +
             [piece_url(p) for p in pieces] + [BASE_URL + "ly/" + slug + "/" for _, slug in DOSSIERS])
@@ -366,6 +370,7 @@ def _build_staged(output: Path) -> dict[str, object]:
     ly_data = [load_dossier(slug) for _, slug in DOSSIERS]
     ly_catalog = load_ly_catalog()
     data = strict_load(CATALOG)
+    bai_ban_catalog = load_bai_ban_catalog(data["items"])
     lesson_data = strict_load(LESSON_INDEX)
     six_country_data = strict_load(SIX_COUNTRY_INDEX)
     errors = (validate_catalog(data)
@@ -423,12 +428,16 @@ def _build_staged(output: Path) -> dict[str, object]:
     ly_catalog_page.parent.mkdir(parents=True, exist_ok=True)
     ly_catalog_page.write_text(render_ly_catalog(ly_catalog), encoding="utf-8")
 
+    bai_ban_page = target / BAI_BAN_PAGE
+    bai_ban_page.parent.mkdir(parents=True, exist_ok=True)
+    bai_ban_page.write_text(render_bai_ban_catalog(bai_ban_catalog, pieces), encoding="utf-8")
+
     revision = stamp_site_revision(target)
 
     files = sorted(p.relative_to(target).as_posix()
                    for p in target.rglob("*") if p.is_file())
     expected = sorted([destination for _, destination in ALLOWLIST]
-                      + list(BASE_FILES) + list(LY_PAGES) + [LY_CATALOG_PAGE]
+                      + list(BASE_FILES) + list(LY_PAGES) + [LY_CATALOG_PAGE, BAI_BAN_PAGE]
                       + [f"bai/{p['slug']}/index.html" for p in pieces]
                       + [f"nhom/{slug}/index.html" for slug, *_ in FAMILIES]
                       + [f"web/v3/quoc-gia/{info[2]}.html" for info in COUNTRIES.values()])
@@ -446,6 +455,7 @@ def _build_staged(output: Path) -> dict[str, object]:
         "family_pages": len(FAMILIES),
         "ly_dossiers": len(ly_data),
         "ly_catalog_items": len(ly_catalog["items"]),
+        "bai_ban_catalog_slots": len(bai_ban_catalog["entries"]),
         "country_law_pages": len(COUNTRIES),
         "country_law_source_records": len(six_country_data["sources"]),
         "indexed_lesson_pieces": len(lesson_by_piece),

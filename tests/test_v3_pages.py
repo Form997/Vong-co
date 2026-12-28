@@ -33,9 +33,9 @@ class V31PagesBuildTests(unittest.TestCase):
             self.assertEqual(result["variants"], 30)
             self.assertEqual(result["detail_pages"], 20)
             self.assertEqual(result["family_pages"], 4)
-            self.assertEqual(result["file_count"], 57)  # 24 base + 20 pieces + 6 countries + 4 families + 2 lý dossiers + catalogue
+            self.assertEqual(result["file_count"], 61)  # 57 previous files + 72 catalogue page, JSON, CSS, JS
             names = set(result["published_files"])
-            self.assertEqual(len(names), 57)
+            self.assertEqual(len(names), 61)
             self.assertIn(".nojekyll", names)
             self.assertIn("web/v3/index.html", names)
             self.assertIn("web/v3/legal.html", names)
@@ -63,7 +63,7 @@ class V31PagesBuildTests(unittest.TestCase):
 
     def test_sitemap_contains_all_20_canonical_pages(self):
         sitemap = generate_sitemap(self.catalog)
-        self.assertEqual(sitemap.count("<url>"), 36)  # root, browser, legal, 6 countries, 20 pieces, 4 groups, 2 lý
+        self.assertEqual(sitemap.count("<url>"), 37)  # previous URLs + 72 catalogue
         self.assertIn("/Vong-co/web/v3/legal.html", sitemap)
         for slug in ("my", "nga", "trung-quoc", "uc", "nhat-ban", "han-quoc"):
             self.assertIn(f"/Vong-co/web/v3/quoc-gia/{slug}.html", sitemap)
