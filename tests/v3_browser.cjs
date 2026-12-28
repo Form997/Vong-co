@@ -249,17 +249,31 @@ async function run() {
     console.log('PASS: 72 slots, 7 groups, accent-insensitive search, evidence filters, pagination, links and mobile');
 
     await page.locator('#video-catalog-link').click();
-    assert.equal(await page.locator('.video-watch').count(),26);
-    assert.equal(await page.locator('section[id^="video-"]').count(),20);
+    assert.equal(await page.locator('.group-card').count(),4);
+    assert.equal(await page.locator('.video-watch').count(),0,'Hub is compact');
+    assert.equal(await page.locator('.group-card details[open]').count(),0);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,'Video hub mobile width');
+    await page.locator('.group-open[href="nhom/sau-bac/"]').click();
+    assert.equal(await page.locator('.song-card').count(),6);
+    await page.locator('#video-01').click();
+    assert.match(await page.locator('h1').innerText(),/Lưu Thủy Trường/);
+    assert.equal(await page.locator('.video-watch').count(),2);
+    assert.match(await page.locator('.video-watch').first().getAttribute('href'),/^https:\/\/www.youtube.com\/watch\?v=/);
+    assert.match(await page.locator('.video-watch').first().getAttribute('aria-label'),/Lưu Thủy Trường/);
     assert.equal(await page.locator('video,audio,iframe,object,embed').count(),0);
-    assert.match(await page.locator('#video-01 .video-watch').first().getAttribute('href'),/^https:\/\/www.youtube.com\/watch\?v=/);
-    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,'Video register mobile width');
-    await page.locator('#video-01 a[href*="/#dien-xuong"]').click();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,'Video piece mobile width');
+    await page.locator('a[href="../../../bai/01-luu-thuy-truong/"]').click();
     await page.locator('#dien-xuong').waitFor({state:'visible'});
     assert.equal(await page.locator('.video-watch').count(),2);
-    assert.equal(await page.locator('video,audio,iframe,object,embed').count(),0);
+    await page.locator('a[href="../../dien-xuong/bai/01-luu-thuy-truong/"]').click();
+    assert.match(await page.locator('h1').innerText(),/Lưu Thủy Trường/);
+    await page.locator('.crumbs a[href="../../"]').click();
+    assert.equal(await page.locator('.group-card').count(),4);
+    await page.locator('.group-card').first().locator('summary').click();
+    assert.equal(await page.locator('#video-01').isVisible(),true);
     await page.goto(BASE,{waitUntil:'networkidle'});
-    console.log('PASS: 20 source-linked video profiles, 26 external links, no media embeds');
+    console.log('PASS: video directory split into four group routes and twenty standalone video pages');
+
 
 
     await page.locator('#ly-dossier-002-link').click();
