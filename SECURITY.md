@@ -34,8 +34,8 @@ Các đe dọa cần kiểm soát:
 
 1. Mọi tính năng, file JS, quyền mới, pháp lý mới hoặc nguồn dữ liệu mới phải có ghi chú thay đổi.
 2. GitHub Actions kiểm: dữ liệu V3/V3.2, liên kết nội bộ, Python tests, kiểm cú pháp JS và Chromium 360–1366 px.
-3. Không tự ý sửa `v1-frozen`, `v2-development` hay `main`; phát triển trên nhánh riêng và merge vào `v3-development` sau CI.
-4. Pages deploy **chỉ** từ `v3-development`, chỉ khi `HAI_DAT_PAGES_ENABLED = true`, môi trường `github-pages` cho phép và build đạt.
+3. Không tự ý sửa `v1-frozen`, `v2-development` hay `main`; phát triển trên nhánh riêng; chỉ gộp `main` sau CI và quyết định của chủ kho Form997.
+4. Pages deploy **chỉ** từ `main` mới nhất khi kiểm thử thành công và môi trường `github-pages` cho phép. PR chỉ kiểm thử.
 5. Mã website và JSON được đưa vào gói theo allowlist cố định. Khi thêm `legal.html` hay file chính sách phải cập nhật phép kiểm đếm và test rò rỉ.
 6. Không biến thất bại/skipped thành thông báo triển khai thành công. Lưu link run, commit SHA, số tệp và dung lượng.
 7. Cấm đặt token/email riêng/giấy tờ người dùng trong mã, YAML hoặc README. Nếu phát hiện, phải **thu hồi/rotate ngay**, xem lại lịch sử Git và cache/artifact — xóa ở commit mới không đủ bảo đảm đã xóa bản cũ.
@@ -49,8 +49,10 @@ Các đe dọa cần kiểm soát:
 - [ ] Bật **private vulnerability reporting** và xác minh người quản trị có kênh kín.
 - [ ] Bật Dependabot alerts/secret scanning **nếu gói và repository hỗ trợ**, xem lại định kỳ.
 - [ ] Pin critical GitHub Actions về SHA bất biến theo quy trình và theo dõi bản sửa lỗi.
-- [ ] Đánh giá GitHub Pages branch/env/rules, xem ai được chỉnh biến `HAI_DAT_PAGES_ENABLED`.
+- [ ] Đánh giá quyền sửa nhánh, workflow và môi trường GitHub Pages.
 - [ ] Kiểm sao lưu và phục hồi repository; bảo vệ bản V1 đóng băng.
+
+**Quyền bản chính:** `CODEOWNERS` chỉ định Form997, không thay thế ruleset. Ngày 28/12/2026, kiểm tra API công khai cho thấy main chưa được bảo vệ. Chủ kho cần cấu hình [quyền sửa và phát hành](docs/bao-ve-ban-chinh.md).
 
 Checkbox chưa được xác minh nghĩa là **công việc quản trị**, không phải tính năng đã bật.
 

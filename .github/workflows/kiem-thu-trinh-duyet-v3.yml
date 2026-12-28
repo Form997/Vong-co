@@ -24,6 +24,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Lay ma nguon ban luu tru co dinh
+        uses: actions/checkout@v4
+        with:
+          ref: c34b6de082016320241d0d19dac6df738d4f4a9a
+          path: _previous_source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -34,7 +43,8 @@ jobs:
       - name: Chay trang HTML va du lieu JSON qua HTTP, kiem Chromium
         shell: bash
         run: |
-          python3 scripts/v3_build_site.py --out _site
+          python3 _previous_source/scripts/v3_build_site.py --out "$RUNNER_TEMP/hai-dat-previous"
+          python3 scripts/v3_build_site.py --out _site --previous-site "$RUNNER_TEMP/hai-dat-previous"
           python3 -m http.server 8765 --directory _site --bind 127.0.0.1 >/tmp/hai-dat-http.log 2>&1 &
           SERVER_PID=$!
           trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
