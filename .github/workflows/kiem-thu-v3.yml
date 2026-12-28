@@ -114,7 +114,7 @@ jobs:
         run: node --check /tmp/hai-dat-v3-ui.js
 
       - name: Kiem hanh vi tu dong cap nhat
-        run: node --test tests/auto_update.test.cjs
+        run: node --test tests/auto_update.test.cjs tests/pwa_integrity.test.cjs
 
       - name: Do dung luong V1 V2 V3 bang GitHub API
         if: github.event_name == 'workflow_dispatch'

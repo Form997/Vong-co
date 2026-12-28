@@ -651,6 +651,7 @@ async function run() {
     await require("./accessibility_browser.cjs")(browser, BASE);
     await checkSearchAndRecovery(browser);
     await require("./release_browser.cjs")(browser, BASE);
+    await require("./pwa_browser.cjs")(browser, BASE);
     await checkAutoUpdateNavigation(browser, false);
     await checkAutoUpdateNavigation(browser, true);
     console.log("PASS: automatic version refresh preserves query/hash and avoids stale-cache loops");

@@ -31,6 +31,7 @@ from v3_2_six_country_validate import REGISTRY as SIX_COUNTRY_INDEX
 from v3_2_country_html import COUNTRIES, render_country_page
 from v3_family_pages import FAMILIES, page_for_family
 from site_navigation import navigation_for, reading_tools_for
+from pwa import FILES as PWA_FILES, PAGE as PWA_PAGE, prepare as prepare_pwa, prepare_worker, finish as finish_pwa, metadata as pwa_metadata, link as pwa_link
 from release_center import PAGE as RELEASE_PAGE, ARCHIVE, add_archive, render as render_release, release_link
 from ly_pages import load_dossier, render_dossier, DOSSIERS, PAGES as LY_PAGES
 from ly_catalog import load_catalog as load_ly_catalog, render_catalog as render_ly_catalog, PAGE as LY_CATALOG_PAGE
@@ -77,7 +78,7 @@ def stamp_site_revision(target: Path) -> str:
     different file layouts cannot produce the same concatenated stream.
     """
     html_files = sorted(p for p in target.rglob("*.html")
-                        if not p.relative_to(target).as_posix().startswith(ARCHIVE + "/"))
+                        if not p.relative_to(target).as_posix().startswith("luu-tru/"))
     for path in html_files:
         relative = path.relative_to(target).as_posix()
         script = posixpath.relpath("web/v3/auto-update.js", posixpath.dirname(relative) or ".")
@@ -89,7 +90,7 @@ def stamp_site_revision(target: Path) -> str:
         if relative != "index.html":
             if html.count("</body>") != 1:
                 raise ValueError(f"Không thể gắn điều hướng: {relative}")
-            html = html.replace("</body>", (release_link(relative) if relative != RELEASE_PAGE else "") + navigation_for(relative) + "</body>", 1)
+            html = html.replace("</body>", (release_link(relative) if relative != RELEASE_PAGE else "") + (pwa_link(relative) if relative != PWA_PAGE else "") + navigation_for(relative) + "</body>", 1)
             reader = reading_tools_for(relative)
             if reader:
                 html, count = re.subn(r"(<main\b[^>]*>)", lambda m: m.group(1) + reader, html, count=1)
@@ -98,7 +99,7 @@ def stamp_site_revision(target: Path) -> str:
         metadata = (f'<link rel="stylesheet" href="{escape(nav_css, quote=True)}">\n'
                     f'<script defer src="{escape(nav_js, quote=True)}"></script>\n'
                     f'<meta name="hai-dat-revision" content="{REVISION_PLACEHOLDER}">\n'
-                    f'<script defer src="{escape(script, quote=True)}"></script>\n')
+                    f'<script defer src="{escape(script, quote=True)}"></script>\n' + pwa_metadata(relative))
         path.write_text(html.replace("</head>", metadata + "</head>", 1), encoding="utf-8")
 
     digest = hashlib.sha256()
@@ -330,7 +331,7 @@ def page_for_piece(piece: dict, previous_piece: dict | None, next_piece: dict | 
 
 
 def generate_sitemap(pieces: list[dict]) -> str:
-    urls = ([BASE_URL, BASE_URL + "web/v3/", BASE_URL + "web/v3/legal.html", BASE_URL + "ly/", BASE_URL + "bai-ban/", BASE_URL + "dien-xuong/", BASE_URL + "phien-ban/"] +
+    urls = ([BASE_URL, BASE_URL + "web/v3/", BASE_URL + "web/v3/legal.html", BASE_URL + "ly/", BASE_URL + "bai-ban/", BASE_URL + "dien-xuong/", BASE_URL + "phien-ban/", BASE_URL + "cai-dat/"] +
             [BASE_URL + "web/v3/quoc-gia/" + info[2] + ".html" for info in COUNTRIES.values()] +
             [BASE_URL + "nhom/" + slug + "/" for slug, *_ in FAMILIES] +
             [piece_url(p) for p in pieces] + [BASE_URL + "ly/" + slug + "/" for _, slug in DOSSIERS])
@@ -457,13 +458,16 @@ def _build_staged(output: Path, previous_site: Path | None = None) -> dict[str, 
     release_page = target / RELEASE_PAGE
     release_page.parent.mkdir(parents=True, exist_ok=True)
     release_page.write_text(render_release(previous_site is not None), encoding="utf-8")
+    prepare_pwa(target)
+    prepare_worker(target)
     archived = add_archive(previous_site, target) if previous_site is not None else []
     revision = stamp_site_revision(target)
+    finish_pwa(target, revision)
 
     files = sorted(p.relative_to(target).as_posix()
                    for p in target.rglob("*") if p.is_file())
     expected = sorted([destination for _, destination in ALLOWLIST]
-                      + list(BASE_FILES) + [RELEASE_PAGE] + archived + list(LY_PAGES) + [LY_CATALOG_PAGE, BAI_BAN_PAGE] + video_page_paths(pieces)
+                      + list(BASE_FILES) + [RELEASE_PAGE] + PWA_FILES + archived + list(LY_PAGES) + [LY_CATALOG_PAGE, BAI_BAN_PAGE] + video_page_paths(pieces)
                       + [f"bai/{p['slug']}/index.html" for p in pieces]
                       + [f"nhom/{slug}/index.html" for slug, *_ in FAMILIES]
                       + [f"web/v3/quoc-gia/{info[2]}.html" for info in COUNTRIES.values()])

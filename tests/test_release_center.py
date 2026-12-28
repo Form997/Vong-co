@@ -18,7 +18,7 @@ class ReleaseCenterTests(unittest.TestCase):
             self.assertIn('Phiên bản &amp; cập nhật', (site/"dien-xuong/index.html").read_text())
             self.assertFalse((site/ARCHIVE).exists())
     def test_pinned_paths_and_fail_closed(self):
-        self.assertEqual(len(pinned_archive_paths()),87)
+        self.assertEqual(len(pinned_archive_paths()),172)
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)
             source=p/"source";source.mkdir()

@@ -22,10 +22,16 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Lay ma nguon ban luu tru co dinh
+      - name: Lay ma nguon ban luu tru goc
         uses: actions/checkout@v4
         with:
           ref: c34b6de082016320241d0d19dac6df738d4f4a9a
+          path: _older_source
+          persist-credentials: false
+      - name: Lay ma nguon ban phien ban truoc
+        uses: actions/checkout@v4
+        with:
+          ref: 8018b7c19602ab14aca2a7407b309da558865bd9
           path: _previous_source
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -49,7 +55,8 @@ jobs:
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Tao artifact chi gom du lieu duoc phep cong bo
         run: |
-          python _previous_source/scripts/v3_build_site.py --out "$RUNNER_TEMP/hai-dat-previous"
+          python _older_source/scripts/v3_build_site.py --out "$RUNNER_TEMP/hai-dat-older"
+          python _previous_source/scripts/v3_build_site.py --out "$RUNNER_TEMP/hai-dat-previous" --previous-site "$RUNNER_TEMP/hai-dat-older"
           python scripts/v3_build_site.py --out _site --previous-site "$RUNNER_TEMP/hai-dat-previous"
       - name: Kiem tra tep goc va JSON can thiet
         run: |
@@ -87,7 +94,7 @@ jobs:
           npm install --no-save --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Kiem logic tu dong cap nhat
-        run: node --test tests/auto_update.test.cjs
+        run: node --test tests/auto_update.test.cjs tests/pwa_integrity.test.cjs
       - name: Kiem tra Chromium voi dung goi website
         shell: bash
         run: |
