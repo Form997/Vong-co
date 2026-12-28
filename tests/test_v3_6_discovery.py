@@ -86,6 +86,27 @@ class ScannerTests(unittest.TestCase):
         self.assertTrue(any(auth=="SAMPLE_SECRET" for _,auth in calls))
         self.assertNotIn("SAMPLE_SECRET",json.dumps(result))
 
+    def test_duplicate_doi_preserves_both_sources_and_flags_year_conflict(self):
+        def fixture(url, auth=None):
+            if "crossref" in url:
+                return {"message":{"items":[{
+                    "title":["Vọng cổ @example #42"], "DOI":"10.1234/source",
+                    "published":{"date-parts":[[0]]}, "issued":{"date-parts":[[2023]]}
+                }]}}
+            return {"results":[{"display_name":"Vọng cổ", "doi":"10.1234/SOURCE",
+                                "publication_year":2024}]}
+        report = scan(self.config, requester=fixture, openalex_key="test")
+        self.assertEqual(report["candidate_count"], 1)
+        item = report["candidates"][0]
+        self.assertEqual(item["sources"], ["crossref", "openalex"])
+        self.assertEqual(item["reported_years"], [2023, 2024])
+        self.assertFalse(item["approved_for_publication"])
+        summary = render_issue(report)
+        self.assertIn("2023 / 2024", summary)
+        self.assertIn("crossref + openalex", summary)
+        self.assertNotIn("@example", summary)
+        self.assertNotIn("#42", summary)
+
     def test_network_failure_is_never_success(self):
         def broken(url,auth=None):
             raise RuntimeError("fail")
