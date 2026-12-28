@@ -19,6 +19,7 @@
 | Tra cứu 20 bản Tổ | Tìm, lọc theo nhóm và mở hồ sơ có nguồn. [Video tham khảo](https://form997.github.io/Vong-co/dien-xuong/) (chưa nghiệm thu). |
 | 72 bài bản tài tử | [Trang tra cứu](https://form997.github.io/Vong-co/bai-ban/) · [Danh mục đối chiếu nghiên cứu](docs/72-bai-ban.md): 72 vị trí, 8 nguồn đọc được, chưa nghiệm thu. |
 | Tra cứu bài lý | [308 mục tra cứu](https://form997.github.io/Vong-co/ly/), 75 nguồn; hai hồ sơ chi tiết. |
+| Giáo trình Vọng cổ | [6 quyển, 18 chương](docs/giao-trinh-vong-co/README.md); nền tảng, truyền thống, phương ngữ, giao lưu Đông–Tây và nghiên cứu. |
 | Kiểm chứng tư liệu | Ghi nguồn, vị trí tham chiếu, mức xác minh và giới hạn. |
 | Ứng dụng độc lập | [App Flutter/Dart](app/README.md) riêng, tra cứu offline, dấu trang trên máy; gói thử theo từng hệ điều hành. App web PWA là kênh riêng. |
 | Phiên bản website | Kiểm tra bản mới, ghi chú tính năng, mở bản lưu trữ chỉ đọc. |
@@ -73,7 +74,7 @@ Mở `http://127.0.0.1:8765/`. Xem [hướng dẫn kỹ thuật](docs/hop-nhat-2
 - [x] Chỉ mục nguồn, hồ sơ bài lý đầu tiên và MCP thử nghiệm.
 - [ ] V3.7: hoàn thiện kiểm toán chỉ mục nguồn, dữ liệu bài lý và MCP ([PR #37](https://github.com/Form997/Vong-co/pull/37)).
 - [ ] Mở rộng danh mục bài lý, chuẩn hóa dị bản và chứng cứ.
-- [ ] Thẩm định chuyên môn, xác minh quyền sử dụng trước khi mở rộng học liệu.
+- [ ] Thẩm định chuyên môn cho [giáo trình Vọng cổ 0.1](docs/giao-trinh-vong-co/README.md), mở rộng nguồn quốc tế và xác minh quyền sử dụng.
 
 ## 5. Nguyên tắc và tài liệu
 

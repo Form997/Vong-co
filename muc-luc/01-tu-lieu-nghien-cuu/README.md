@@ -4,6 +4,11 @@ Chọn hồ sơ từng bài. Các tệp kiểm định, nguồn và dị bản n
 
 [← Mục lục](../README.md)
 
+## Giáo trình Vọng cổ
+
+- [Giáo trình từ nhập môn đến chuyên ngành](../../docs/giao-trinh-vong-co/README.md)
+- [Sổ nguồn và nhật ký khảo sát quốc tế](../../docs/giao-trinh-vong-co/khao-sat-quoc-te.md)
+
 ## 20 bản Tổ
 
 - [Video diễn xướng tham khảo](../../docs/video-20-ban-to.md) — chỉ dẫn link ngoài, chưa nghiệm thu.

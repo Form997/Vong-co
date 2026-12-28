@@ -6,6 +6,8 @@ Các tài liệu được website, MCP và workflow tham chiếu giữ nguyên �
 
 ## Nghiên cứu, nguồn và thẩm định
 
+- [Giáo trình Vọng cổ: 6 quyển, 18 chương, khảo sát quốc tế](giao-trinh-vong-co/README.md)
+
 - [`01-bien-ban-kiem-dinh-chot-v1.md`](01-bien-ban-kiem-dinh-chot-v1.md)
 - [`01-giao-trinh-thuc-hanh-v2.md`](01-giao-trinh-thuc-hanh-v2.md)
 - [`01-huong-dan-don-va-ca.md`](01-huong-dan-don-va-ca.md)
