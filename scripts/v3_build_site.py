@@ -35,9 +35,12 @@ from ly_pages import load_dossier, render_dossier, DOSSIERS, PAGES as LY_PAGES
 from ly_catalog import load_catalog as load_ly_catalog, render_catalog as render_ly_catalog, PAGE as LY_CATALOG_PAGE
 from bai_ban_catalog import load_catalog as load_bai_ban_catalog, render_catalog as render_bai_ban_catalog, PAGE as BAI_BAN_PAGE
 
+from dien_xuong_links import load as load_video_links, piece_section, render_index as render_video_index, PAGE as VIDEO_PAGE, VIDEO_CSS
+
 BASE_URL = "https://form997.github.io/Vong-co/"
 REPO_BLOB = "https://github.com/Form997/Vong-co/blob/main/"
 ALLOWLIST = (
+    ("data/dien-xuong/20-ban-to.json", "data/dien-xuong/20-ban-to.json"),
     ("data/bai-ban/72/danh-muc.json", "data/bai-ban/72/danh-muc.json"),
     ("web/v3/bai-ban.css", "web/v3/bai-ban.css"),
     ("web/v3/bai-ban.js", "web/v3/bai-ban.js"),
@@ -220,7 +223,7 @@ def piece_url(piece: dict) -> str:
 
 
 def page_for_piece(piece: dict, previous_piece: dict | None, next_piece: dict | None,
-                   lesson: dict | list[dict] | None = None) -> str:
+                   lesson: dict | list[dict] | None = None, video_record: dict | None = None) -> str:
     title = html_text(piece["title"])
     family = html_text(piece["family_label"])
     aliases = ", ".join(html_text(x) for x in piece["aliases"]) or "Không ghi nhận trong danh mục V3"
@@ -258,6 +261,7 @@ def page_for_piece(piece: dict, previous_piece: dict | None, next_piece: dict | 
     if next_piece:
         nav_links.append('<a rel="next" href="../' + quote(next_piece["slug"],safe="-") + '/">Bài '
                          + str(next_piece["id"]).zfill(2) + ' →</a>')
+    video_quick_link = '<a href="#dien-xuong">Video tham khảo ↗</a>' if video_record else ""
     # All external/metadata values are escaped, not interpreted as HTML.
     description = html_text(
         f"{piece['title']} — {piece['family_label']} · {len(piece['variants'])} hệ tham chiếu. "
@@ -272,7 +276,7 @@ def page_for_piece(piece: dict, previous_piece: dict | None, next_piece: dict | 
   <meta name="theme-color" content="#f6f4ee">
   <link rel="canonical" href="{url}">
   <title>{title} · Bản Tổ số {piece['id']:02d} | HAI ĐẤT V3.6</title>
-  <style>{CSS}{LESSON_CSS}</style>
+  <style>{CSS}{LESSON_CSS}{VIDEO_CSS}</style>
 </head><body>
 <header class="top"><div class="container">
  <a class="brand" href="../../web/v3/" aria-label="HAI ĐẤT — trở về danh mục">HAI ĐẤT</a>
@@ -284,7 +288,7 @@ def page_for_piece(piece: dict, previous_piece: dict | None, next_piece: dict | 
  <h1>{title}</h1>
  <p class="lead">Một bản Tổ có thể có nhiều hệ câu, lớp và dị bản. Trang này giúp lần theo
  nguồn và ghi rõ điều chưa được người thực hành thẩm định.</p>
- <div class="quick-links"><a href="#hoc-tung-cau">Học từng câu theo nguồn ↗</a><a href="#variants">Đọc các hệ bản</a><a href="#records">Hồ sơ chứng cứ</a></div>
+ <div class="quick-links"><a href="#hoc-tung-cau">Học từng câu theo nguồn ↗</a><a href="#variants">Đọc các hệ bản</a><a href="#records">Hồ sơ chứng cứ</a>{video_quick_link}</div>
  </section>
  <div class="notice" role="note"><strong>Chưa nghiệm thu diễn xướng.</strong> {html_text(disclaimer)}</div>
  <section class="section" aria-labelledby="overview">
@@ -295,6 +299,7 @@ def page_for_piece(piece: dict, previous_piece: dict | None, next_piece: dict | 
    <p><strong>Tên khác:</strong> {aliases}</p>
    <p class="muted">{html_text(piece['research_note'])}</p>
  </section>
+ {piece_section(video_record)}
  <section class="section" aria-labelledby="variants">
    <h2 id="variants">Các hệ câu / dị bản theo nguồn</h2>
    <p class="muted">Số câu, nhịp và nhận xét chỉ có ý nghĩa trong hệ tài liệu được dẫn.
@@ -323,7 +328,7 @@ def page_for_piece(piece: dict, previous_piece: dict | None, next_piece: dict | 
 
 
 def generate_sitemap(pieces: list[dict]) -> str:
-    urls = ([BASE_URL, BASE_URL + "web/v3/", BASE_URL + "web/v3/legal.html", BASE_URL + "ly/", BASE_URL + "bai-ban/"] +
+    urls = ([BASE_URL, BASE_URL + "web/v3/", BASE_URL + "web/v3/legal.html", BASE_URL + "ly/", BASE_URL + "bai-ban/", BASE_URL + "dien-xuong/"] +
             [BASE_URL + "web/v3/quoc-gia/" + info[2] + ".html" for info in COUNTRIES.values()] +
             [BASE_URL + "nhom/" + slug + "/" for slug, *_ in FAMILIES] +
             [piece_url(p) for p in pieces] + [BASE_URL + "ly/" + slug + "/" for _, slug in DOSSIERS])
@@ -371,6 +376,8 @@ def _build_staged(output: Path) -> dict[str, object]:
     ly_catalog = load_ly_catalog()
     data = strict_load(CATALOG)
     bai_ban_catalog = load_bai_ban_catalog(data["items"])
+    video_catalog = load_video_links(data["items"])
+    video_by_piece = {p["piece_id"]: p for p in video_catalog["pieces"]}
     lesson_data = strict_load(LESSON_INDEX)
     six_country_data = strict_load(SIX_COUNTRY_INDEX)
     errors = (validate_catalog(data)
@@ -406,7 +413,7 @@ def _build_staged(output: Path) -> dict[str, object]:
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(page_for_piece(p, pieces[i-1] if i else None,
                                   pieces[i+1] if i+1 < len(pieces) else None,
-                                  lesson_by_piece.get(p["id"])),
+                                  lesson_by_piece.get(p["id"]), video_by_piece[p["id"]]),
                         encoding="utf-8")
     for group_slug, *_ in FAMILIES:
         page = target / "nhom" / group_slug / "index.html"
@@ -432,12 +439,16 @@ def _build_staged(output: Path) -> dict[str, object]:
     bai_ban_page.parent.mkdir(parents=True, exist_ok=True)
     bai_ban_page.write_text(render_bai_ban_catalog(bai_ban_catalog, pieces), encoding="utf-8")
 
+    video_page = target / VIDEO_PAGE
+    video_page.parent.mkdir(parents=True, exist_ok=True)
+    video_page.write_text(render_video_index(video_catalog, pieces, CSS), encoding="utf-8")
+
     revision = stamp_site_revision(target)
 
     files = sorted(p.relative_to(target).as_posix()
                    for p in target.rglob("*") if p.is_file())
     expected = sorted([destination for _, destination in ALLOWLIST]
-                      + list(BASE_FILES) + list(LY_PAGES) + [LY_CATALOG_PAGE, BAI_BAN_PAGE]
+                      + list(BASE_FILES) + list(LY_PAGES) + [LY_CATALOG_PAGE, BAI_BAN_PAGE, VIDEO_PAGE]
                       + [f"bai/{p['slug']}/index.html" for p in pieces]
                       + [f"nhom/{slug}/index.html" for slug, *_ in FAMILIES]
                       + [f"web/v3/quoc-gia/{info[2]}.html" for info in COUNTRIES.values()])
@@ -456,6 +467,7 @@ def _build_staged(output: Path) -> dict[str, object]:
         "ly_dossiers": len(ly_data),
         "ly_catalog_items": len(ly_catalog["items"]),
         "bai_ban_catalog_slots": len(bai_ban_catalog["entries"]),
+        "pieces_with_video_links": len(video_catalog["pieces"]),
         "country_law_pages": len(COUNTRIES),
         "country_law_source_records": len(six_country_data["sources"]),
         "indexed_lesson_pieces": len(lesson_by_piece),

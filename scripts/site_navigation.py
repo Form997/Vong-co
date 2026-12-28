@@ -13,7 +13,7 @@ ICONS = (
 def navigation_for(relative):
     home = relative == 'web/v3/index.html'
     base = '' if home else posixpath.relpath('web/v3/', posixpath.dirname(relative) or '.') + '/'
-    active = 'ly' if relative.startswith('ly/') else ('search' if relative.startswith(('bai/', 'nhom/', 'bai-ban/')) else 'home')
+    active = 'ly' if relative.startswith('ly/') else ('search' if relative.startswith(('bai/', 'nhom/', 'bai-ban/', 'dien-xuong/')) else 'home')
     items = [('home', 'dau-trang', 'Trang chủ'), ('search', 'tra-cuu', 'Tra cứu'),
              ('ly', 'bai-ly', 'Bài lý'), ('sources', 'nguon', 'Nguồn')]
     links = []
@@ -25,6 +25,6 @@ def navigation_for(relative):
 
 
 def reading_tools_for(relative):
-    if not relative.startswith(('bai/', 'ly/', 'bai-ban/')):
+    if not relative.startswith(('bai/', 'ly/', 'bai-ban/', 'dien-xuong/')):
         return ''
     return '<details class="reading-tools" hidden><summary>Tùy chọn đọc</summary><div class="reading-controls"><span>Cỡ chữ</span><button type="button" data-reading="smaller" aria-label="Giảm cỡ chữ">A−</button><output id="reading-size-label" aria-live="polite">Mặc định</output><button type="button" data-reading="larger" aria-label="Tăng cỡ chữ">A+</button><button type="button" data-reading="focus" aria-pressed="false">Đọc gọn</button><button type="button" data-reading="reset">Đặt lại</button><button type="button" data-reading="top">Về đầu bài ↑</button></div><p>Tùy chọn đọc được lưu trên thiết bị này; nội dung và nguồn của bài được giữ đầy đủ.</p></details>'

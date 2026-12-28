@@ -248,6 +248,20 @@ async function run() {
     await page.goto(BASE,{waitUntil:'networkidle'});
     console.log('PASS: 72 slots, 7 groups, accent-insensitive search, evidence filters, pagination, links and mobile');
 
+    await page.locator('#video-catalog-link').click();
+    assert.equal(await page.locator('.video-watch').count(),26);
+    assert.equal(await page.locator('section[id^="video-"]').count(),20);
+    assert.equal(await page.locator('video,audio,iframe,object,embed').count(),0);
+    assert.match(await page.locator('#video-01 .video-watch').first().getAttribute('href'),/^https:\/\/www.youtube.com\/watch\?v=/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,'Video register mobile width');
+    await page.locator('#video-01 a[href*="/#dien-xuong"]').click();
+    await page.locator('#dien-xuong').waitFor({state:'visible'});
+    assert.equal(await page.locator('.video-watch').count(),2);
+    assert.equal(await page.locator('video,audio,iframe,object,embed').count(),0);
+    await page.goto(BASE,{waitUntil:'networkidle'});
+    console.log('PASS: 20 source-linked video profiles, 26 external links, no media embeds');
+
+
     await page.locator('#ly-dossier-002-link').click();
     assert.equal(await page.locator('.taskbar [aria-current]').getAttribute('data-task'), 'ly');
     await page.locator('.taskbar [data-task="search"]').click();

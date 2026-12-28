@@ -15,6 +15,7 @@ Các tài liệu được website, MCP và workflow tham chiếu giữ nguyên �
 - [`01-phien-ban-van-dan-doi-chieu.md`](01-phien-ban-van-dan-doi-chieu.md)
 - [`01-so-kiem-32-cau-v3.md`](01-so-kiem-32-cau-v3.md)
 - [`20-ban-to.md`](20-ban-to.md)
+- [Video diễn xướng tham khảo 20 bản Tổ](video-20-ban-to.md)
 - [72 bài bản cổ nhạc Nam phần: đối chiếu nguồn](72-bai-ban.md)
 - [`nguon-tham-khao.md`](nguon-tham-khao.md)
 - [`ke-hoach-v2.md`](ke-hoach-v2.md)
