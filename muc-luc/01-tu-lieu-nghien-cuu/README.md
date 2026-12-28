@@ -27,6 +27,10 @@ Chọn hồ sơ từng bài. Các tệp kiểm định, nguồn và dị bản n
 - [19. Giang Nam Cửu Khúc](../../ban-to/19-giang-nam/README.md)
 - [20. Phụng Cầu Hoàng Duyên](../../ban-to/20-phung-cau/README.md)
 
+## 72 bài bản cổ nhạc Nam phần
+
+- [Danh mục đối chiếu 72 vị trí](../../docs/72-bai-ban.md) — 36 vị trí Bắc dạng cấu trúc, 36 mục ngoài Bắc có tên; chưa nghiệm thu.
+
 ## Bài lý
 
 - [Mục lục bài lý](../../ly/README.md)
