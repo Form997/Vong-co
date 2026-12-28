@@ -9,6 +9,11 @@ Các phiên bản JSON và schema độc lập để có thể đối chiếu ng
 - [`01-ly-cay-bong.json`](../../data/ly/01-ly-cay-bong.json)
 - [`02-ly-con-sao-go-cong.json`](../../data/ly/02-ly-con-sao-go-cong.json)
 
+## 72 bài bản cổ nhạc Nam phần
+
+- [Dữ liệu tên, nhóm và sổ nguồn](../../data/bai-ban/72/danh-muc.json)
+- [Giải thích cách đếm và kiểm nguồn](../../docs/72-bai-ban.md)
+
 ## Danh mục V3
 
 - [`README.md`](../../data/v3/README.md)
