@@ -1,0 +1,14 @@
+.dart_tool/
+.flutter-plugins*
+build/
+assets/library.json
+assets/mark.png
+android/
+ios/
+linux/
+macos/
+windows/
+.metadata
+.idea/
+*.iml
+dist/

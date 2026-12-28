@@ -1,0 +1,155 @@
+name: HAI DAT - Ung dung doc lap
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - '.github/workflows/native-app.yml'
+      - 'data/v3/catalog.json'
+      - 'data/ly/danh-muc.json'
+      - 'data/bai-ban/72/danh-muc.json'
+      - 'data/dien-xuong/20-ban-to.json'
+      - 'scripts/pwa.py'
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - '.github/workflows/native-app.yml'
+      - 'data/v3/catalog.json'
+      - 'data/ly/danh-muc.json'
+      - 'data/bai-ban/72/danh-muc.json'
+      - 'data/dien-xuong/20-ban-to.json'
+      - 'scripts/pwa.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: Native ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-24.04
+          - platform: linux
+            runner: ubuntu-24.04
+          - platform: windows
+            runner: windows-2022
+          - platform: macos
+            runner: macos-15
+          - platform: ios
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Linux desktop dependencies
+        if: matrix.platform == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libstdc++-12-dev xvfb
+      - name: Fetch pinned official Flutter SDK
+        shell: python
+        run: |
+          import os, pathlib, subprocess
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "flutter-sdk"
+          subprocess.run(["git", "clone", "--depth", "1", "--branch", "3.38.10", "https://github.com/flutter/flutter.git", str(root)], check=True)
+          head = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+          assert head == "c6f67dede3d4aa1aa7a69dd56a3494a5cde6cc80"
+          with open(os.environ["GITHUB_PATH"], "a", encoding="utf-8") as f:
+              f.write(str(root / "bin") + "\n")
+      - name: Prepare native platform
+        run: |
+          flutter --version
+          python app/tools/bootstrap.py ${{ matrix.platform }}
+      - name: Resolve locked dependencies
+        working-directory: app
+        run: flutter pub get --enforce-lockfile
+      - name: Static and offline widget tests
+        if: matrix.platform == 'linux'
+        working-directory: app
+        run: |
+          flutter analyze
+          flutter test
+      - name: Android release preview (development signing)
+        if: matrix.platform == 'android'
+        working-directory: app
+        run: flutter build apk --release
+      - name: Linux release
+        if: matrix.platform == 'linux'
+        working-directory: app
+        run: flutter build linux --release
+      - name: Smoke launch actual Linux binary in virtual display
+        if: matrix.platform == 'linux'
+        working-directory: app
+        shell: bash
+        run: |
+          set +e
+          xvfb-run -a timeout 12s build/linux/x64/release/bundle/hai_dat
+          result=$?
+          set -e
+          test "$result" -eq 124
+      - name: Windows release
+        if: matrix.platform == 'windows'
+        working-directory: app
+        run: flutter build windows --release
+      - name: macOS release preview
+        if: matrix.platform == 'macos'
+        working-directory: app
+        run: flutter build macos --release
+      - name: iOS compile without signing (not installable)
+        if: matrix.platform == 'ios'
+        working-directory: app
+        run: flutter build ios --release --no-codesign
+      - name: Check packaged local data and create archive
+        run: python app/tools/package.py ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hai-dat-native-${{ matrix.platform }}
+          path: app/dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish native preview packages from main
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: native
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hai-dat-native-*
+          path: release-files
+          merge-multiple: true
+      - name: Verify and publish immutable version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+)\+[0-9]+$/\1/p' app/pubspec.yaml)"
+          test -n "$version"
+          tag="native-app-v$version"
+          cd release-files
+          test "$(find . -maxdepth 1 -name '*.sha256' | wc -l)" -eq 5
+          sha256sum -c ./*.sha256
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Version already published; bump app/pubspec.yaml before a new release."
+            exit 0
+          fi
+          gh release create "$tag" ./* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "HAI ĐẤT · App độc lập $version (preview)" --prerelease \
+            --notes "App Flutter native, not WebView. Offline public metadata; Android development-signed APK, Windows/Linux portable bundles, macOS preview, iOS unsigned compilation only. No Apple/Google Store distribution or production signing. SHA-256 files accompany each package."

@@ -2,7 +2,7 @@
 
 **Thư viện số nghiên cứu đờn ca tài tử Nam Bộ và bài lý, có nguồn kiểm chứng.**
 
-[🌐 WEBSITE CHÍNH THỨC](https://form997.github.io/Vong-co/) · [Phiên bản & cập nhật](https://form997.github.io/Vong-co/phien-ban/) · [Cài ứng dụng](https://form997.github.io/Vong-co/cai-dat/) · [📁 Mục lục theo chức năng](muc-luc/README.md) · [English](README.en.md) · [Báo lỗi](https://github.com/Form997/Vong-co/issues)
+[🌐 WEBSITE CHÍNH THỨC](https://form997.github.io/Vong-co/) · [Phiên bản & cập nhật](https://form997.github.io/Vong-co/phien-ban/) · [Cài ứng dụng web (PWA)](https://form997.github.io/Vong-co/cai-dat/) · [📁 Mục lục theo chức năng](muc-luc/README.md) · [English](README.en.md) · [Báo lỗi](https://github.com/Form997/Vong-co/issues)
 
 [![Kiểm thử](https://github.com/Form997/Vong-co/actions/workflows/kiem-thu-v3.yml/badge.svg?branch=main)](https://github.com/Form997/Vong-co/actions/workflows/kiem-thu-v3.yml)
 [![GitHub Pages](https://github.com/Form997/Vong-co/actions/workflows/pages-v3.yml/badge.svg?branch=main)](https://github.com/Form997/Vong-co/actions/workflows/pages-v3.yml)
@@ -20,7 +20,7 @@
 | 72 bài bản tài tử | [Trang tra cứu](https://form997.github.io/Vong-co/bai-ban/) · [Danh mục đối chiếu nghiên cứu](docs/72-bai-ban.md): 72 vị trí, 8 nguồn đọc được, chưa nghiệm thu. |
 | Tra cứu bài lý | [308 mục tra cứu](https://form997.github.io/Vong-co/ly/), 75 nguồn; hai hồ sơ chi tiết. |
 | Kiểm chứng tư liệu | Ghi nguồn, vị trí tham chiếu, mức xác minh và giới hạn. |
-| Ứng dụng đa thiết bị | Cài từ trình duyệt Windows, macOS, Linux, Android, iOS/iPadOS; tùy chọn lưu dữ liệu công khai ngoại tuyến. |
+| Ứng dụng độc lập | [App Flutter/Dart](app/README.md) riêng, tra cứu offline, dấu trang trên máy; gói thử theo từng hệ điều hành. App web PWA là kênh riêng. |
 | Phiên bản website | Kiểm tra bản mới, ghi chú tính năng, mở bản lưu trữ chỉ đọc. |
 | Tùy chọn đọc | Cỡ chữ, đọc gọn; nghe mô tả bằng giọng cục bộ của thiết bị (nếu có), chỉnh tốc độ; VI/EN cho menu và điều khiển. |
 | MCP cho AI | Tích hợp thử nghiệm chỉ đọc, truy vấn dữ liệu có nguồn. |
@@ -34,6 +34,7 @@ Vong-co/
 ├── ban-to/          Hồ sơ 20 bản Tổ
 ├── ly/              Hồ sơ bài lý
 ├── data/            Danh mục và chỉ mục JSON
+├── app/             App Flutter độc lập
 ├── web/v3/          Giao diện HTML, CSS, JavaScript
 ├── scripts/         Python: kiểm định, dựng website
 ├── tests/           Kiểm thử Python và JavaScript
